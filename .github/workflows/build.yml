@@ -37,13 +37,12 @@ jobs:
 
           echo "== patch + config =="
           sed -i 's/^HOSTCFLAGS   = -Wall.*/& -fcommon/' kernel/Makefile
-          grep -n "^HOSTCFLAGS" kernel/Makefile
           mkdir -p $WS/out
           cp kernel/arch/arm/configs/cyanogenmod_kylevess_defconfig $WS/out/.config
           cd kernel
           ./scripts/config --file $WS/out/.config -e MACH_HAWAII_SS_KYLEVE -e MACH_HAWAII_SS_KYLEVE_REV00 -d MACH_HAWAII_SS_KYLEVESS -d MACH_HAWAII_SS_KYLEVESS_REV00 -d DEBUG_INFO
-          yes '' | make ARCH=arm CROSS_COMPILE=$WS/tc/bin/arm-eabi- KBUILD_OUTPUT=$WS/out silentoldconfig
-          grep -E "MACH_HAWAII_SS_KYLEVE|LCD_HX8369|FB_BRCM_KONA" $WS/out/.config
+          yes '' | make ARCH=arm CROSS_COMPILE=$WS/tc/bin/arm-eabi- KBUILD_OUTPUT=$WS/out oldconfig
+          grep -E "MACH_HAWAII_SS_KYLEVE|LCD_HX8369" $WS/out/.config
 
           echo "== build =="
           make -j4 ARCH=arm CROSS_COMPILE=$WS/tc/bin/arm-eabi- KBUILD_OUTPUT=$WS/out zImage
