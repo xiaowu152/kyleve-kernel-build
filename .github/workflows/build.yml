@@ -34,17 +34,21 @@ jobs:
           git clone --depth 1 -b lollipop-mr1-release https://android.googlesource.com/platform/prebuilts/gcc/linux-x86/arm/arm-eabi-4.8 tc
           $WS/tc/bin/arm-eabi-gcc --version | head -1
 
-          echo "== patch + config =="
+          echo "== host compat patches =="
           sed -i 's/^HOSTCFLAGS   = -Wall.*/& -fcommon/' kernel/Makefile
+          sed -i 's/if (!defined(@val))/if (!@val)/' kernel/kernel/timeconst.pl
+          grep -n "@val" kernel/kernel/timeconst.pl | head -3
+
+          echo "== config =="
           mkdir -p $WS/out
           cp kernel/arch/arm/configs/cyanogenmod_kylevess_defconfig $WS/out/.config
           cd kernel
           ./scripts/config --file $WS/out/.config -e MACH_HAWAII_SS_KYLEVE -e MACH_HAWAII_SS_KYLEVE_REV00 -d MACH_HAWAII_SS_KYLEVESS -d MACH_HAWAII_SS_KYLEVESS_REV00 -d DEBUG_INFO
-          ( yes '' | make ARCH=arm CROSS_COMPILE=$WS/tc/bin/arm-eabi- KBUILD_OUTPUT=$WS/out oldconfig ) || echo "oldconfig pipeline rc=$? (expected SIGPIPE from yes)"
+          ( yes '' | make ARCH=arm CROSS_COMPILE=$WS/tc/bin/arm-eabi- KBUILD_OUTPUT=$WS/out oldconfig ) || echo "oldconfig rc=$? (SIGPIPE expected)"
           grep -E "MACH_HAWAII_SS_KYLEVE|LCD_HX8369" $WS/out/.config || { echo "config missing key options"; exit 1; }
 
           echo "== build =="
-          make -j4 ARCH=arm CROSS_COMPILE=$WS/tc/bin/arm-eabi- KBUILD_OUTPUT=$WS/out zImage || { echo "zImage build failed"; tail -60 build.log; exit 1; }
+          make -j4 ARCH=arm CROSS_COMPILE=$WS/tc/bin/arm-eabi- KBUILD_OUTPUT=$WS/out zImage || { echo "zImage build failed"; tail -80 build.log; exit 1; }
           ls -la $WS/out/arch/arm/boot/zImage
           cp $WS/out/arch/arm/boot/zImage $WS/zImage
           md5sum $WS/zImage
@@ -57,7 +61,7 @@ jobs:
             const fs = require('fs');
             let log = '';
             try { log = fs.readFileSync('build.log', 'utf8'); } catch (e) { log = 'no build.log: ' + e.message; }
-            const tail = log.split('\n').slice(-300).join('\n');
+            const tail = log.split('\n').slice(-250).join('\n');
             await github.rest.issues.create({
               owner: context.repo.owner,
               repo: context.repo.repo,
