@@ -12,7 +12,7 @@ permissions:
 jobs:
   build:
     runs-on: ubuntu-22.04
-    timeout-minutes: 90
+    timeout-minutes: 120
     steps:
       - name: 取出仓库
         uses: actions/checkout@v4
@@ -22,12 +22,6 @@ jobs:
           set -x
           exec > >(tee build.log) 2>&1
           set -o pipefail
-
-          echo "== inputs =="
-          curl -L --retry 3 -o stock_boot.img https://aka.doubaocdn.com/s/b4LHybOd6w
-          curl -L --retry 3 -o cm_boot.img https://aka.doubaocdn.com/s/U5UpLGUvmH
-          echo "e57279658a90b9d1d8dd44f24d2a3624  stock_boot.img" | md5sum -c
-          echo "21d71cbf43984fff8245bae5e1591b25  cm_boot.img" | md5sum -c
 
           echo "== deps =="
           sudo apt-get update
@@ -52,14 +46,9 @@ jobs:
           echo "== build =="
           make -j4 ARCH=arm CROSS_COMPILE=$PWD/tc/bin/arm-eabi- KBUILD_OUTPUT=$PWD/out zImage
           ls -la out/arch/arm/boot/zImage
-
-          echo "== pack =="
-          python3 bootimg_tool.py unpack stock_boot.img w_stock
-          python3 bootimg_tool.py pack w_stock boot_kyleve_stock.img out/arch/arm/boot/zImage
-          python3 bootimg_tool.py unpack cm_boot.img w_cm
-          python3 bootimg_tool.py pack w_cm boot_kyleve_cm.img out/arch/arm/boot/zImage
-          md5sum boot_kyleve_stock.img boot_kyleve_cm.img
           cp out/arch/arm/boot/zImage zImage
+          md5sum zImage
+          strings zImage | grep -m1 "Linux version" || true
 
       - name: 失败就把 build.log 尾部写到 Issue
         if: failure()
@@ -84,15 +73,10 @@ jobs:
           tag_name: build-${{ github.run_number }}
           files: |
             zImage
-            boot_kyleve_stock.img
-            boot_kyleve_cm.img
 
       - name: 上传 artifact
         if: success()
         uses: actions/upload-artifact@v4
         with:
           name: kyleve-kernel-${{ github.run_number }}
-          path: |
-            zImage
-            boot_kyleve_stock.img
-            boot_kyleve_cm.img
+          path: zImage
