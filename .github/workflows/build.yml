@@ -26,7 +26,6 @@ jobs:
           echo "== inputs =="
           curl -L --retry 3 -o stock_boot.img https://aka.doubaocdn.com/s/b4LHybOd6w
           curl -L --retry 3 -o cm_boot.img https://aka.doubaocdn.com/s/U5UpLGUvmH
-          ls -l stock_boot.img cm_boot.img
           echo "e57279658a90b9d1d8dd44f24d2a3624  stock_boot.img" | md5sum -c
           echo "21d71cbf43984fff8245bae5e1591b25  cm_boot.img" | md5sum -c
 
@@ -47,7 +46,7 @@ jobs:
           mkdir -p out
           cp kernel/arch/arm/configs/cyanogenmod_kylevess_defconfig out/.config
           ( cd kernel && ./scripts/config --file ../out/.config -e MACH_HAWAII_SS_KYLEVE -e MACH_HAWAII_SS_KYLEVE_REV00 -d MACH_HAWAII_SS_KYLEVESS -d MACH_HAWAII_SS_KYLEVESS_REV00 -d DEBUG_INFO )
-          make ARCH=arm CROSS_COMPILE=$PWD/tc/bin/arm-eabi- KBUILD_OUTPUT=$PWD/out oldnoconfig
+          yes '' | make ARCH=arm CROSS_COMPILE=$PWD/tc/bin/arm-eabi- KBUILD_OUTPUT=$PWD/out silentoldconfig
           grep -E "MACH_HAWAII_SS_KYLEVE|LCD_HX8369|FB_BRCM_KONA" out/.config
 
           echo "== build =="
