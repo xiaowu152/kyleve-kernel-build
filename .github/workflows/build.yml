@@ -1,0 +1,94 @@
+name: build-kyleve-kernel
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main ]
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 60
+    steps:
+      - name: 取出仓库
+        uses: actions/checkout@v4
+
+      - name: 取输入的两个 boot.img
+        run: |
+          curl -L --retry 3 -o stock_boot.img https://aka.doubaocdn.com/s/b4LHybOd6w
+          curl -L --retry 3 -o cm_boot.img https://aka.doubaocdn.com/s/U5UpLGUvmH
+          ls -l stock_boot.img cm_boot.img
+          md5sum stock_boot.img cm_boot.img
+          echo "e57279658a90b9d1d8dd44f24d2a3624  stock_boot.img" | md5sum -c
+          echo "21d71cbf43984fff8245bae5e1591b25  cm_boot.img" | md5sum -c
+
+      - name: 安装依赖
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y bc bison flex libssl-dev python3
+
+      - name: 取内核源码
+        run: |
+          git clone --depth 1 https://github.com/opensource591/kernel_samsung_kyleve.git kernel
+
+      - name: 取 arm-eabi 4.8 工具链
+        run: |
+          git clone --depth 1 -b lollipop-mr1-release \
+            https://android.googlesource.com/platform/prebuilts/gcc/linux-x86/arm/arm-eabi-4.8 tc
+          tc/bin/arm-eabi-gcc --version | head -1
+
+      - name: 兼容补丁 + 切到 kyleve 配置
+        run: |
+          sed -i 's/^HOSTCFLAGS   = -Wall.*/& -fcommon/' kernel/Makefile
+          grep -n "^HOSTCFLAGS" kernel/Makefile
+          mkdir -p out
+          cp kernel/arch/arm/configs/cyanogenmod_kylevess_defconfig out/.config
+          cd kernel
+          ./scripts/config --file ../out/.config \
+            -e MACH_HAWAII_SS_KYLEVE \
+            -e MACH_HAWAII_SS_KYLEVE_REV00 \
+            -d MACH_HAWAII_SS_KYLEVESS \
+            -d MACH_HAWAII_SS_KYLEVESS_REV00 \
+            -d DEBUG_INFO
+          make ARCH=arm CROSS_COMPILE=$GITHUB_WORKSPACE/tc/bin/arm-eabi- \
+               KBUILD_OUTPUT=$GITHUB_WORKSPACE/out oldnoconfig
+          grep -E "MACH_HAWAII_SS_KYLEVE|LCD_HX8369|FB_BRCM_KONA" $GITHUB_WORKSPACE/out/.config
+
+      - name: 编译 zImage
+        run: |
+          cd kernel
+          make -j4 ARCH=arm CROSS_COMPILE=$GITHUB_WORKSPACE/tc/bin/arm-eabi- \
+               KBUILD_OUTPUT=$GITHUB_WORKSPACE/out zImage
+          ls -la $GITHUB_WORKSPACE/out/arch/arm/boot/zImage
+
+      - name: 合成 boot.img（原厂 ramdisk / CM ramdisk）
+        run: |
+          Z=$GITHUB_WORKSPACE/out/arch/arm/boot/zImage
+          python3 bootimg_tool.py unpack stock_boot.img w_stock
+          python3 bootimg_tool.py pack w_stock boot_kyleve_stock.img "$Z"
+          python3 bootimg_tool.py unpack cm_boot.img w_cm
+          python3 bootimg_tool.py pack w_cm boot_kyleve_cm.img "$Z"
+          md5sum boot_kyleve_stock.img boot_kyleve_cm.img
+          python3 bootimg_tool.py unpack boot_kyleve_stock.img chk_stock
+
+      - name: 发布 Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: build-${{ github.run_number }}
+          name: kyleve kernel build ${{ github.run_number }}
+          files: |
+            out/arch/arm/boot/zImage
+            boot_kyleve_stock.img
+            boot_kyleve_cm.img
+
+      - name: 上传 artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: kyleve-kernel-${{ github.run_number }}
+          path: |
+            out/arch/arm/boot/zImage
+            boot_kyleve_stock.img
+            boot_kyleve_cm.img
