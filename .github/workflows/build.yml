@@ -22,6 +22,7 @@ jobs:
           set -x
           exec > >(tee build.log) 2>&1
           set -o pipefail
+          WS=$GITHUB_WORKSPACE
 
           echo "== deps =="
           sudo apt-get update
@@ -32,23 +33,23 @@ jobs:
 
           echo "== toolchain =="
           git clone --depth 1 -b lollipop-mr1-release https://android.googlesource.com/platform/prebuilts/gcc/linux-x86/arm/arm-eabi-4.8 tc
-          tc/bin/arm-eabi-gcc --version | head -1
+          $WS/tc/bin/arm-eabi-gcc --version | head -1
 
           echo "== patch + config =="
           sed -i 's/^HOSTCFLAGS   = -Wall.*/& -fcommon/' kernel/Makefile
           grep -n "^HOSTCFLAGS" kernel/Makefile
-          mkdir -p out
-          cp kernel/arch/arm/configs/cyanogenmod_kylevess_defconfig out/.config
-          ( cd kernel && ./scripts/config --file ../out/.config -e MACH_HAWAII_SS_KYLEVE -e MACH_HAWAII_SS_KYLEVE_REV00 -d MACH_HAWAII_SS_KYLEVESS -d MACH_HAWAII_SS_KYLEVESS_REV00 -d DEBUG_INFO )
-          yes '' | make ARCH=arm CROSS_COMPILE=$PWD/tc/bin/arm-eabi- KBUILD_OUTPUT=$PWD/out silentoldconfig
-          grep -E "MACH_HAWAII_SS_KYLEVE|LCD_HX8369|FB_BRCM_KONA" out/.config
+          mkdir -p $WS/out
+          cp kernel/arch/arm/configs/cyanogenmod_kylevess_defconfig $WS/out/.config
+          cd kernel
+          ./scripts/config --file $WS/out/.config -e MACH_HAWAII_SS_KYLEVE -e MACH_HAWAII_SS_KYLEVE_REV00 -d MACH_HAWAII_SS_KYLEVESS -d MACH_HAWAII_SS_KYLEVESS_REV00 -d DEBUG_INFO
+          yes '' | make ARCH=arm CROSS_COMPILE=$WS/tc/bin/arm-eabi- KBUILD_OUTPUT=$WS/out silentoldconfig
+          grep -E "MACH_HAWAII_SS_KYLEVE|LCD_HX8369|FB_BRCM_KONA" $WS/out/.config
 
           echo "== build =="
-          make -j4 ARCH=arm CROSS_COMPILE=$PWD/tc/bin/arm-eabi- KBUILD_OUTPUT=$PWD/out zImage
-          ls -la out/arch/arm/boot/zImage
-          cp out/arch/arm/boot/zImage zImage
-          md5sum zImage
-          strings zImage | grep -m1 "Linux version" || true
+          make -j4 ARCH=arm CROSS_COMPILE=$WS/tc/bin/arm-eabi- KBUILD_OUTPUT=$WS/out zImage
+          ls -la $WS/out/arch/arm/boot/zImage
+          cp $WS/out/arch/arm/boot/zImage $WS/zImage
+          md5sum $WS/zImage
 
       - name: 失败就把 build.log 尾部写到 Issue
         if: failure()
