@@ -35,8 +35,6 @@ jobs:
           echo "== toolchain arm-eabi-4.8 =="
           git clone --depth 1 -b lollipop-mr1-release https://android.googlesource.com/platform/prebuilts/gcc/linux-x86/arm/arm-eabi-4.8 tc
           $WS/tc/bin/arm-eabi-gcc --version | head -1
-          $WS/tc/bin/arm-eabi-ld --version | head -1
-          ld --version | head -1
 
           echo "== host compat patches =="
           sed -i 's/^HOSTCFLAGS   = -Wall.*/& -fcommon/' kernel/Makefile
@@ -44,11 +42,31 @@ jobs:
             sed -i 's/if (!defined(@val))/if (!@val)/' kernel/kernel/timeconst.pl
           fi
 
+          echo "== patch camera inline decls (gcc 4.8 rejects bodiless extern inline) =="
+          python3 - <<'PY'
+          import glob, re
+          decl = re.compile(r'extern\s+inline\s+struct\s+camdrv_ss_state\s*\*\s*to_state\(\s*struct\s+v4l2_subdev\s*\*\s*sd\s*\)\s*;')
+          defn = ('#include <linux/kernel.h>\n'
+                  'static inline struct camdrv_ss_state *to_state(struct v4l2_subdev *sd)\n'
+                  '{\n'
+                  '\treturn container_of(sd, struct camdrv_ss_state, sd);\n'
+                  '}\n')
+          for f in sorted(glob.glob('kernel/drivers/media/video/*.c')):
+              s = open(f).read()
+              hits = list(decl.finditer(s))
+              if not hits:
+                  continue
+              s = s[:hits[0].start()] + defn + s[hits[0].end():]
+              s = decl.sub('', s)
+              open(f, 'w').write(s)
+              print('patched', f, len(hits))
+          PY
+
           echo "== defconfig = bcm21664_hawaii_ss_kyleve_chn_cu_rev00 =="
           mkdir -p $WS/out
           cd kernel
           make ARCH=arm CROSS_COMPILE=$WS/tc/bin/arm-eabi- KBUILD_OUTPUT=$WS/out bcm21664_hawaii_ss_kyleve_chn_cu_rev00_defconfig || { echo "defconfig failed"; exit 1; }
-          grep -E "CONFIG_MACH_HAWAII_SS|CONFIG_LCD_|CONFIG_PHYS_OFFSET|CONFIG_BCM_ZRELADDR" $WS/out/.config | head -40
+          grep -E "CONFIG_MACH_HAWAII_SS|CONFIG_LCD_|CONFIG_PHYS_OFFSET|CONFIG_ZRELADDR" $WS/out/.config | head -40
 
           echo "== build zImage =="
           if ! make -j4 ARCH=arm CROSS_COMPILE=$WS/tc/bin/arm-eabi- KBUILD_OUTPUT=$WS/out zImage; then
