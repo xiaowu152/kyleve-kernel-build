@@ -35,12 +35,13 @@ jobs:
           echo "== toolchain arm-eabi-4.8 =="
           git clone --depth 1 -b lollipop-mr1-release https://android.googlesource.com/platform/prebuilts/gcc/linux-x86/arm/arm-eabi-4.8 tc
           $WS/tc/bin/arm-eabi-gcc --version | head -1
+          $WS/tc/bin/arm-eabi-ld --version | head -1
+          ld --version | head -1
 
           echo "== host compat patches =="
           sed -i 's/^HOSTCFLAGS   = -Wall.*/& -fcommon/' kernel/Makefile
           if [ -f kernel/kernel/timeconst.pl ]; then
             sed -i 's/if (!defined(@val))/if (!@val)/' kernel/kernel/timeconst.pl
-            grep -n "@val" kernel/kernel/timeconst.pl | head -3
           fi
 
           echo "== defconfig = bcm21664_hawaii_ss_kyleve_chn_cu_rev00 =="
@@ -50,7 +51,13 @@ jobs:
           grep -E "CONFIG_MACH_HAWAII_SS|CONFIG_LCD_|CONFIG_PHYS_OFFSET|CONFIG_BCM_ZRELADDR" $WS/out/.config | head -40
 
           echo "== build zImage =="
-          make -j4 ARCH=arm CROSS_COMPILE=$WS/tc/bin/arm-eabi- KBUILD_OUTPUT=$WS/out zImage || { echo "zImage build failed"; tail -100 build.log; exit 1; }
+          if ! make -j4 ARCH=arm CROSS_COMPILE=$WS/tc/bin/arm-eabi- KBUILD_OUTPUT=$WS/out zImage; then
+            echo "### zImage build failed ###"
+            grep -n -E "error:|Error [0-9]+|undefined reference|No rule to make|fatal error" $WS/build.log | tail -60
+            echo "### tail ###"
+            tail -40 $WS/build.log
+            exit 1
+          fi
           ls -la $WS/out/arch/arm/boot/zImage
           cp $WS/out/arch/arm/boot/zImage $WS/zImage
           md5sum $WS/zImage
@@ -66,12 +73,14 @@ jobs:
             const fs = require('fs');
             let log = '';
             try { log = fs.readFileSync('build.log', 'utf8'); } catch (e) { log = 'no build.log: ' + e.message; }
-            const tail = log.split('\n').slice(-250).join('\n');
+            const lines = log.split('\n');
+            const errs = lines.filter(l => /error:|Error \d+|undefined reference|No rule to make|fatal error/.test(l)).slice(-60).join('\n');
+            const tail = lines.slice(-200).join('\n');
             await github.rest.issues.create({
               owner: context.repo.owner,
               repo: context.repo.repo,
               title: 's7562c build failed run ' + context.runNumber,
-              body: '```\n' + tail + '\n```'
+              body: '### error lines\n```\n' + errs + '\n```\n### tail\n```\n' + tail + '\n```'
             });
 
       - name: release zImage
