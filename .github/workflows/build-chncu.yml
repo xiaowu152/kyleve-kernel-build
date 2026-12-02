@@ -1,0 +1,90 @@
+name: build-s7562c-kernel
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main ]
+    paths:
+      - '.github/workflows/build-chncu.yml'
+
+permissions:
+  contents: write
+  issues: write
+
+jobs:
+  build:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 120
+    steps:
+      - name: checkout
+        uses: actions/checkout@v4
+
+      - name: build chn_cu kernel
+        run: |
+          set -x
+          exec > >(tee build.log) 2>&1
+          WS=$GITHUB_WORKSPACE
+
+          sudo apt-get update
+          sudo apt-get install -y bc bison flex libssl-dev python3
+
+          echo "== kernel src: GT-S7562C official tree =="
+          git clone --depth 1 https://github.com/Chenx221/Samsung-S7562C-Kernel.git kernel
+          grep -E "^VERSION|^PATCHLEVEL|^SUBLEVEL" kernel/Makefile | head -3
+
+          echo "== toolchain arm-eabi-4.8 =="
+          git clone --depth 1 -b lollipop-mr1-release https://android.googlesource.com/platform/prebuilts/gcc/linux-x86/arm/arm-eabi-4.8 tc
+          $WS/tc/bin/arm-eabi-gcc --version | head -1
+
+          echo "== host compat patches =="
+          sed -i 's/^HOSTCFLAGS   = -Wall.*/& -fcommon/' kernel/Makefile
+          if [ -f kernel/kernel/timeconst.pl ]; then
+            sed -i 's/if (!defined(@val))/if (!@val)/' kernel/kernel/timeconst.pl
+            grep -n "@val" kernel/kernel/timeconst.pl | head -3
+          fi
+
+          echo "== defconfig = bcm21664_hawaii_ss_kyleve_chn_cu_rev00 =="
+          mkdir -p $WS/out
+          cd kernel
+          make ARCH=arm CROSS_COMPILE=$WS/tc/bin/arm-eabi- KBUILD_OUTPUT=$WS/out bcm21664_hawaii_ss_kyleve_chn_cu_rev00_defconfig || { echo "defconfig failed"; exit 1; }
+          grep -E "CONFIG_MACH_HAWAII_SS|CONFIG_LCD_|CONFIG_PHYS_OFFSET|CONFIG_BCM_ZRELADDR" $WS/out/.config | head -40
+
+          echo "== build zImage =="
+          make -j4 ARCH=arm CROSS_COMPILE=$WS/tc/bin/arm-eabi- KBUILD_OUTPUT=$WS/out zImage || { echo "zImage build failed"; tail -100 build.log; exit 1; }
+          ls -la $WS/out/arch/arm/boot/zImage
+          cp $WS/out/arch/arm/boot/zImage $WS/zImage
+          md5sum $WS/zImage
+
+          echo "== sanity strings =="
+          strings -a $WS/zImage | grep -iE "hawaii_ss|kyleve|hx8369|Linux version" | sort -u | head -20 || true
+
+      - name: dump log to issue on failure
+        if: failure()
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require('fs');
+            let log = '';
+            try { log = fs.readFileSync('build.log', 'utf8'); } catch (e) { log = 'no build.log: ' + e.message; }
+            const tail = log.split('\n').slice(-250).join('\n');
+            await github.rest.issues.create({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              title: 's7562c build failed run ' + context.runNumber,
+              body: '```\n' + tail + '\n```'
+            });
+
+      - name: release zImage
+        if: success()
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: chncu-${{ github.run_number }}
+          files: |
+            zImage
+
+      - name: upload artifact
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: s7562c-kernel-${{ github.run_number }}
+          path: zImage
