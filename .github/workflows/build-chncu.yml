@@ -19,7 +19,7 @@ jobs:
       - name: checkout
         uses: actions/checkout@v4
 
-      - name: build chn_cu kernel
+      - name: build chn_cu kernel + selinux
         run: |
           set -x
           exec > >(tee build.log) 2>&1
@@ -28,21 +28,17 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y bc bison flex libssl-dev python3
 
-          echo "== kernel src: GT-S7562C official tree =="
           git clone --depth 1 https://github.com/Chenx221/Samsung-S7562C-Kernel.git kernel
           grep -E "^VERSION|^PATCHLEVEL|^SUBLEVEL" kernel/Makefile | head -3
 
-          echo "== toolchain arm-eabi-4.8 =="
           git clone --depth 1 -b lollipop-mr1-release https://android.googlesource.com/platform/prebuilts/gcc/linux-x86/arm/arm-eabi-4.8 tc
           $WS/tc/bin/arm-eabi-gcc --version | head -1
 
-          echo "== host compat patches =="
           sed -i 's/^HOSTCFLAGS   = -Wall.*/& -fcommon/' kernel/Makefile
           if [ -f kernel/kernel/timeconst.pl ]; then
             sed -i 's/if (!defined(@val))/if (!@val)/' kernel/kernel/timeconst.pl
           fi
 
-          echo "== patch camera inline decls (gcc 4.8 rejects bodiless extern inline) =="
           python3 - <<'PY'
           import glob, re
           decl = re.compile(r'extern\s+inline\s+struct\s+camdrv_ss_state\s*\*\s*to_state\(\s*struct\s+v4l2_subdev\s*\*\s*sd\s*\)\s*;')
@@ -62,11 +58,14 @@ jobs:
               print('patched', f, len(hits))
           PY
 
-          echo "== defconfig = bcm21664_hawaii_ss_kyleve_chn_cu_rev00 =="
           mkdir -p $WS/out
           cd kernel
           make ARCH=arm CROSS_COMPILE=$WS/tc/bin/arm-eabi- KBUILD_OUTPUT=$WS/out bcm21664_hawaii_ss_kyleve_chn_cu_rev00_defconfig || { echo "defconfig failed"; exit 1; }
-          grep -E "CONFIG_MACH_HAWAII_SS|CONFIG_LCD_|CONFIG_PHYS_OFFSET|CONFIG_ZRELADDR" $WS/out/.config | head -40
+
+          echo "== enable selinux + audit (lineage 11 init needs kernel selinux) =="
+          ./scripts/config --file $WS/out/.config -e SECURITY -e SECURITY_NETWORK -e SECURITY_SELINUX -e SECURITY_SELINUX_DEVELOP -e AUDIT -e AUDITSYSCALL --set-str DEFAULT_SECURITY selinux
+          make ARCH=arm CROSS_COMPILE=$WS/tc/bin/arm-eabi- KBUILD_OUTPUT=$WS/out olddefconfig || { echo "olddefconfig failed"; exit 1; }
+          grep -E "CONFIG_SECURITY|CONFIG_AUDIT|DEFAULT_SECURITY|CONFIG_MACH_HAWAII_SS_KYLEVE" $WS/out/.config | head -20
 
           echo "== build zImage =="
           if ! make -j4 ARCH=arm CROSS_COMPILE=$WS/tc/bin/arm-eabi- KBUILD_OUTPUT=$WS/out zImage; then
@@ -79,9 +78,7 @@ jobs:
           ls -la $WS/out/arch/arm/boot/zImage
           cp $WS/out/arch/arm/boot/zImage $WS/zImage
           md5sum $WS/zImage
-
-          echo "== sanity strings =="
-          strings -a $WS/zImage | grep -iE "hawaii_ss|kyleve|hx8369|Linux version" | sort -u | head -20 || true
+          cp $WS/out/.config $WS/config_final.txt
 
       - name: dump log to issue on failure
         if: failure()
@@ -101,17 +98,20 @@ jobs:
               body: '### error lines\n```\n' + errs + '\n```\n### tail\n```\n' + tail + '\n```'
             });
 
-      - name: release zImage
+      - name: release
         if: success()
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: chncu-${{ github.run_number }}
+          tag_name: chncu-se-${{ github.run_number }}
           files: |
             zImage
+            config_final.txt
 
       - name: upload artifact
         if: success()
         uses: actions/upload-artifact@v4
         with:
-          name: s7562c-kernel-${{ github.run_number }}
-          path: zImage
+          name: s7562c-kernel-se-${{ github.run_number }}
+          path: |
+            zImage
+            config_final.txt
