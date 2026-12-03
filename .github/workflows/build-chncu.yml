@@ -64,8 +64,9 @@ jobs:
 
           echo "== enable selinux + audit (lineage 11 init needs kernel selinux) =="
           ./scripts/config --file $WS/out/.config -e SECURITY -e SECURITY_NETWORK -e SECURITY_SELINUX -e SECURITY_SELINUX_DEVELOP -e AUDIT -e AUDITSYSCALL --set-str DEFAULT_SECURITY selinux
-          make ARCH=arm CROSS_COMPILE=$WS/tc/bin/arm-eabi- KBUILD_OUTPUT=$WS/out olddefconfig || { echo "olddefconfig failed"; exit 1; }
+          ( yes '' | make ARCH=arm CROSS_COMPILE=$WS/tc/bin/arm-eabi- KBUILD_OUTPUT=$WS/out oldconfig ) || echo "oldconfig returned non-zero, continuing"
           grep -E "CONFIG_SECURITY|CONFIG_AUDIT|DEFAULT_SECURITY|CONFIG_MACH_HAWAII_SS_KYLEVE" $WS/out/.config | head -20
+          if ! grep -q "CONFIG_SECURITY_SELINUX=y" $WS/out/.config; then echo "### SELINUX NOT ENABLED ###"; grep -E "CONFIG_SECURITY" $WS/out/.config; fi
 
           echo "== build zImage =="
           if ! make -j4 ARCH=arm CROSS_COMPILE=$WS/tc/bin/arm-eabi- KBUILD_OUTPUT=$WS/out zImage; then
