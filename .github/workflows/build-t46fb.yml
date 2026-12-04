@@ -18,7 +18,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: build with arm-eabi-4.6 + fbcon
+      - name: build with arm-eabi-4.6 + fbcon + forced loglevel
         run: |
           set -x
           exec > >(tee build.log) 2>&1
@@ -37,6 +37,10 @@ jobs:
           if [ -f kernel/kernel/timeconst.pl ]; then
             sed -i 's/if (!defined(@val))/if (!@val)/' kernel/kernel/timeconst.pl
           fi
+
+          grep -n "simple_strtoul(str, NULL, 10)" kernel/kernel/printk.c || true
+          sed -i 's/console_loglevel = simple_strtoul(str, NULL, 10);/console_loglevel = 15;/' kernel/kernel/printk.c
+          grep -n -A4 "static int __init loglevel_setup" kernel/kernel/printk.c
 
           python3 - <<'PY'
           import glob, re
@@ -93,7 +97,7 @@ jobs:
         if: success()
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: chncu-t46fb-${{ github.run_number }}
+          tag_name: chncu-fb-${{ github.run_number }}
           files: |
             zImage
             config_final.txt
