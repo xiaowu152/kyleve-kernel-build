@@ -28,7 +28,7 @@ jobs:
           sudo apt-get install -y bc bison flex libssl-dev python3
 
           git clone --depth 1 https://github.com/Chenx221/Samsung-S7562C-Kernel.git kernel
-          grep -E "^VERSION|^PATCHLEVEL|^SUBLEVEL" kernel/Makefile | head -3
+          grep -E "^VERSION|^PATCHLEVEL|^SUBLEVEL" kernel/Makefile | head -3 || true
 
           git clone --depth 1 -b jb-mr1-release https://android.googlesource.com/platform/prebuilts/gcc/linux-x86/arm/arm-eabi-4.6 tc
           $WS/tc/bin/arm-eabi-gcc --version | head -1
@@ -38,9 +38,17 @@ jobs:
             sed -i 's/if (!defined(@val))/if (!@val)/' kernel/kernel/timeconst.pl
           fi
 
-          grep -n "simple_strtoul(str, NULL, 10)" kernel/kernel/printk.c || true
-          sed -i 's/console_loglevel = simple_strtoul(str, NULL, 10);/console_loglevel = 15;/' kernel/kernel/printk.c
-          grep -n -A4 "static int __init loglevel_setup" kernel/kernel/printk.c
+          python3 - <<'PY'
+          import re
+          p = 'kernel/kernel/printk.c'
+          s = open(p).read()
+          s2, n = re.subn(r'console_loglevel\s*=\s*simple_strtoul\(str, NULL, 10\);',
+                          'console_loglevel = 15;', s)
+          print('printk subs:', n)
+          open(p, 'w').write(s2)
+          if n == 0:
+              raise SystemExit('loglevel patch failed')
+          PY
 
           python3 - <<'PY'
           import glob, re
@@ -68,12 +76,12 @@ jobs:
           ./scripts/config --file $WS/out/.config -e SECURITY -e SECURITY_NETWORK -e SECURITY_SELINUX -e SECURITY_SELINUX_DEVELOP -e AUDIT -e AUDITSYSCALL -e DEFAULT_SECURITY_SELINUX -d DEFAULT_SECURITY_DAC --set-str DEFAULT_SECURITY selinux
           ./scripts/config --file $WS/out/.config -e VT -e VT_CONSOLE -e FRAMEBUFFER_CONSOLE -e DUMMY_CONSOLE -e FONT_8x16 -e FONT_SUPPORT -e HW_CONSOLE
           ( yes '' | make ARCH=arm CROSS_COMPILE=$WS/tc/bin/arm-eabi- KBUILD_OUTPUT=$WS/out oldconfig ) || echo "oldconfig non-zero"
-          grep -E "CONFIG_VT=|CONFIG_VT_CONSOLE|CONFIG_FRAMEBUFFER_CONSOLE|CONFIG_DUMMY_CONSOLE|CONFIG_FONT_8x16|CONFIG_DEFAULT_SECURITY" $WS/out/.config
+          grep -E "CONFIG_VT=|CONFIG_VT_CONSOLE|CONFIG_FRAMEBUFFER_CONSOLE|CONFIG_DUMMY_CONSOLE|CONFIG_FONT_8x16|CONFIG_DEFAULT_SECURITY" $WS/out/.config || true
 
           if ! make -j4 ARCH=arm CROSS_COMPILE=$WS/tc/bin/arm-eabi- KBUILD_OUTPUT=$WS/out zImage; then
             echo "### zImage build failed ###"
-            grep -n -E "error:|Error [0-9]+|undefined reference|fatal error" $WS/build.log | tail -60
-            tail -40 $WS/build.log
+            grep -n -E "error:|Error [0-9]+|undefined reference|fatal error" $WS/build.log | tail -60 || true
+            tail -40 $WS/build.log || true
             exit 1
           fi
           ls -la $WS/out/arch/arm/boot/zImage
