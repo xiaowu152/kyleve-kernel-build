@@ -18,7 +18,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: build with arm-eabi-4.6 + fbcon + forced loglevel
+      - name: build with arm-eabi-4.6 + fbcon + forced tty0 console
         run: |
           set -x
           exec > >(tee build.log) 2>&1
@@ -39,15 +39,15 @@ jobs:
           fi
 
           python3 - <<'PY'
-          import re
-          p = 'kernel/kernel/printk.c'
+          p = 'kernel/init/main.c'
           s = open(p).read()
-          s2, n = re.subn(r'console_loglevel\s*=\s*simple_strtoul\(str, NULL, 10\);',
-                          'console_loglevel = 15;', s)
-          print('printk subs:', n)
-          open(p, 'w').write(s2)
-          if n == 0:
-              raise SystemExit('loglevel patch failed')
+          decl = 'extern int add_preferred_console(char *name, int idx, char *options);\n\n'
+          s2 = s.replace('asmlinkage void __init start_kernel(void)', decl + 'asmlinkage void __init start_kernel(void)', 1)
+          s3 = s2.replace('\tparse_early_param();', '\tparse_early_param();\n\tadd_preferred_console("tty", 0, NULL);', 1)
+          open(p, 'w').write(s3)
+          if s3.count('add_preferred_console("tty"') != 1 or 'extern int add_preferred_console' not in s3:
+              raise SystemExit('main.c console patch failed')
+          print('main.c patched')
           PY
 
           python3 - <<'PY'
