@@ -19,7 +19,7 @@ jobs:
       - name: checkout
         uses: actions/checkout@v4
 
-      - name: build chn_cu kernel + selinux
+      - name: build chn_cu kernel + selinux default
         run: |
           set -x
           exec > >(tee build.log) 2>&1
@@ -62,17 +62,16 @@ jobs:
           cd kernel
           make ARCH=arm CROSS_COMPILE=$WS/tc/bin/arm-eabi- KBUILD_OUTPUT=$WS/out bcm21664_hawaii_ss_kyleve_chn_cu_rev00_defconfig || { echo "defconfig failed"; exit 1; }
 
-          echo "== enable selinux + audit (lineage 11 init needs kernel selinux) =="
-          ./scripts/config --file $WS/out/.config -e SECURITY -e SECURITY_NETWORK -e SECURITY_SELINUX -e SECURITY_SELINUX_DEVELOP -e AUDIT -e AUDITSYSCALL --set-str DEFAULT_SECURITY selinux
+          echo "== selinux as DEFAULT security, matching CM12.1/TWRP kernels =="
+          ./scripts/config --file $WS/out/.config -e SECURITY -e SECURITY_NETWORK -e SECURITY_SELINUX -e SECURITY_SELINUX_DEVELOP -e AUDIT -e AUDITSYSCALL -e DEFAULT_SECURITY_SELINUX -d DEFAULT_SECURITY_DAC --set-str DEFAULT_SECURITY selinux
           ( yes '' | make ARCH=arm CROSS_COMPILE=$WS/tc/bin/arm-eabi- KBUILD_OUTPUT=$WS/out oldconfig ) || echo "oldconfig returned non-zero, continuing"
-          grep -E "CONFIG_SECURITY|CONFIG_AUDIT|DEFAULT_SECURITY|CONFIG_MACH_HAWAII_SS_KYLEVE" $WS/out/.config | head -20
-          if ! grep -q "CONFIG_SECURITY_SELINUX=y" $WS/out/.config; then echo "### SELINUX NOT ENABLED ###"; grep -E "CONFIG_SECURITY" $WS/out/.config; fi
+          grep -E "CONFIG_SECURITY=|CONFIG_SECURITY_SELINUX=|CONFIG_DEFAULT_SECURITY|CONFIG_AUDIT=" $WS/out/.config
+          if ! grep -q "CONFIG_DEFAULT_SECURITY_SELINUX=y" $WS/out/.config; then echo "### DEFAULT SELINUX NOT SET ###"; fi
 
           echo "== build zImage =="
           if ! make -j4 ARCH=arm CROSS_COMPILE=$WS/tc/bin/arm-eabi- KBUILD_OUTPUT=$WS/out zImage; then
             echo "### zImage build failed ###"
             grep -n -E "error:|Error [0-9]+|undefined reference|No rule to make|fatal error" $WS/build.log | tail -60
-            echo "### tail ###"
             tail -40 $WS/build.log
             exit 1
           fi
@@ -103,7 +102,7 @@ jobs:
         if: success()
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: chncu-se-${{ github.run_number }}
+          tag_name: chncu-sed-${{ github.run_number }}
           files: |
             zImage
             config_final.txt
@@ -112,7 +111,7 @@ jobs:
         if: success()
         uses: actions/upload-artifact@v4
         with:
-          name: s7562c-kernel-se-${{ github.run_number }}
+          name: s7562c-kernel-sed-${{ github.run_number }}
           path: |
             zImage
             config_final.txt
