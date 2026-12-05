@@ -1,5 +1,6 @@
 name: build-t46fb
 
+# diag build: fbcon console + init tracer + 5s status ticker
 on:
   workflow_dispatch:
   push:
