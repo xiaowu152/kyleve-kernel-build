@@ -32,11 +32,12 @@ static void diag_tick(unsigned long data)
 	if (vpid)
 		p = pid_task(vpid, PIDTYPE_PID);
 	if (p)
-		printk(KERN_EMERG "### TICK up=%lu init=%s state=%ld wchan=%08lx tasks=%d\\n",
+		printk(KERN_EMERG "### TICK up=%lus init=%s state=%ld sig=%05lx vm=%luMB tasks=%d\n",
 		       (unsigned long)(jiffies / HZ), p->comm, (long)p->state,
-		       (unsigned long)p->wchan, nr_threads);
+		       (unsigned long)p->pending.signal.sig[0],
+		       (unsigned long)(p->total_vm >> 8), nr_threads);
 	else
-		printk(KERN_EMERG "### TICK up=%lu init=NONE tasks=%d\\n",
+		printk(KERN_EMERG "### TICK up=%lus init=NONE tasks=%d\n",
 		       (unsigned long)(jiffies / HZ), nr_threads);
 
 	mod_timer(&diag_timer, jiffies + 5 * HZ);
@@ -76,7 +77,7 @@ old = ('static void complete_signal(int sig, struct task_struct *p, int group)\n
        '{\n\tstruct signal_struct *signal = p->signal;\n\tstruct task_struct *t;\n')
 new = (old +
        '\tif (p->pid == 1)\n'
-       '\t\tprintk(KERN_EMERG "### INIT_SIGNAL sig=%d from=%s/%d\n", sig, current->comm, current->pid);\n')
+       '\t\tprintk(KERN_EMERG "### INIT_SIGNAL sig=%d from=%s/%d\\n", sig, current->comm, current->pid);\n')
 if old not in s:
     sys.exit('signal.c anchor missing')
 w(p, s.replace(old, new, 1))
@@ -95,7 +96,7 @@ if old in s:
 else:
     print('exec.c anchor missing, skipped')
 
-# 5) camera extern inline fix (needed by gcc 4.6 too)
+# 5) camera extern inline fix
 import glob, re
 DECL = re.compile(r'extern\s+inline\s+struct\s+camdrv_ss_state\s*\*\s*to_state\(\s*struct\s+v4l2_subdev\s*\*\s*sd\s*\)\s*;')
 DEF = ('#include <linux/kernel.h>\n'
