@@ -1,0 +1,78 @@
+name: build-dsi-off
+
+# g_display_enabled = 0 (kona_fb_init) + tty0 console + loglevel 8
+# 目的：让内核真正做 DSI/AXIPV 硬件初始化（hw_reset / PLL / panel init / EOF DMA 中断使能）
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main ]
+    paths:
+      - '.github/workflows/build-dsi-off.yml'
+
+permissions:
+  contents: write
+  issues: write
+
+jobs:
+  b:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+      - name: build
+        run: |
+          set -x
+          exec > >(tee build.log) 2>&1
+          WS=$GITHUB_WORKSPACE
+          sudo apt-get update
+          sudo apt-get install -y bc bison flex libssl-dev python3
+          git clone --depth 1 https://github.com/Chenx221/Samsung-S7562C-Kernel.git kernel
+          git clone --depth 1 -b jb-mr1-release https://android.googlesource.com/platform/prebuilts/gcc/linux-x86/arm/arm-eabi-4.6 tc
+          sed -i 's/^HOSTCFLAGS   = -Wall.*/& -fcommon/' kernel/Makefile
+          if [ -f kernel/kernel/timeconst.pl ]; then
+            sed -i 's/if (!defined(@val))/if (!@val)/' kernel/kernel/timeconst.pl
+          fi
+
+          # 关键补丁：kona_fb_init() 里 g_display_enabled 1 -> 0
+          python3 tools/patch_fb_off.py || exit 1
+          grep -n 'DBG. kona_fb_init\|g_display_enabled = 0;' kernel/drivers/video/broadcom/kona_fb.c || exit 1
+
+          # 屏幕 console
+          python3 tools/patch_console.py || exit 1
+          grep -n 'add_preferred_console' kernel/init/main.c | head -5
+
+          mkdir -p $WS/out
+          cd kernel
+          make ARCH=arm CROSS_COMPILE=$WS/tc/bin/arm-eabi- KBUILD_OUTPUT=$WS/out bcm21664_hawaii_ss_kyleve_chn_cu_rev00_defconfig || exit 1
+          ./scripts/config --file $WS/out/.config -e VT -e VT_CONSOLE -e FRAMEBUFFER_CONSOLE -e DUMMY_CONSOLE -e FONT_8x16 -e FONT_SUPPORT -e HW_CONSOLE
+          ( yes '' | make ARCH=arm CROSS_COMPILE=$WS/tc/bin/arm-eabi- KBUILD_OUTPUT=$WS/out oldconfig ) || true
+          grep -n 'FRAMEBUFFER_CONSOLE\|IST30XX' $WS/out/.config || true
+
+          if ! make -j4 ARCH=arm CROSS_COMPILE=$WS/tc/bin/arm-eabi- KBUILD_OUTPUT=$WS/out zImage; then
+            grep -n -E 'error:|Error [0-9]+|undefined reference|fatal error' $WS/build.log | tail -60 || true
+            exit 1
+          fi
+          cp $WS/out/arch/arm/boot/zImage $WS/zImage
+          cp $WS/out/System.map $WS/System.map || true
+          cp $WS/out/.config $WS/config_final.txt
+          md5sum $WS/zImage
+
+      - name: issue on failure
+        if: failure()
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs=require('fs'); let log=''; try{log=fs.readFileSync('build.log','utf8')}catch(e){log='no log'}
+            const lines=log.split('\n');
+            const errs=lines.filter(l=>/error:|Error \d+|undefined reference|fatal error/.test(l)).slice(-60).join('\n');
+            await github.rest.issues.create({owner:context.repo.owner,repo:context.repo.repo,title:'dsi-off build failed run '+context.runNumber,body:'```\n'+errs+'\n```'});
+
+      - name: release
+        if: success()
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: chncu-dsioff-${{ github.run_number }}
+          files: |
+            zImage
+            System.map
+            config_final.txt
