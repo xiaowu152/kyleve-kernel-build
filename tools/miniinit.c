@@ -1,5 +1,6 @@
-/* freestanding ARM init: paint color bars + tail of kernel log directly into
- * the /dev/fb0 framebuffer, bypassing fbcon / console_lock.  No flash writes. */
+/* freestanding ARM init: color bars + kernel log tail drawn straight into
+ * /dev/fb0, bypassing fbcon/console. Strips the "[time] <n>comm:" prefix.
+ * No flash writes. */
 
 typedef unsigned long u32;
 
@@ -196,11 +197,11 @@ static const unsigned char F[123][7] = {
 	['z'] = {0, 0, 31, 2, 4, 8, 31},
 };
 
-#define TXT_Y 260
-#define LINE_H 18
-#define CHAR_W 12
-#define MAX_LINES 28
-#define MAX_COLS 39
+#define TXT_Y 250
+#define LINE_H 9
+#define CHAR_W 6
+#define MAX_LINES 58
+#define MAX_COLS 76
 
 static void clear_text_area(void)
 {
@@ -211,31 +212,54 @@ static void clear_text_area(void)
 	}
 }
 
-/* render one line of plain text, scale 2 */
+/* skip "[ 12.345678] <6>" and any task prefix, return index of message start */
+static int skip_prefix(const unsigned char *p, int n)
+{
+	int i = 0;
+	if (n <= 0)
+		return 0;
+	if (p[0] == '[') {
+		while (i < n && p[i] != ']')
+			i++;
+		if (i < n)
+			i++;
+	}
+	while (i < n && p[i] == ' ')
+		i++;
+	if (i < n && p[i] == '<') {
+		while (i < n && p[i] != '>')
+			i++;
+		if (i < n)
+			i++;
+	}
+	while (i < n && p[i] == ' ')
+		i++;
+	return i;
+}
+
+/* one text line, 5x7 at 1:1 */
 static void draw_line(int line, const unsigned char *p, int n, unsigned int rgb)
 {
-	int ry, i, gx, sx;
+	int ry, i, gx;
 	int y0 = TXT_Y + line * LINE_H;
+	int st = skip_prefix(p, n);
 
 	for (ry = 0; ry < LINE_H; ry++) {
-		int gy = (ry - 2) >> 1;
+		int gy = ry - 1;
 		clear_linebuf();
 		if (gy >= 0 && gy < 7) {
-			for (i = 0; i < n; i++) {
+			for (i = st; i < n; i++) {
 				int ch = (int)p[i];
-				int x = 2 + i * CHAR_W;
+				int x = 2 + (i - st) * CHAR_W;
 				const unsigned char *g;
+				if (x >= SCR_W - CHAR_W)
+					break;
 				if (ch < 32 || ch > 122)
-					ch = '?';
+					ch = '.';
 				g = F[ch];
-				for (gx = 0; gx < 5; gx++) {
-					if (!((g[gy] >> (4 - gx)) & 1))
-						continue;
-					for (sx = 0; sx < 2; sx++) {
-						pix(x + gx * 2 + sx, rgb);
-						pix(x + gx * 2 + sx, rgb);
-					}
-				}
+				for (gx = 0; gx < 5; gx++)
+					if ((g[gy] >> (4 - gx)) & 1)
+						pix(x + gx, rgb);
 			}
 		}
 		if (y0 + ry < SCR_H)
@@ -245,10 +269,10 @@ static void draw_line(int line, const unsigned char *p, int n, unsigned int rgb)
 
 static void paint_bars(void)
 {
-	fill_rect(0, 0, SCR_W, 60, 0xff0000);
-	fill_rect(0, 60, SCR_W, 120, 0x00ff00);
-	fill_rect(0, 120, SCR_W, 180, 0x0000ff);
-	fill_rect(0, 180, SCR_W, 240, 0xffffff);
+	fill_rect(0, 0, SCR_W, 55, 0xff0000);
+	fill_rect(0, 55, SCR_W, 110, 0x00ff00);
+	fill_rect(0, 110, SCR_W, 165, 0x0000ff);
+	fill_rect(0, 165, SCR_W, 220, 0xffffff);
 }
 
 void _start(void)
@@ -268,21 +292,21 @@ void _start(void)
 
 	fbfd = (int)sc(SYS_open, (long)"/dev/fb0", O_RDWR, 0);
 
-	nap(400);
+	nap(300);
 	paint_bars();
 
-	for (round = 0; round < 40; round++) {
-		nap(800);
+	for (round = 0; round < 60; round++) {
+		nap(700);
 		n = (int)sc(SYS_syslog, 3, (long)logbuf, (long)sizeof(logbuf));
 		if (n <= 0)
 			continue;
 
-		/* find start of the last MAX_LINES lines */
 		start = n;
 		lines = 0;
-		for (i = 0; start > 0 && lines <= MAX_LINES; start--) {
+		while (start > 0 && lines <= MAX_LINES) {
 			if (logbuf[start - 1] == 10)
 				lines++;
+			start--;
 		}
 		start++;
 
