@@ -1,0 +1,86 @@
+name: build-dsi-clean
+
+# clean build: stock defconfig, only change = CONFIG_BL_SPLASH_SCREEN undefined
+# (let kernel fully init DSI). no initcall_debug, no TICK, no fbcon, no SELinux
+# tweaks, touch (IST30XX) left enabled.
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main ]
+    paths:
+      - '.github/workflows/build-dsi-clean.yml'
+
+permissions:
+  contents: write
+  issues: write
+
+jobs:
+  builddsi:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: build clean with arm-eabi-4.6
+        run: |
+          set -x
+          exec > >(tee build.log) 2>&1
+          WS=$GITHUB_WORKSPACE
+
+          sudo apt-get update
+          sudo apt-get install -y bc bison flex libssl-dev python3
+
+          git clone --depth 1 https://github.com/Chenx221/Samsung-S7562C-Kernel.git kernel
+
+          git clone --depth 1 -b jb-mr1-release https://android.googlesource.com/platform/prebuilts/gcc/linux-x86/arm/arm-eabi-4.6 tc
+          $WS/tc/bin/arm-eabi-gcc --version | head -1
+
+          sed -i 's/^HOSTCFLAGS   = -Wall.*/& -fcommon/' kernel/Makefile
+          if [ -f kernel/kernel/timeconst.pl ]; then
+            sed -i 's/if (!defined(@val))/if (!@val)/' kernel/kernel/timeconst.pl
+          fi
+
+          # ONLY change: kernel programs DSI itself instead of trusting bootloader
+          grep -n "CONFIG_BL_SPLASH_SCREEN" kernel/drivers/video/broadcom/dsi/dsi_video.c || true
+          sed -i '/^#define CONFIG_BL_SPLASH_SCREEN$/d' kernel/drivers/video/broadcom/dsi/dsi_video.c
+          grep -n -A5 -B2 "g_display_enabled = " kernel/drivers/video/broadcom/dsi/dsi_video.c || true
+
+          mkdir -p $WS/out
+          cd kernel
+          make ARCH=arm CROSS_COMPILE=$WS/tc/bin/arm-eabi- KBUILD_OUTPUT=$WS/out bcm21664_hawaii_ss_kyleve_chn_cu_rev00_defconfig || { echo "defconfig failed"; exit 1; }
+
+          grep -n "IST30XX" $WS/out/.config || true
+          grep -n "CONFIG_FRAMEBUFFER_CONSOLE\|CONFIG_SECURITY_SELINUX\|CONFIG_VT=" $WS/out/.config || true
+
+          if ! make -j4 ARCH=arm CROSS_COMPILE=$WS/tc/bin/arm-eabi- KBUILD_OUTPUT=$WS/out zImage; then
+            echo "### zImage build failed ###"
+            grep -n -E "error:|Error [0-9]+|undefined reference|fatal error" $WS/build.log | tail -60 || true
+            tail -40 $WS/build.log || true
+            exit 1
+          fi
+          cp $WS/out/arch/arm/boot/zImage $WS/zImage
+          cp $WS/out/System.map $WS/System.map || true
+          md5sum $WS/zImage
+          cp $WS/out/.config $WS/config_final.txt
+
+      - name: issue on failure
+        if: failure()
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require('fs');
+            let log = ''; try { log = fs.readFileSync('build.log','utf8'); } catch(e) { log = 'no log'; }
+            const lines = log.split('\n');
+            const errs = lines.filter(l => /error:|Error \d+|undefined reference|fatal error/.test(l)).slice(-60).join('\n');
+            await github.rest.issues.create({owner: context.repo.owner, repo: context.repo.repo,
+              title: 'dsi clean build failed run ' + context.runNumber, body: '```\n' + errs + '\n```\n```\n' + lines.slice(-180).join('\n') + '\n```'});
+
+      - name: release
+        if: success()
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: chncu-dsi-${{ github.run_number }}
+          files: |
+            zImage
+            System.map
+            config_final.txt
