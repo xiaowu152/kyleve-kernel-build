@@ -1,6 +1,6 @@
 name: build-dsi-log2
 
-# clean + DSI self-init + tty0 console (add_preferred_console) + loglevel 8
+# clean + DSI self-init + tty0 console (tools/patch_console.py) + loglevel 8
 on:
   workflow_dispatch:
   push:
@@ -33,25 +33,10 @@ jobs:
           fi
 
           sed -i '/^#define CONFIG_BL_SPLASH_SCREEN$/d' kernel/drivers/video/broadcom/dsi/dsi_video.c
+          grep -n "g_display_enabled = " kernel/drivers/video/broadcom/dsi/dsi_video.c || true
 
-          python3 - <<'PY'
-import sys
-p='kernel/init/main.c'
-s=open(p).read()
-d='extern int add_preferred_console(char *name, int idx, char *options);\n\n'
-s=s.replace('asmlinkage void __init start_kernel(void)', d+'asmlinkage void __init start_kernel(void)',1)
-s=s.replace('\tparse_early_param();','\tparse_early_param();\n\tadd_preferred_console("tty", 0, NULL);',1)
-if 'add_preferred_console("tty"' not in s:
-    sys.exit('console patch failed')
-open(p,'w').write(s)
-q='kernel/kernel/printk.c'
-t=open(q).read()
-import re
-m=re.search(r'#define DEFAULT_CONSOLE_LOGLEVEL \d+', t)
-t=t[:m.start()]+'#define DEFAULT_CONSOLE_LOGLEVEL 8'+t[m.end():]
-open(q,'w').write(t)
-print('patched ok')
-PY
+          python3 tools/patch_console.py || exit 1
+          grep -n "add_preferred_console" kernel/init/main.c | head -5
 
           mkdir -p $WS/out
           cd kernel
