@@ -1,5 +1,6 @@
 name: build-dsi-off
 
+# rev2: tools/patch_fb_off.py 已入库
 # g_display_enabled = 0 (kona_fb_init) + tty0 console + loglevel 8
 # 目的：让内核真正做 DSI/AXIPV 硬件初始化（hw_reset / PLL / panel init / EOF DMA 中断使能）
 on:
@@ -24,10 +25,11 @@ jobs:
           set -x
           exec > >(tee build.log) 2>&1
           WS=$GITHUB_WORKSPACE
+          ls -l tools/ || true
           sudo apt-get update
           sudo apt-get install -y bc bison flex libssl-dev python3
-          git clone --depth 1 https://github.com/Chenx221/Samsung-S7562C-Kernel.git kernel
-          git clone --depth 1 -b jb-mr1-release https://android.googlesource.com/platform/prebuilts/gcc/linux-x86/arm/arm-eabi-4.6 tc
+          git clone --depth 1 https://github.com/Chenx221/Samsung-S7562C-Kernel.git kernel || exit 1
+          git clone --depth 1 -b jb-mr1-release https://android.googlesource.com/platform/prebuilts/gcc/linux-x86/arm/arm-eabi-4.6 tc || exit 1
           sed -i 's/^HOSTCFLAGS   = -Wall.*/& -fcommon/' kernel/Makefile
           if [ -f kernel/kernel/timeconst.pl ]; then
             sed -i 's/if (!defined(@val))/if (!@val)/' kernel/kernel/timeconst.pl
@@ -64,7 +66,7 @@ jobs:
           script: |
             const fs=require('fs'); let log=''; try{log=fs.readFileSync('build.log','utf8')}catch(e){log='no log'}
             const lines=log.split('\n');
-            const errs=lines.filter(l=>/error:|Error \d+|undefined reference|fatal error/.test(l)).slice(-60).join('\n');
+            const errs=lines.slice(-80).join('\n');
             await github.rest.issues.create({owner:context.repo.owner,repo:context.repo.repo,title:'dsi-off build failed run '+context.runNumber,body:'```\n'+errs+'\n```'});
 
       - name: release
