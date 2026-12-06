@@ -110,7 +110,7 @@ static void fill_rect(int x0, int y0, int x1, int y1, unsigned int rgb)
 }
 
 /* 5x7 font, bit4 = leftmost column */
-static const unsigned char F[91][7] = {
+static const unsigned char F[123][7] = {
 	[' '] = {0, 0, 0, 0, 0, 0, 0},
 	['!'] = {4, 4, 4, 4, 4, 0, 4},
 	['#'] = {10, 10, 31, 10, 31, 10, 10},
@@ -199,7 +199,7 @@ static const unsigned char F[91][7] = {
 #define TXT_Y 260
 #define LINE_H 18
 #define CHAR_W 12
-#define MAX_LINES 30
+#define MAX_LINES 28
 #define MAX_COLS 39
 
 static void clear_text_area(void)
@@ -210,6 +210,7 @@ static void clear_text_area(void)
 		emit_row(y);
 	}
 }
+
 /* render one line of plain text, scale 2 */
 static void draw_line(int line, const unsigned char *p, int n, unsigned int rgb)
 {
@@ -221,19 +222,19 @@ static void draw_line(int line, const unsigned char *p, int n, unsigned int rgb)
 		clear_linebuf();
 		if (gy >= 0 && gy < 7) {
 			for (i = 0; i < n; i++) {
-				int ch = p[i];
+				int ch = (int)p[i];
 				int x = 2 + i * CHAR_W;
 				const unsigned char *g;
-				if (ch < 0 || ch > 90)
+				if (ch < 32 || ch > 122)
 					ch = '?';
 				g = F[ch];
 				for (gx = 0; gx < 5; gx++) {
 					if (!((g[gy] >> (4 - gx)) & 1))
 						continue;
-					for (sx = 0; sx < 2; sx++)
+					for (sx = 0; sx < 2; sx++) {
 						pix(x + gx * 2 + sx, rgb);
-					for (sx = 0; sx < 2; sx++)
 						pix(x + gx * 2 + sx, rgb);
+					}
 				}
 			}
 		}
@@ -270,7 +271,7 @@ void _start(void)
 	nap(400);
 	paint_bars();
 
-	for (round = 0; round < 30; round++) {
+	for (round = 0; round < 40; round++) {
 		nap(800);
 		n = (int)sc(SYS_syslog, 3, (long)logbuf, (long)sizeof(logbuf));
 		if (n <= 0)
