@@ -1,6 +1,5 @@
-/* freestanding ARM init v5: dump kernel ring buffer to a file inside userdata
- * (i.e. the /sdcard area) and show only status bars on the framebuffer.
- * no libc. */
+/* freestanding ARM init v6: dump kernel ring buffer to a file inside userdata
+ * (the /sdcard area) and show status bars on the framebuffer. no libc. */
 
 #define SYS_read      3
 #define SYS_write     4
@@ -27,9 +26,9 @@
 
 static inline long sc(long n, long a, long b, long c)
 {
-	long r0 = a;
-	long r1 = b;
-	long r2 = c;
+	register long r0 __asm__("r0") = a;
+	register long r1 __asm__("r1") = b;
+	register long r2 __asm__("r2") = c;
 	register long r7 __asm__("r7") = n;
 	__asm__ volatile("svc #0" : "+r"(r0) : "r"(r1), "r"(r2), "r"(r7) : "memory");
 	return r0;
@@ -37,11 +36,11 @@ static inline long sc(long n, long a, long b, long c)
 
 static inline long sc5(long n, long a, long b, long c, long d, long e)
 {
-	long r0 = a;
-	long r1 = b;
-	long r2 = c;
-	long r3 = d;
-	long r4 = e;
+	register long r0 __asm__("r0") = a;
+	register long r1 __asm__("r1") = b;
+	register long r2 __asm__("r2") = c;
+	register long r3 __asm__("r3") = d;
+	register long r4 __asm__("r4") = e;
 	register long r7 __asm__("r7") = n;
 	__asm__ volatile("svc #0" : "+r"(r0) : "r"(r1), "r"(r2), "r"(r3), "r"(r4), "r"(r7) : "memory");
 	return r0;
@@ -53,7 +52,6 @@ static int fbfd = -1;
 static int bpp = 2;
 static int stride = SCR_W * 2;
 static int mounted;
-static long mount_err;
 
 static void nap(long ms)
 {
@@ -140,9 +138,9 @@ static void bars(unsigned int a, unsigned int b)
 static void status(int ok)
 {
 	if (ok)
-		fill_rect(0, 760, SCR_W, 800, 0x00ff00);
+		fill_rect(0, 750, SCR_W, 800, 0x00ff00);
 	else
-		fill_rect(0, 760, SCR_W, 800, 0xff0000);
+		fill_rect(0, 750, SCR_W, 800, 0xff0000);
 }
 
 static int write_at(const char *path, int n)
@@ -164,14 +162,11 @@ static int save_log(int n)
 
 	if (!mounted) {
 		r = sc5(SYS_mount, (long)"/dev/kb19", (long)"/mnt", (long)"ext4", 0, (long)0);
-		if (r != 0) {
-			mount_err = r;
+		if (r != 0)
 			return -10;
-		}
 		mounted = 1;
 	}
 
-	/* /sdcard lives at media/0 (multiuser) or media (single user) */
 	if (write_at("/mnt/media/0/klog.txt", n) == 0)
 		return 1;
 	if (write_at("/mnt/media/klog.txt", n) == 0)
@@ -196,7 +191,7 @@ void _start(void)
 	}
 	fbfd = (int)sc(SYS_open, (long)"/dev/fb0", O_RDWR, 0);
 
-	/* white/black bars = program is alive and fb0 opened */
+	/* 4 horizontal bars: program alive, fb0 opened (white/black) */
 	bars(0xffffff, 0x101010);
 
 	for (round = 0; round < 45; round++) {
