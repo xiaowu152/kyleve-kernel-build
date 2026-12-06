@@ -1,0 +1,57 @@
+name: build-miniinit
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main ]
+    paths:
+      - '.github/workflows/build-miniinit.yml'
+      - 'tools/miniinit.c'
+
+permissions:
+  contents: write
+  issues: write
+
+jobs:
+  mini:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: build freestanding arm init
+        run: |
+          set -x
+          WS=$GITHUB_WORKSPACE
+          sudo apt-get update
+          sudo apt-get install -y bc bison flex libssl-dev python3
+          git clone --depth 1 -b jb-mr1-release https://android.googlesource.com/platform/prebuilts/gcc/linux-x86/arm/arm-eabi-4.6 tc
+          $WS/tc/bin/arm-eabi-gcc --version | head -1
+
+          $WS/tc/bin/arm-eabi-gcc -nostdlib -static -O2 -march=armv7-a -marm \
+            -fno-builtin -fno-stack-protector -Wall -Wextra \
+            -o miniinit tools/miniinit.c -Wl,-e,_start
+
+          $WS/tc/bin/arm-eabi-strip -s miniinit || true
+          ls -l miniinit
+          $WS/tc/bin/arm-eabi-readelf -h miniinit | head -12
+          $WS/tc/bin/arm-eabi-nm miniinit | head -20
+          md5sum miniinit
+
+      - name: issue on failure
+        if: failure()
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require('fs');
+            let log = ''; try { log = fs.readFileSync('build.log','utf8'); } catch(e) { log = 'no log'; }
+            await github.rest.issues.create({owner: context.repo.owner, repo: context.repo.repo,
+              title: 'miniinit build failed run ' + context.runNumber, body: '```\n' + log.slice(-3000) + '\n```'});
+
+      - name: release
+        if: success()
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: miniinit-${{ github.run_number }}
+          files: |
+            miniinit
