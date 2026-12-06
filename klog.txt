@@ -1,0 +1,1481 @@
+<6>[    0.000000] C0 [        swapper] Booting Linux on physical CPU 0
+<6>[    0.000000] C0 [        swapper] Initializing cgroup subsys cpuset
+<6>[    0.000000] C0 [        swapper] Initializing cgroup subsys cpu
+<5>[    0.000000] C0 [        swapper] Linux version 3.4.5+ (runner@runnervm986ps) (gcc version 4.6.x-google 20120106 (prerelease) (GCC) ) #1 PREEMPT Sun Dec 6 10:40:12 UTC 2026
+<4>[    0.000000] C0 [        swapper] CPU: ARMv7 Processor [413fc090] revision 0 (ARMv7), cr=10c53c7d
+<4>[    0.000000] C0 [        swapper] CPU: PIPT / VIPT nonaliasing data cache, VIPT aliasing instruction cache
+<4>[    0.000000] C0 [        swapper] Machine: hawaii_ss_kyleve
+<6>[    0.000000] C0 [        swapper] ion: Cmdline setting size(0)KB for heap(ion-carveout)
+<3>[    0.000000] C0 [        swapper] PMEM: Failed to reserve CMA region
+<6>[    0.000000] C0 [        swapper] [reserve_bootloader_fb]Early FB infomation from bootloader - phys_bootloader_fb_start = 0x9e980000, phys_bootloader_fb_size = 0x180000
+<6>[    0.000000] C0 [        swapper] [reserve_bootloader_fb]Adjust phys_bootloader_fb_size to 0x200000
+<6>[    0.000000] C0 [        swapper] [reserve_bootloader_fb]Success to reserve 0x9e980000 -- 0x9eb80000 for bootloade frame buffer!!
+<4>[    0.000000] C0 [        swapper] Memory policy: ECC disabled, Data cache writeback
+<6>[    0.000000] C0 [        swapper] Early trap init
+<0>[    0.000000] C0 [        swapper] (sec_debug_set_upload_magic) 66262564
+<0>[    0.000000] C0 [        swapper] (sec_debug_set_upload_cause) cafebabe
+<7>[    0.000000] C0 [        swapper] On node 0 totalpages: 123392
+<7>[    0.000000] C0 [        swapper] free_area_init_node: node 0, pgdat c0a48c30, node_mem_map c126b000
+<7>[    0.000000] C0 [        swapper]   Normal zone: 964 pages used for memmap
+<7>[    0.000000] C0 [        swapper]   Normal zone: 0 pages reserved
+<7>[    0.000000] C0 [        swapper]   Normal zone: 122428 pages, LIFO batch:31
+<7>[    0.000000] C0 [        swapper] pcpu-alloc: s0 r0 d32768 u32768 alloc=1*32768
+<7>[    0.000000] C0 [        swapper] pcpu-alloc: [0] 0 
+<4>[    0.000000] C0 [        swapper] Built 1 zonelists in Zone order, mobility grouping on.  Total pages: 122428
+<5>[    0.000000] C0 [        swapper] Kernel command line: console=ttyS2,115200n8 mem=482M cma0=0M carveout0=0M vmalloc=136M androidboot.console=ttyS2 logbuf_nocache=1 sec_debug.reset_reason=0x1A2B3C00 sec_debug.level=0 androidboot.debug_level=0x4f4c loglevel=0 sec_log=0x70000@0x9e900000 bootloaderfb=0x9e980000,0x180000 lpcharge=0 cordon=01ca666222b208523d011058d5cc4c58 androidboot.emmc_checksum=3 brd_ver=0 androidboot.serialno=4d0a522fc8d4c000
+<6>[    0.000000] C0 [        swapper] sec_getlog_supply_kloginfo: 0xc0922a3c
+<6>[    0.000000] C0 [        swapper] PID hash table entries: 2048 (order: 1, 8192 bytes)
+<6>[    0.000000] C0 [        swapper] Dentry cache hash table entries: 65536 (order: 6, 262144 bytes)
+<6>[    0.000000] C0 [        swapper] Inode-cache hash table entries: 32768 (order: 5, 131072 bytes)
+<6>[    0.000000] C0 [        swapper] Memory: 482MB = 482MB total
+<5>[    0.000000] C0 [        swapper] Memory: 471348k/471348k available, 22220k reserved, 0K highmem
+<5>[    0.000000] C0 [        swapper] Virtual kernel memory layout:
+<5>[    0.000000] C0 [        swapper]     vector  : 0xffff0000 - 0xffff1000   (   4 kB)
+<5>[    0.000000] C0 [        swapper]     fixmap  : 0xfff00000 - 0xfffe0000   ( 896 kB)
+<5>[    0.000000] C0 [        swapper]     vmalloc : 0xde800000 - 0xff000000   ( 520 MB)
+<5>[    0.000000] C0 [        swapper]     lowmem  : 0xc0000000 - 0xde200000   ( 482 MB)
+<5>[    0.000000] C0 [        swapper]     modules : 0xbf000000 - 0xc0000000   (  16 MB)
+<5>[    0.000000] C0 [        swapper]       .text : 0xc0008000 - 0xc08f1de0   (9128 kB)
+<5>[    0.000000] C0 [        swapper]       .init : 0xc08f2000 - 0xc09ac000   ( 744 kB)
+<5>[    0.000000] C0 [        swapper]       .data : 0xc09ac000 - 0xc0a5e328   ( 713 kB)
+<5>[    0.000000] C0 [        swapper]        .bss : 0xc0a5e34c - 0xc0f15d58   (4831 kB)
+<6>[    0.000000] C0 [        swapper] vmalloc_init complete
+<6>[    0.000000] C0 [        swapper] NR_IRQS:492
+<3>[    0.000000] C0 [        swapper] clk_get failed, so clock manager is not up use local calls
+<6>[    0.000000] C0 [        swapper] timers_init: === SYSTEM TIMER NAME: aon-timer CHANNEL NUMBER 3 	RATE 32768 
+<6>[    0.000000] C0 [        swapper] sched_clock: 32 bits at 32kHz, resolution 30517ns, wraps every 131071999ms
+<6>[    0.000000] C0 [        swapper] Console: colour dummy device 80x30
+<6>[    0.000000] C0 [        swapper] console [tty0] enabled
+<6>[    0.000366] C0 [        swapper] Calibrating delay loop... 2000.48 BogoMIPS (lpj=10002432)
+<6>[    0.060577] C0 [        swapper] pid_max: default: 32768 minimum: 301
+<6>[    0.060852] C0 [        swapper] Mount-cache hash table entries: 512
+<6>[    0.061767] C0 [        swapper] Initializing cgroup subsys cpuacct
+<6>[    0.061767] C0 [        swapper] Initializing cgroup subsys devices
+<6>[    0.061798] C0 [        swapper] Initializing cgroup subsys blkio
+<6>[    0.061920] C0 [        swapper] CPU: Testing write buffer coherency: ok
+<6>[    0.062164] C0 [        swapper] hw perfevents: enabled with ARMv7 Cortex-A9 PMU driver, 7 counters available
+<6>[    0.062225] C0 [        swapper] Setting up static identity map for 0x8245a1f0 - 0x8245a248
+<6>[    0.062255] C0 [        swapper] Hawaii CHIPID-A0
+<3>[    0.062255] C0 [        swapper] pinmux_init Invalid DT-Pinmux! The board may not boot!
+<6>[    0.062286] C0 [        swapper] pinmux_gpio_mask: 0x0, 0x0, 0x0, 0x0
+<6>[    0.062316] C0 [        swapper] gpiochip_add: registered GPIOs 0 to 127 on device: kona-gpio
+<6>[    0.062408] C0 [        swapper] kona gpio initialised.
+<6>[    0.062438] C0 [        swapper] get_sr_vlt_table silicon_type = 0, freq_id = 1
+<3>[    0.062438] C0 [        swapper] pi_mgr_qos_add_request:ERROR - pi mgr not initialized
+<3>[    0.062469] C0 [        swapper] pi_mgr_get:ERROR -pi mgr not initialized
+<6>[    0.062500] C0 [        swapper] hawaii_pi_mgr_init: PI:arm_core state[0] = 1 5
+<6>[    0.062500] C0 [        swapper] hawaii_pi_mgr_init: PI:mm state[0] = 1 1
+<6>[    0.062530] C0 [        swapper] hawaii_pi_mgr_init: PI:hub state[0] = 1 1
+<6>[    0.062530] C0 [        swapper] hawaii_pi_mgr_init: PI:aon state[0] = 1 1
+<6>[    0.062530] C0 [        swapper] hawaii_pi_mgr_init: PI:sub_sys state[0] = 1 1
+<6>[    0.062561] C0 [        swapper] hawaii_pi_mgr_init: PI:modem state[0] = 0 0
+<6>[    0.062561] C0 [        swapper] pwr_mgr_pi_set_wakeup_override: SET wakeup override for pi: 0
+<6>[    0.062744] C0 [        swapper]  pi_def_init: count = 0
+<6>[    0.062774] C0 [        swapper] pwr_mgr_pi_set_wakeup_override: SET wakeup override for pi: 0
+<6>[    0.062774] C0 [        swapper]  pi_def_init: count = 0
+<6>[    0.062774] C0 [        swapper] pwr_mgr_pi_set_wakeup_override: SET wakeup override for pi: 1
+<6>[    0.062805] C0 [        swapper]  pi_def_init: count = 0
+<6>[    0.062805] C0 [        swapper] pwr_mgr_pi_set_wakeup_override: SET wakeup override for pi: 2
+<6>[    0.062805] C0 [        swapper]  pi_def_init: count = 0
+<6>[    0.062835] C0 [        swapper] pwr_mgr_pi_set_wakeup_override: SET wakeup override for pi: 3
+<6>[    0.062835] C0 [        swapper]  pi_def_init: count = 0
+<6>[    0.062835] C0 [        swapper] pwr_mgr_pi_set_wakeup_override: SET wakeup override for pi: 4
+<6>[    0.062866] C0 [        swapper] __clock_init registering clocks.
+<6>[    0.085601] C0 [        swapper] dummy: 
+<4>[    0.086212] C0 [        swapper] reserve_skbs_list 
+<6>[    0.089599] C0 [        swapper] NET: Registered protocol family 16
+<6>[    0.091033] C0 [        swapper] DMA: preallocated 256 KiB pool for atomic coherent allocations
+<6>[    0.091033] C0 [        swapper] Secure service initialized
+<6>[    0.091064] C0 [        swapper] Broadcom USB HSOTGCTRL USB Phy MDIO Driver
+<6>[    0.111297] C0 [        swapper] niconico in : hawaii_muic_init
+<6>[    0.111297] C0 [        swapper] niconico in : check_musb_chip
+<6>[    0.111297] C0 [        swapper] niconico previously system_rev Revision: 0
+<6>[    0.111328] C0 [        swapper] niconico system_rev Revision: 0
+<6>[    0.111328] C0 [        swapper] niconico KyleVE00 RT8973  MUIC
+<6>[    0.111328] C0 [        swapper] rt8973: micro_usb_i2c_devices_info
+<6>[    0.111358] C0 [        swapper] mUSB_i2c_devices
+<6>[    0.111755] C0 [        swapper] hw-breakpoint: found 5 (+1 reserved) breakpoint and 1 watchpoint registers.
+<6>[    0.111785] C0 [        swapper] hw-breakpoint: maximum watchpoint size is 4 bytes.
+<6>[    0.111846] C0 [        swapper] L310 cache controller enabled
+<6>[    0.111877] C0 [        swapper] l2x0: 16 ways, CACHE_ID 0x410000c8, AUX_CTRL 0x1e050000, Cache size: 524288 B
+<6>[    0.112365] C0 [        swapper] __pmdbg_init LPM trace_v:0xde804000, _p:0x9f900000
+<6>[    0.112426] C0 [        swapper] DMAC MUX Init
+<6>[    0.112457] C0 [        swapper] kona-dmac-pl330 kona-dmac-pl330.0: PL330 DMAC Revision ID = 0x0002, Revision r1p1
+<6>[    0.112670] C0 [        swapper] Loaded driver for PL330 DMAC-0 kona-dmac-pl330
+<6>[    0.112701] C0 [        swapper] 	DBUFF-128x8bytes Num_Chans-8 Num_Peri-16 Num_Events-32
+<6>[    0.112854] C0 [        swapper] pm_log_buf v:0xde805000, p:0xc0a60160
+<2>[    0.112884] C0 [        swapper] &&&&&&&&&&&&&&&&&&&&&&&&&&&&&& Successful &&&&&&&&&
+<6>[    0.112945] C0 [        swapper] Broadcom USB HSOTGCTRL Driver
+<3>[    0.113006] C0 [        swapper] hsotgctrl_clk=on, clk_usage=0
+<6>[    0.126098] C0 [        swapper] Switched to non-cached __log_buf
+<6>[    0.126129] C0 [        swapper] sec_getlog_supply_kloginfo: 0xddb80000
+<7>[    0.126770] C0 [        swapper] ipc:cpStart(): enter
+<7>[    0.129943] C0 [        swapper] ipc:cpStart(): cleared sh mem
+<7>[    0.129974] C0 [        swapper] ipc:cpStart(): main addr 0x20438
+<7>[    0.129974] C0 [        swapper] ipc:cpStart(): modem (R4 COMMS) started ...
+<6>[    0.130462] C0 [        swapper] Broadcom BSC (I2C) Driver
+<6>[    0.130645] C0 [        swapper] bsc-i2c bsc-i2c.0: bus 0 at speed 5
+<6>[    0.131072] C0 [    kworker/0:0] bcm_hsotgctrl bcm_hsotgctrl: Do HSOTGCTRL wakeup
+<3>[    0.131103] C0 [    kworker/0:0] hsotgctrl_clk=on, clk_usage=1
+<6>[    0.141052] C0 [        swapper] bsc-i2c bsc-i2c.0: bus 0 at speed 5
+<6>[    0.141082] C0 [        swapper] Broadcom BSC (I2C) Driver
+<6>[    0.141265] C0 [        swapper] bsc-i2c bsc-i2c.1: bus 1 at speed 5
+<6>[    0.141510] C0 [        swapper] bsc-i2c bsc-i2c.1: bus 1 at speed 5
+<6>[    0.141571] C0 [        swapper] Broadcom BSC (I2C) Driver
+<6>[    0.141754] C0 [        swapper] bsc-i2c bsc-i2c.2: bus 2 at speed 5
+<6>[    0.142211] C0 [        swapper] bsc-i2c bsc-i2c.2: bus 2 at speed 5
+<6>[    0.142242] C0 [        swapper] Broadcom BSC (I2C) Driver
+<6>[    0.151062] C0 [        swapper] bsc-i2c bsc-i2c.3: bus 3 at speed 5
+<6>[    0.151672] C0 [        swapper] bsc-i2c bsc-i2c.3: bus 3 at speed 5
+<6>[    0.151733] C0 [        swapper] Broadcom BSC (I2C) Driver
+<6>[    0.151916] C0 [        swapper] bsc-i2c bsc-i2c.4: bus 4 at speed 7
+<6>[    0.152404] C0 [        swapper] bsc-i2c bsc-i2c.4: HS mode clock rate is set to 26000000
+<6>[    0.152496] C0 [        swapper] bsc-i2c bsc-i2c.4: Adapter is switched to HS mode
+<6>[    0.152526] C0 [        swapper] bsc-i2c bsc-i2c.4: bus 4 at speed 7
+<6>[    0.156555] C0 [        swapper] iommu-m4u: Attach m4u ops to platform bus
+<6>[    0.234619] C0 [        swapper] bio: create slab <bio-0> at 0
+<6>[    0.235595] C0 [        swapper] [BCMLOG_ModuleInit]g_module.buffer=0x0, g_module.buffer_size=4194304
+<3>[    0.235626] C0 [        swapper] [BCMLOG_ModuleInit] Forced to allocate 4MB mtt log buffer
+<6>[    0.269836] C0 [        swapper] bcmlog:vm area:start:0xde8d4000, size:4000
+<6>[    0.269866] C0 [        swapper] brcm_netconsole_register_callbacks
+<6>[    0.270477] C0 [        swapper] bcmpmu59xxx_i2c_probe
+<6>[    0.270507] C0 [        swapper] bcmpmu59xxx_i2c_probe called
+<6>[    0.270568] C0 [        swapper] bcmpmu59xxx_i2c_probe: i2c log buff phy_addr 9f958000 virt_addr de8d2000
+<6>[    0.270599] C0 [        swapper] mach_init_sequencer
+<6>[    0.271148] C0 [        swapper]  <bcmpmu59xxx_probe>
+<6>[    0.271514] C0 [        swapper] bcmpmu59xxx_init_pmurev_info: pmu revision info
+<6>[    0.271545] C0 [        swapper] PMU Gen id = 0x31
+<6>[    0.271545] C0 [        swapper] PMU Project id = 0x54
+<6>[    0.271575] C0 [        swapper] PMU Digital Revison = 0x1
+<6>[    0.271606] C0 [        swapper] PMU Analog Revision = 0x2
+<6>[    0.284088] C0 [        swapper] ACLD: Disabled!
+<6>[    0.284088] C0 [        swapper] bcmpmu->flags = 0x1
+<6>[    0.284545] C0 [        swapper] ###########bcmpmu_regulator_probe############: called
+<6>[    0.284576] C0 [        swapper] bcmpmu_regulator_probe:id:0, name:rfldo dsm_mode=1 pc_map=2
+<6>[    0.285766] C0 [        swapper] bcmpmuldo_get_voltage:id = 0, reg[1000096] = d8
+<6>[    0.285797] C0 [        swapper] rfldo: 1800 <--> 3300 mV at 2700 mV 
+<6>[    0.285919] C0 [        swapper] bcmpmuldo_get_voltage:id = 0, reg[1000096] = d8
+<6>[    0.286010] C0 [        swapper] bcmpmu_regulator_probe:id:1, name:camldo1 dsm_mode=1 pc_map=6
+<6>[    0.287078] C0 [        swapper] bcmpmuldo_get_voltage:id = 1, reg[1000097] = b1
+<6>[    0.287109] C0 [        swapper] camldo: 1800 <--> 3300 mV at 3000 mV 
+<6>[    0.287231] C0 [        swapper] bcmpmuldo_get_voltage:id = 1, reg[1000097] = b1
+<6>[    0.287322] C0 [        swapper] bcmpmu_regulator_probe:id:2, name:camldo2 dsm_mode=1 pc_map=7
+<6>[    0.288391] C0 [        swapper] bcmpmuldo_get_voltage:id = 2, reg[1000098] = b0
+<6>[    0.288421] C0 [        swapper] camldo2: 1800 <--> 3300 mV at 3000 mV 
+<6>[    0.288543] C0 [        swapper] bcmpmuldo_get_voltage:id = 2, reg[1000098] = b0
+<6>[    0.288604] C0 [        swapper] bcmpmu_regulator_probe:id:3, name:simldo1 dsm_mode=1 pc_map=1
+<6>[    0.289245] C0 [        swapper] bcmpmuldo_get_voltage:id = 3, reg[1000099] = 88
+<6>[    0.289245] C0 [        swapper] simldo1: 1800 <--> 3300 mV at 1800 mV 
+<6>[    0.289367] C0 [        swapper] bcmpmuldo_get_voltage:id = 3, reg[1000099] = 88
+<6>[    0.289459] C0 [        swapper] bcmpmu_regulator_probe:id:4, name:simldo2 dsm_mode=1 pc_map=1
+<6>[    0.290069] C0 [        swapper] bcmpmuldo_get_voltage:id = 4, reg[100009a] = c8
+<6>[    0.290100] C0 [        swapper] simldo2: 1800 <--> 3300 mV at 1800 mV 
+<6>[    0.290222] C0 [        swapper] bcmpmuldo_get_voltage:id = 4, reg[100009a] = c8
+<6>[    0.290283] C0 [        swapper] bcmpmu_regulator_probe:id:5, name:sdldo dsm_mode=0 pc_map=7
+<6>[    0.290893] C0 [        swapper] bcmpmuldo_get_voltage:id = 5, reg[100009b] = b0
+<6>[    0.290924] C0 [        swapper] sdldo: 1800 <--> 3300 mV at 3000 mV 
+<6>[    0.291046] C0 [        swapper] bcmpmuldo_get_voltage:id = 5, reg[100009b] = b0
+<6>[    0.291137] C0 [        swapper] bcmpmu_regulator_probe:id:6, name:sdxldo dsm_mode=0 pc_map=7
+<6>[    0.291839] C0 [        swapper] bcmpmuldo_get_voltage:id = 6, reg[100009c] = b0
+<6>[    0.291870] C0 [        swapper] sdxldo: 1800 <--> 3300 mV at 3000 mV 
+<6>[    0.291992] C0 [        swapper] bcmpmuldo_get_voltage:id = 6, reg[100009c] = b0
+<6>[    0.292083] C0 [        swapper] bcmpmu_regulator_probe:id:7, name:mmcldo1 dsm_mode=0 pc_map=7
+<6>[    0.292694] C0 [        swapper] bcmpmuldo_get_voltage:id = 7, reg[100009d] = a0
+<6>[    0.292724] C0 [        swapper] mmcldo1: 1800 <--> 3300 mV at 2800 mV 
+<6>[    0.292846] C0 [        swapper] bcmpmuldo_get_voltage:id = 7, reg[100009d] = a0
+<6>[    0.292938] C0 [        swapper] bcmpmu_regulator_probe:id:8, name:mmcldo2 dsm_mode=0 pc_map=7
+<6>[    0.293518] C0 [        swapper] bcmpmuldo_get_voltage:id = 8, reg[100009e] = a0
+<6>[    0.293548] C0 [        swapper] mmcldo2: 1800 <--> 3300 mV at 2800 mV 
+<6>[    0.293670] C0 [        swapper] bcmpmuldo_get_voltage:id = 8, reg[100009e] = a0
+<6>[    0.293731] C0 [        swapper] bcmpmu_regulator_probe:id:9, name:audldo dsm_mode=2 pc_map=6
+<6>[    0.294830] C0 [        swapper] bcmpmuldo_get_voltage:id = 9, reg[100009f] = e8
+<6>[    0.294860] C0 [        swapper] audldo: 1800 <--> 3300 mV at 2900 mV normal idle standby
+<6>[    0.294982] C0 [        swapper] bcmpmuldo_get_voltage:id = 9, reg[100009f] = e8
+<6>[    0.295074] C0 [        swapper] bcmpmu_regulator_probe:id:10, name:micldo dsm_mode=0 pc_map=0
+<6>[    0.295471] C0 [        swapper] micldo: 1800 mV 
+<6>[    0.295593] C0 [        swapper] bcmpmuldo_get_voltage:id = 10, reg[0] = 0
+<6>[    0.295684] C0 [        swapper] bcmpmu_regulator_probe:id:11, name:usbldo dsm_mode=2 pc_map=7
+<6>[    0.296752] C0 [        swapper] bcmpmuldo_get_voltage:id = 11, reg[10000a1] = be
+<6>[    0.296783] C0 [        swapper] usbldo: 1800 <--> 3300 mV at 3300 mV 
+<6>[    0.296905] C0 [        swapper] bcmpmuldo_get_voltage:id = 11, reg[10000a1] = be
+<6>[    0.296997] C0 [        swapper] bcmpmu_regulator_probe:id:12, name:vibldo dsm_mode=0 pc_map=7
+<6>[    0.297576] C0 [        swapper] bcmpmuldo_get_voltage:id = 12, reg[10000a2] = a8
+<6>[    0.297607] C0 [        swapper] vibldo: 1800 <--> 3300 mV at 2900 mV 
+<6>[    0.297729] C0 [        swapper] bcmpmuldo_get_voltage:id = 12, reg[10000a2] = a8
+<6>[    0.297821] C0 [        swapper] bcmpmu_regulator_probe:id:13, name:gpldo1 dsm_mode=0 pc_map=0
+<6>[    0.298431] C0 [        swapper] bcmpmuldo_get_voltage:id = 13, reg[101001a] = a0
+<6>[    0.298431] C0 [        swapper] gpldo1: 1200 <--> 3300 mV at 2800 mV 
+<6>[    0.298583] C0 [        swapper] bcmpmuldo_get_voltage:id = 13, reg[101001a] = a0
+<6>[    0.298645] C0 [        swapper] bcmpmu_regulator_probe:id:14, name:gpldo2 dsm_mode=0 pc_map=0
+<6>[    0.299255] C0 [        swapper] bcmpmuldo_get_voltage:id = 14, reg[101001b] = b0
+<6>[    0.299285] C0 [        swapper] gpldo2: 1200 <--> 3300 mV at 3000 mV 
+<6>[    0.299407] C0 [        swapper] bcmpmuldo_get_voltage:id = 14, reg[101001b] = b0
+<6>[    0.299499] C0 [        swapper] bcmpmu_regulator_probe:id:15, name:gpldo3 dsm_mode=0 pc_map=2
+<6>[    0.300109] C0 [        swapper] bcmpmuldo_get_voltage:id = 15, reg[101001c] = b8
+<6>[    0.300140] C0 [        swapper] gpldo3: 1200 <--> 3300 mV at 3300 mV 
+<6>[    0.300262] C0 [        swapper] bcmpmuldo_get_voltage:id = 15, reg[101001c] = b8
+<6>[    0.300323] C0 [        swapper] bcmpmu_regulator_probe:id:16, name:tcxldo dsm_mode=0 pc_map=0
+<6>[    0.301544] C0 [        swapper] bcmpmuldo_get_voltage:id = 16, reg[101001d] = b8
+<6>[    0.301574] C0 [        swapper] tcxldo: 1800 <--> 3300 mV at 3300 mV 
+<6>[    0.301696] C0 [        swapper] bcmpmuldo_get_voltage:id = 16, reg[101001d] = b8
+<6>[    0.301757] C0 [        swapper] bcmpmu_regulator_probe:id:17, name:lvldo1 dsm_mode=0 pc_map=7
+<6>[    0.302368] C0 [        swapper] bcmpmuldo_get_voltage:id = 17, reg[101001e] = 98
+<6>[    0.302398] C0 [        swapper] lvldo1: 1000 <--> 1786 mV at 1214 mV 
+<6>[    0.302520] C0 [        swapper] bcmpmuldo_get_voltage:id = 17, reg[101001e] = 98
+<6>[    0.302581] C0 [        swapper] bcmpmu_regulator_probe:id:18, name:lvldo2 dsm_mode=0 pc_map=7
+<6>[    0.303222] C0 [        swapper] bcmpmuldo_get_voltage:id = 18, reg[101001f] = b8
+<6>[    0.303253] C0 [        swapper] lvldo2: 1000 <--> 1786 mV at 1786 mV 
+<6>[    0.303375] C0 [        swapper] bcmpmuldo_get_voltage:id = 18, reg[101001f] = b8
+<6>[    0.303466] C0 [        swapper] bcmpmu_regulator_probe:id:19, name:vsr dsm_mode=0 pc_map=7
+<6>[    0.304321] C0 [        swapper] bcmpmuldo_get_voltage:id = 19, reg[10000d2] = 64
+<6>[    0.304351] C0 [        swapper] vsrldo: 860 <--> 1800 mV at 1200 mV 
+<6>[    0.304473] C0 [        swapper] bcmpmuldo_get_voltage:id = 19, reg[10000d2] = 64
+<6>[    0.304565] C0 [        swapper] bcmpmu_regulator_probe:id:20, name:csr dsm_mode=2 pc_map=4
+<6>[    0.305999] C0 [        swapper] bcmpmuldo_get_voltage:id = 20, reg[10000c0] = 28
+<6>[    0.306030] C0 [        swapper] csrldo: 700 <--> 1440 mV at 1240 mV 
+<4>[    0.306060] C0 [        swapper] csrldo: Voltage range but no REGULATOR_CHANGE_VOLTAGE
+<6>[    0.306182] C0 [        swapper] bcmpmuldo_get_voltage:id = 20, reg[10000c0] = 28
+<6>[    0.306243] C0 [        swapper] bcmpmu_regulator_probe:id:21, name:msr dsm_mode=1 pc_map=2
+<6>[    0.307678] C0 [        swapper] bcmpmuldo_get_voltage:id = 21, reg[10000c9] = 30
+<6>[    0.307708] C0 [        swapper] mmsrldo: 860 <--> 1800 mV at 1320 mV 
+<4>[    0.307739] C0 [        swapper] mmsrldo: Voltage range but no REGULATOR_CHANGE_VOLTAGE
+<6>[    0.307861] C0 [        swapper] bcmpmuldo_get_voltage:id = 21, reg[10000c9] = 30
+<6>[    0.307922] C0 [        swapper] bcmpmu_regulator_probe:id:22, name:sdsr1 dsm_mode=1 pc_map=7
+<6>[    0.309570] C0 [        swapper] bcmpmuldo_get_voltage:id = 22, reg[10000cc] = 68
+<6>[    0.309570] C0 [        swapper] sdsr1ldo: 860 <--> 1800 mV at 1240 mV 
+<4>[    0.309600] C0 [        swapper] sdsr1ldo: Voltage range but no REGULATOR_CHANGE_VOLTAGE
+<6>[    0.309722] C0 [        swapper] bcmpmuldo_get_voltage:id = 22, reg[10000cc] = 68
+<6>[    0.309814] C0 [        swapper] bcmpmu_regulator_probe:id:23, name:sdsr2 dsm_mode=1 pc_map=6
+<6>[    0.311492] C0 [        swapper] bcmpmuldo_get_voltage:id = 23, reg[10000cf] = 68
+<6>[    0.311523] C0 [        swapper] sdsr2ldo: 860 <--> 1800 mV at 1240 mV 
+<4>[    0.311523] C0 [        swapper] sdsr2ldo: Voltage range but no REGULATOR_CHANGE_VOLTAGE
+<6>[    0.311676] C0 [        swapper] bcmpmuldo_get_voltage:id = 23, reg[10000cf] = 68
+<6>[    0.311737] C0 [        swapper] bcmpmu_regulator_probe:id:24, name:iosr1 dsm_mode=1 pc_map=7
+<6>[    0.312835] C0 [        swapper] bcmpmuldo_get_voltage:id = 24, reg[10000c3] = 7e
+<6>[    0.312835] C0 [        swapper] iosr1ldo: 860 <--> 1800 mV at 1800 mV 
+<4>[    0.312866] C0 [        swapper] iosr1ldo: Voltage range but no REGULATOR_CHANGE_VOLTAGE
+<6>[    0.312988] C0 [        swapper] bcmpmuldo_get_voltage:id = 24, reg[10000c3] = 7e
+<6>[    0.313049] C0 [        swapper] bcmpmu_regulator_probe:id:25, name:iosr2 dsm_mode=0 pc_map=0
+<6>[    0.313659] C0 [        swapper] bcmpmuldo_get_voltage:id = 25, reg[10000c6] = 7e
+<6>[    0.313690] C0 [        swapper] iosr2ldo: 860 <--> 1800 mV at 1800 mV 
+<4>[    0.313720] C0 [        swapper] iosr2ldo: Voltage range but no REGULATOR_CHANGE_VOLTAGE
+<6>[    0.313842] C0 [        swapper] bcmpmuldo_get_voltage:id = 25, reg[10000c6] = 7e
+<6>[    0.316406] C0 [        swapper] bcmpmu59xxx_irq_probe, called.
+<6>[    0.320465] C0 [        swapper] bcmpmu_accy_probe, called
+<6>[    0.320495] C0 [        swapper] bcmpmu_accy_probe: usb_init_work scheduled.
+<6>[    0.320526] C0 [        swapper] bcmpmu59xxx_set_irq_mask: irq 0 mask 1
+<6>[    0.320556] C0 [        swapper] bcmpmu59xxx_set_irq_mask: addr 16777264 bit 1
+<6>[    0.320739] C0 [        swapper] bcmpmu59xxx_set_irq_mask: irq 1 mask 1
+<6>[    0.320770] C0 [        swapper] bcmpmu59xxx_set_irq_mask: addr 16777264 bit 2
+<6>[    0.321105] C0 [        swapper] bcmpmu59xxx_set_irq_mask: irq 34 mask 1
+<6>[    0.321350] C0 [        swapper] bcmpmu59xxx_set_irq_mask: addr 16777268 bit 4
+<6>[    0.321624] C0 [        swapper] bcmpmu59xxx_set_irq_mask: irq 35 mask 1
+<6>[    0.321655] C0 [        swapper] bcmpmu59xxx_set_irq_mask: addr 16777268 bit 8
+<6>[    0.321990] C0 [        swapper] bcmpmu59xxx_set_irq_mask: irq 29 mask 1
+<6>[    0.322021] C0 [        swapper] bcmpmu59xxx_set_irq_mask: addr 16777267 bit 32
+<6>[    0.322387] C0 [        swapper] bcmpmu59xxx_set_irq_mask: irq 28 mask 1
+<6>[    0.322418] C0 [        swapper] bcmpmu59xxx_set_irq_mask: addr 16777267 bit 16
+<6>[    0.322784] C0 [        swapper] bcmpmu59xxx_set_irq_mask: irq 25 mask 1
+<6>[    0.322814] C0 [        swapper] bcmpmu59xxx_set_irq_mask: addr 16777267 bit 2
+<6>[    0.323150] C0 [        swapper] bcmpmu59xxx_set_irq_mask: irq 24 mask 1
+<6>[    0.323181] C0 [        swapper] bcmpmu59xxx_set_irq_mask: addr 16777267 bit 1
+<6>[    0.323547] C0 [        swapper] bcmpmu59xxx_set_irq_mask: irq 7 mask 1
+<6>[    0.323577] C0 [        swapper] bcmpmu59xxx_set_irq_mask: addr 16777264 bit 128
+<6>[    0.324340] C0 [        swapper] ###<bcmpmu_accy_check_BC12_EN> MBCCTRL5 42
+<6>[    0.324371] C0 [        swapper] <bcmpmu_accy_check_BC12_EN> BC12 is disabled
+<6>[    0.324523] C0 [        swapper] ###<paccy_set_ldo_bit> MBCCTRL5 42
+<5>[    0.325714] C0 [        swapper] SCSI subsystem initialized
+<6>[    0.326171] C0 [        swapper] usbcore: registered new interface driver usbfs
+<6>[    0.326385] C0 [        swapper] usbcore: registered new interface driver hub
+<6>[    0.326599] C0 [        swapper] usbcore: registered new device driver usb
+<6>[    0.326629] C0 [        swapper] Broadcom USB OTG Transceiver Driver
+<6>[    0.326690] C0 [        swapper] bcmpmu_otg_xceiv bcmpmu_otg_xceiv.-2: Probing started...
+<4>[    0.326782] C0 [        swapper] _regulator_enable-rdev->use_count:1-skip calling enable()
+<4>[    0.328918] C0 [        swapper] USBD] otg_enable=0, regulator eanble =1 ,xceiv_data->bcm_hsotg_regulator = ddc5fc80
+<3>[    0.328979] C0 [        swapper] hsotgctrl_clk=on, clk_usage=1
+<6>[    0.578338] C0 [        swapper] bcmpmu_otg_xceiv bcmpmu_otg_xceiv.-2: Probing successful
+<6>[    0.579681] C0 [        swapper] i2c-gpio i2c-gpio.8: using pins 113 (SDA) and 114 (SCL)
+<6>[    0.579864] C0 [        swapper] Linux media interface: v0.10
+<6>[    0.580047] C0 [        swapper] Linux video capture interface: v2.00
+<7>[    0.580566] C0 [        swapper] bcmpmu_adc_probe: called
+<6>[    0.581115] C0 [        swapper] wd_tapper wd_tapper.0: Probe Success
+<6>[    0.582275] C0 [        swapper] iommu-m4u: iommu_m4u_init
+<6>[    0.582336] C0 [        swapper] iommu-m4u: Probe: via platform_data
+<6>[    0.582366] C0 [        swapper] iommu-m4u: iova range(0x80000000 - 0xfffff000)
+<6>[    0.582366] C0 [        swapper] iommu-m4u: reg(3500a000) size(1000)
+<6>[    0.582397] C0 [        swapper] iommu-m4u: garbage_page(0x9fa41000)
+<6>[    0.585693] C0 [        swapper] iommu-m4u: pt base(0x9ec00000) size(0x00200000)
+<6>[    0.585754] C0 [        swapper] iommu-m4u: xfifo base(0x9fa43000) size(0x00001000)
+<6>[    0.585876] C0 [        swapper] iommu-m4u: probe success (iommu-mm) - dev(c09c07c0) mdata(0xddc022c0) irq(213) reg-base(0xfd10a000)
+<6>[    0.586181] C0 [        swapper] iovmm-: iovmm_init
+<6>[    0.586273] C0 [        swapper] iovmm-: Probe: via platform_data
+<6>[    0.586547] C0 [        swapper] iovmm-: Created mapping(ddc07d80) domain(ddc69500) for iova(0xc0000000 - 0xf0000000) bitmap(ddc88000) order(0)
+<6>[    0.586608] C0 [        swapper] iovmm-: Created mapping(ddc07d80) domain(ddc69500) for iova(0xc0000000 - 0xf0000000) order(0)
+<6>[    0.586639] C0 [        swapper] iovmm-: Probe: via platform_data
+<6>[    0.586730] C0 [        swapper] iovmm-: Created mapping(ddc69440) domain(ddc693c0) for iova(0xf0000000 - 0xfff00000) bitmap(ddc90000) order(0)
+<6>[    0.586791] C0 [        swapper] iovmm-: Created mapping(ddc69440) domain(ddc693c0) for iova(0xf0000000 - 0xfff00000) order(0)
+<6>[    0.587158] C0 [        swapper] Advanced Linux Sound Architecture Driver Version 1.0.25.
+<6>[    0.588378] C0 [        swapper] Bluetooth: Core ver 2.16
+<6>[    0.588562] C0 [        swapper] NET: Registered protocol family 31
+<6>[    0.588592] C0 [        swapper] Bluetooth: HCI device and connection manager initialized
+<6>[    0.588623] C0 [        swapper] Bluetooth: HCI socket layer initialized
+<6>[    0.588653] C0 [        swapper] Bluetooth: L2CAP socket layer initialized
+<6>[    0.588684] C0 [        swapper] Bluetooth: SCO socket layer initialized
+<6>[    0.589355] C0 [    kworker/0:0] cfg80211: Calling CRDA to update world regulatory domain
+<6>[    0.590454] C0 [        swapper] [FG]:bcmpmu_fg_probe
+<6>[    0.590698] C0 [        swapper] [FG]:VFLOATMAX register is locked
+<6>[    0.590820] C0 [        swapper] wd_tapper_add_timeout_req: client: fg timeout: -1
+<6>[    0.590850] C0 [        swapper] wd_tapper_timeout_update: new timeout: 9830400 ticks
+<6>[    0.591064] C0 [        swapper] [FG]:main battery present
+<6>[    0.593139] C0 [        swapper] [FG]:Using SW maintenance charging mode
+<6>[    0.594024] C0 [        swapper] bcmpmu_spa_pb_probe
+<6>[    0.594207] C0 [        swapper] bcmpmu_spa_pb_chrgr_get_property: prop = 0, ret = 0 intval = 0
+<6>[    0.594238] C0 [        swapper] [FG]:bcmpmu_fg_get_current_capacity : capacity 0
+<6>[    0.594238] C0 [        swapper] bcmpmu_spa_pb_chrgr_get_property: prop = 31, ret = 0 intval = 0
+<6>[    0.595062] C0 [    kworker/u:0] [FG]:set CIC sample rate to 2
+<6>[    0.596374] C0 [        swapper] bcmpmu_spa_pb_chrgr_get_property: prop = 11, ret = 0 intval = 3670
+<6>[    0.596588] C0 [        swapper] bcmpmu_spa_pb_chrgr_get_property: prop = 33, ret = 0 intval = 292
+<6>[    0.596801] C0 [        swapper] bcmpmu_spa_pb_chrgr_get_property: prop = 3, ret = 0 intval = 1
+<6>[    0.596832] C0 [        swapper] bcmpmu_spa_pb_chrgr_get_property: POWER_SUPPLY_PROP_CURRENT_NOW
+<6>[    0.596862] C0 [        swapper] bcmpmu_spa_pb_chrgr_get_property: prop = 14, ret = 0 intval = -1063184216
+<6>[    0.596893] C0 [        swapper] bcmpmu_spa_pb_chrgr_get_property: POWER_SUPPLY_PROP_CHARGE_FULL_DESIGN
+<6>[    0.596923] C0 [        swapper] bcmpmu_spa_pb_chrgr_get_property: prop = 18, ret = 0 intval = -1063184152
+<6>[    0.597137] C0 [        swapper] bcmpmu_spa_pb_chrgr_get_property: prop = 35, ret = 0 intval = 200
+<6>[    0.597320] C0 [        swapper] bcmpmu59xxx_set_irq_mask: irq 8 mask 1
+<6>[    0.597320] C0 [        swapper] bcmpmu59xxx_set_irq_mask: addr 16777265 bit 1
+<6>[    0.597412] C0 [    kworker/0:2] bcmpmu_spa_pb_chrgr_get_property: prop = 0, ret = 0 intval = 0
+<6>[    0.597442] C0 [    kworker/0:2] [FG]:bcmpmu_fg_get_current_capacity : capacity 0
+<6>[    0.597473] C0 [    kworker/0:2] bcmpmu_spa_pb_chrgr_get_property: prop = 31, ret = 0 intval = 0
+<6>[    0.597564] C0 [        swapper] bcmpmu59xxx_set_irq_mask: irq 9 mask 1
+<6>[    0.597595] C0 [        swapper] bcmpmu59xxx_set_irq_mask: addr 16777265 bit 2
+<6>[    0.598114] C0 [        swapper] bcmpmu59xxx_set_irq_mask: irq 12 mask 1
+<6>[    0.598144] C0 [        swapper] bcmpmu59xxx_set_irq_mask: addr 16777265 bit 16
+<6>[    0.598510] C0 [        swapper] bcmpmu59xxx_set_irq_mask: irq 11 mask 1
+<6>[    0.598541] C0 [        swapper] bcmpmu59xxx_set_irq_mask: addr 16777265 bit 8
+<6>[    0.598907] C0 [        swapper] bcmpmu59xxx_set_irq_mask: irq 13 mask 1
+<6>[    0.598907] C0 [        swapper] bcmpmu59xxx_set_irq_mask: addr 16777265 bit 32
+<6>[    0.600280] C0 [        swapper] Switching to clocksource gpt_source_2
+<6>[    0.608215] C0 [    kworker/0:2] bcmpmu_spa_pb_chrgr_get_property: prop = 11, ret = 0 intval = 3623
+<6>[    0.608459] C0 [    kworker/0:2] bcmpmu_spa_pb_chrgr_get_property: prop = 33, ret = 0 intval = 292
+<6>[    0.608703] C0 [    kworker/0:2] bcmpmu_spa_pb_chrgr_get_property: prop = 3, ret = 0 intval = 1
+<6>[    0.608734] C0 [    kworker/0:2] bcmpmu_spa_pb_chrgr_get_property: POWER_SUPPLY_PROP_CURRENT_NOW
+<6>[    0.608764] C0 [    kworker/0:2] bcmpmu_spa_pb_chrgr_get_property: prop = 14, ret = 0 intval = -1063184216
+<6>[    0.608795] C0 [    kworker/0:2] bcmpmu_spa_pb_chrgr_get_property: POWER_SUPPLY_PROP_CHARGE_FULL_DESIGN
+<6>[    0.608825] C0 [    kworker/0:2] bcmpmu_spa_pb_chrgr_get_property: prop = 18, ret = 0 intval = -1063184152
+<6>[    0.609039] C0 [    kworker/0:2] bcmpmu_spa_pb_chrgr_get_property: prop = 35, ret = 0 intval = 200
+<6>[    0.639678] C0 [        swapper] NET: Registered protocol family 2
+<6>[    0.639953] C0 [        swapper] IP route cache hash table entries: 4096 (order: 2, 16384 bytes)
+<6>[    0.641265] C0 [        swapper] TCP established hash table entries: 16384 (order: 5, 131072 bytes)
+<6>[    0.641510] C0 [        swapper] TCP bind hash table entries: 16384 (order: 4, 65536 bytes)
+<6>[    0.641632] C0 [        swapper] TCP: Hash tables configured (established 16384 bind 16384)
+<6>[    0.641662] C0 [        swapper] TCP: reno registered
+<6>[    0.641693] C0 [        swapper] UDP hash table entries: 256 (order: 0, 4096 bytes)
+<6>[    0.641723] C0 [        swapper] UDP-Lite hash table entries: 256 (order: 0, 4096 bytes)
+<6>[    0.642089] C0 [        swapper] NET: Registered protocol family 1
+<6>[    0.642639] C0 [        swapper] RPC: Registered named UNIX socket transport module.
+<6>[    0.642669] C0 [        swapper] RPC: Registered udp transport module.
+<6>[    0.642700] C0 [        swapper] RPC: Registered tcp transport module.
+<6>[    0.642730] C0 [        swapper] RPC: Registered tcp NFSv4.1 backchannel transport module.
+<6>[    0.643585] C0 [        swapper] Unpacking initramfs...
+<6>[    0.668273] C0 [        swapper] Freeing initrd memory: 408K
+<6>[    0.669342] C0 [        swapper] --kona_pm_init : registering cpu_ilde hanlders
+<6>[    0.669403] C0 [        swapper] --kona_pm_init : registering suspend hanlders
+<6>[    0.669433] C0 [        swapper] hawaii_profiler_init
+<6>[    0.669738] C0 [        swapper] avs_drv_probe
+<6>[    0.669769] C0 [        swapper] avs_read_otp: AVS_READ_MEM => mem adr = 34051fb0
+<6>[    0.669799] C0 [        swapper] avs_read_otp: AVS_READ_MEM => virtual addr = fd051fb0
+<6>[    0.669799] C0 [        swapper] row3_val: 0x0_6265
+<6>[    0.669830] C0 [        swapper] avs_read_otp: AVS_READ_MEM => mem adr = 34051fa0
+<6>[    0.669860] C0 [        swapper] avs_read_otp: AVS_READ_MEM => virtual addr = fd051fa0
+<6>[    0.669860] C0 [        swapper] row5_val: 0x0_209a03c
+<6>[    0.669891] C0 [        swapper] ATE_AVS_BIN = 0, CRC = 10, IRDROP = 521, Year = 3, Month = 12, vddfix_vlt_adj = 0
+<6>[    0.669921] C0 [        swapper] VDDFIX spm: 101 VDDVAR SPM: 98
+<6>[    0.669952] C0 [        swapper] VDDVAR_A9 min: 0
+<6>[    0.669952] C0 [        swapper] VDDVAR min: 0 VDDVAR retn min: 0
+<6>[    0.669982] C0 [        swapper] VDDFix retn min: 0
+<6>[    0.669982] C0 [        swapper] Fab source = 0
+<6>[    0.670013] C0 [        swapper] OTP bits are not programmed
+<6>[    0.670013] C0 [        swapper] using IRDROP OSC to identify silicon type...
+<3>[    0.670257] C0 [        swapper] csrldo: operation not allowed
+<6>[    0.670318] C0 [        swapper] Unable to set voltage
+<6>[    0.670471] C0 [        swapper] [IRDROP OSC] silicon type = 0
+<6>[    0.670501] C0 [        swapper] avs_silicon_type_notify : silicon type = 0 freq_id = 1
+<1>[    0.670532] C0 [        swapper] Unknown freqid. Set to max supported
+<6>[    0.670532] C0 [        swapper] get_sr_vlt_table silicon_type = 0, freq_id = 1
+<6>[    0.670562] C0 [        swapper] avs_get_vddvar_aging_margin: silicon = 0, freq = 1
+<6>[    0.670593] C0 [        swapper] REG: pmu_init_platform_hw called
+<6>[    0.670623] C0 [        swapper] MSR retention_voltage: 800mV
+<6>[    0.670623] C0 [        swapper] MSR Retn Voltage ID: 0x1
+<6>[    0.670898] C0 [        swapper] SDSR1 active voltage: 1240mV
+<6>[    0.670928] C0 [        swapper] SDSR1 Active Voltage ID: 0x68
+<6>[    0.671203] C0 [        swapper] SDSR1(AVS) min retn voltage: 900mV, curr val: 900mV
+<6>[    0.671234] C0 [        swapper] SDSR1 Retn voltage ID: 0x6
+<6>[    0.671905] C0 [        swapper] Populated voltage settings for debug
+<6>[    0.671936] C0 [        swapper] avs_find_silicon_type: silicon type: SLOW
+<6>[    0.672149] C0 [        swapper] bmdm watchdog monitor driver initialized
+<6>[    0.672180] C0 [        swapper] dormant_init:secure side dram log buffer; drmt_buf_phy = 0x9f909000
+<6>[    0.672210] C0 [        swapper] dormant_init: proc clock registers buffer = 0xddd27000
+<6>[    0.672241] C0 [        swapper] dormant_init: addnl registers buffer = 0xddd208c0
+<6>[    0.672271] C0 [        swapper] Voltage Table Probe
+<6>[    0.672363] C0 [        swapper] dma vc4lite csl: Ctrl Blk va(deadd000) da(9ee24000) size(0x12c0) 
+<6>[    0.672485] C0 [        swapper] hawaii_cpufreq_init a9_pll_chnl0 OPP0_freq = 499999kHz OPP1_freq = 666666Khz a9_pll_chnl1 freq = 999999Khz
+<6>[    0.672546] C0 [        swapper] kona_cpufreq_init:policy->cur = 999999
+<6>[    0.673004] C0 [        swapper] profiler_probe success
+<6>[    0.673217] C0 [        swapper] kona_memc : inside kona_memc_init
+<6>[    0.673278] C0 [        swapper] kona_memc_probe: ddr freq = 396500000
+<6>[    0.677154] C0 [        swapper] Registering sdcardfs 0.1
+<5>[    0.677215] C0 [        swapper] NFS: Registering the id_resolver key type
+<6>[    0.677734] C0 [        swapper] nfs4filelayout_init: NFSv4 File Layout Driver Registering...
+<6>[    0.677825] C0 [        swapper] fuse init (API version 7.18)
+<6>[    0.678131] C0 [        swapper] msgmni has been set to 921
+<6>[    0.679748] C0 [        swapper] io scheduler noop registered
+<6>[    0.679840] C0 [        swapper] io scheduler cfq registered (default)
+<6>[    0.679901] C0 [        swapper] Broadcom Pulse Width Modulator Driver: 1.00
+<6>[    0.681640] C0 [        swapper] PWM: driver initialized properly[BACKLIGHT] tps61158_backlight_probe
+<6>[    0.683319] C0 [        swapper] Serial: 8250/16550 driver, 4 ports, IRQ sharing disabled
+<6>[    0.685241] C0 [        swapper] serial8250_dw.0: ttyS0 at MMIO 0x3e000000 (irq = 99) is a 16550A
+<6>[    0.685760] C0 [        swapper] serial8250_dw.0: ttyS1 at MMIO 0x3e001000 (irq = 98) is a 16550A
+<6>[    0.686279] C0 [        swapper] serial8250_dw.0: ttyS2 at MMIO 0x3e002000 (irq = 97) is a 16550A
+<6>[    0.689788] C0 [        swapper] console [ttyS2] enabled
+<6>[    0.691955] C0 [        swapper] <h264_ol::h264_ol_separate_init::94> H264 OL Driver Init
+<6>[    0.691955] C0 [        swapper] 
+<6>[    0.692230] C0 [        swapper] mmdma: major(250) 
+<7>[    0.695190] C0 [        swapper] SYSRPC: sysrpc_init()
+<7>[    0.695251] C0 [        swapper] SYSRPC: create_sysrpc_obj()
+<6>[    0.695556] C0 [        swapper] bcmpmu_rpc_probe, called
+<4>[    0.695800] C0 [        swapper] bcm_fuse_net_init_module:: bcm_fuse_net_init_module: <<
+<4>[    0.695892] C0 [        swapper] bcm_fuse_net_attach:: bcm_fuse_net_attach: g_net_dev_tbl[0] = 0xc0a943e0, dev_ptr 0xdd047000
+<4>[    0.695892] C0 [        swapper] bcm_fuse_net_attach:: bcm_fuse_net_attach: entry_stat 0x0
+<4>[    0.696716] C0 [        swapper] bcm_fuse_net_attach:: bcm_fuse_net_attach: g_net_dev_tbl[1] = 0xc0a9444c, dev_ptr 0xdd076800
+<4>[    0.696746] C0 [        swapper] bcm_fuse_net_attach:: bcm_fuse_net_attach: entry_stat 0x0
+<4>[    0.697570] C0 [        swapper] bcm_fuse_net_attach:: bcm_fuse_net_attach: g_net_dev_tbl[2] = 0xc0a944b8, dev_ptr 0xdd076000
+<4>[    0.697601] C0 [        swapper] bcm_fuse_net_attach:: bcm_fuse_net_attach: entry_stat 0x0
+<4>[    0.698364] C0 [        swapper] bcm_fuse_net_attach:: bcm_fuse_net_attach: g_net_dev_tbl[3] = 0xc0a94524, dev_ptr 0xdd02d800
+<4>[    0.698394] C0 [        swapper] bcm_fuse_net_attach:: bcm_fuse_net_attach: entry_stat 0x0
+<4>[    0.699157] C0 [        swapper] bcm_fuse_net_attach:: bcm_fuse_net_attach: g_net_dev_tbl[4] = 0xc0a94590, dev_ptr 0xdd02d000
+<4>[    0.699188] C0 [        swapper] bcm_fuse_net_attach:: bcm_fuse_net_attach: entry_stat 0x0
+<4>[    0.699981] C0 [        swapper] bcm_fuse_net_attach:: bcm_fuse_net_attach: g_net_dev_tbl[5] = 0xc0a945fc, dev_ptr 0xdd03c800
+<4>[    0.700012] C0 [        swapper] bcm_fuse_net_attach:: bcm_fuse_net_attach: entry_stat 0x0
+<4>[    0.701202] C0 [        swapper] bcm_fuse_net_attach:: bcm_fuse_net_attach: g_net_dev_tbl[6] = 0xc0a94668, dev_ptr 0xdd03c000
+<4>[    0.701232] C0 [        swapper] bcm_fuse_net_attach:: bcm_fuse_net_attach: entry_stat 0x0
+<4>[    0.702026] C0 [        swapper] bcm_fuse_net_attach:: bcm_fuse_net_attach: g_net_dev_tbl[7] = 0xc0a946d4, dev_ptr 0xdd0c0800
+<4>[    0.702056] C0 [        swapper] bcm_fuse_net_attach:: bcm_fuse_net_attach: entry_stat 0x0
+<4>[    0.702850] C0 [        swapper] bcm_fuse_net_attach:: bcm_fuse_net_attach: g_net_dev_tbl[8] = 0xc0a94740, dev_ptr 0xdd0c0000
+<4>[    0.702880] C0 [        swapper] bcm_fuse_net_attach:: bcm_fuse_net_attach: entry_stat 0x0
+<4>[    0.703674] C0 [        swapper] bcm_fuse_net_attach:: bcm_fuse_net_attach: g_net_dev_tbl[9] = 0xc0a947ac, dev_ptr 0xdd0c7800
+<4>[    0.703704] C0 [        swapper] bcm_fuse_net_attach:: bcm_fuse_net_attach: entry_stat 0x0
+<4>[    0.704467] C0 [        swapper] bcm_fuse_net_init_module:: bcm_fuse_net_init_module: bcm_fuse_net_config_proc_entry created
+<6>[    0.704498] C0 [        swapper] enter bcm_sec_ModuleInit()
+<6>[    0.704925] C0 [        swapper] exit bcm_sec_ModuleInit()
+<3>[    0.705322] C0 [        swapper] bcm_fuse_vsp_init_module:: vsp: bcm_vsp driver(major 208) installed
+<3>[    0.705718] C0 [        swapper] h264_init
+<3>[    0.706115] C0 [        swapper] h264_init: register platform driver
+<3>[    0.706176] C0 [        swapper] h264_probe
+<6>[    0.706848] C0 [        swapper] BSC: Driver initialized
+<3>[    0.707427] C0 [        swapper] enter gps_kernel_module_init()
+<3>[    0.707611] C0 [        swapper] mydev = 208666624
+<3>[    0.707855] C0 [        swapper] exit sucessfuly gps_kernel_module_init()
+<3>[    0.707885] C0 [        swapper] enter gps_ctl_kernel_module_init()
+<3>[    0.708068] C0 [        swapper] mydev = 207618048
+<3>[    0.708312] C0 [        swapper] status gps_regulator: 0
+<3>[    0.708374] C0 [        swapper] get gps_regulator:0xdd0cf280
+<3>[    0.708404] C0 [        swapper] exit sucessfuly gps_ctl_kernel_module_init()
+<6>[    0.708404] C0 [        swapper] Broadcom logram helper v1
+<6>[    0.708679] C0 [        swapper] ion-bcm: Broadcom ION config driver init
+<6>[    0.708892] C0 [        swapper] ion-bcm: Broadcom ION driver init
+<6>[    0.709167] C0 [        swapper] ion-bcm: Probe: Add (2)heaps via platform_data
+<3>[    0.709197] C0 [        swapper] ion-bcm:     ion-carveout: Memory was not reserved
+<3>[    0.709228] C0 [        swapper] ion-bcm: ion-carveout-extra: Memory was not reserved
+<6>[    0.709259] C0 [        swapper] iovmm-: Attach dev(c09c00b8) to mapping(ddc69440)
+<6>[    0.709259] C0 [        swapper] iommu-m4u: Attach IO device(c09c00b8) to iommu dev(c09c07c0) domain(ddc693c0) mdata(ddc022c0)
+<6>[    0.709289] C0 [        swapper] ion-bcm:     ion-carveout: Linked to iommu-mapping(ddc69440)
+<6>[    0.709320] C0 [        swapper] ion-bcm: Heap(ion-carveout) Type(2) Id(15)
+<6>[    0.709350] C0 [        swapper] ion-bcm: Heap(ion-carveout-extra) Type(2) Id(15)
+<6>[    0.709381] C0 [        swapper] ion-bcm: Probe: Add (1)heaps via platform_data
+<6>[    0.709411] C0 [        swapper] iovmm-: Attach dev(c09c0388) to mapping(ddc69440)
+<6>[    0.709442] C0 [        swapper] iommu-m4u: Attach IO device(c09c0388) to iommu dev(c09c07c0) domain(ddc693c0) mdata(ddc022c0)
+<6>[    0.709472] C0 [        swapper] ion-bcm:       ion-system: Linked to iommu-mapping(ddc69440)
+<6>[    0.709472] C0 [        swapper] ion-bcm: Heap(ion-system) Type(0) Id(0)
+<6>[    0.709533] C0 [        swapper] ion-bcm: Added Heap(ion-system) Type(0) Id(0) Base(0x00000000) Size (0x00000000)
+<6>[    0.709564] C0 [        swapper] ion-bcm: Probe: Add (1)heaps via platform_data
+<6>[    0.709594] C0 [        swapper] iovmm-: Attach dev(c09c0220) to mapping(ddc07d80)
+<6>[    0.709625] C0 [        swapper] iommu-m4u: Attach IO device(c09c0220) to iommu dev(c09c07c0) domain(ddc69500) mdata(ddc022c0)
+<6>[    0.709655] C0 [        swapper] ion-bcm: ion-system-extra: Linked to iommu-mapping(ddc07d80)
+<6>[    0.709686] C0 [        swapper] ion-bcm: Heap(ion-system-extra) Type(0) Id(1)
+<6>[    0.709716] C0 [        swapper] ion-bcm: Added Heap(ion-system-extra) Type(0) Id(1) Base(0x00000000) Size (0x00000000)
+<6>[    0.715240] C0 [        swapper] loop: module loaded
+<6>[    0.715301] C0 [        swapper] pmem: init
+<6>[    0.715545] C0 [        swapper] Pmem initialised with 0 CMA pages
+<4>[    0.715759] C0 [        swapper] rt8973_init, use_muic_rt8973 = 1
+<3>[    0.716613] C0 [        swapper] i2c i2c-8: sendbytes: NAK bailout.
+<4>[    0.750427] C0 [        swapper] i2c-core: driver [rt8973] using legacy suspend method
+<4>[    0.750457] C0 [        swapper] i2c-core: driver [rt8973] using legacy resume method
+<6>[    0.751434] C0 [    kworker/u:0] [FG]:vbat: 3689, curr: 0 ocv: 3689 ocv_cap: 14
+<6>[    0.751647] C0 [        swapper] [BMA2XX] regulator_set_voltage : 0
+<4>[    0.751647] C0 [        swapper] _regulator_enable-rdev->use_count:1-skip calling enable()
+<6>[    0.751678] C0 [        swapper] [BMA2XX] regulator_enable : 0
+<6>[    0.761840] C0 [        swapper] [BMA2XX] BMA2X2_init
+<6>[    0.772247] C0 [        swapper] Bosch Sensortec Device detected!
+<6>[    0.772277] C0 [        swapper] BMA255 registered I2C driver!
+<4>[    0.773803] C0 [    kworker/0:1] do_attach_work:0x4 0x0
+<4>[    0.774200] C0 [    kworker/0:1] USB attached
+<6>[    0.774200] C0 [    kworker/0:1] ftsu6111_usb_cb attached 1
+<6>[    0.774230] C0 [    kworker/0:1] usb_attach USB attached
+<6>[    0.774230] C0 [    kworker/0:1] ==== EXT Charger Insert Event ====para 1
+<6>[    0.774475] C0 [    kworker/0:1] ENV2 val  af , usb valid mask 2
+<6>[    0.774475] C0 [    kworker/0:1] bcmpmu_usb_get, ctrl=16, val=0x1
+<6>[    0.774505] C0 [    kworker/0:1] send_chrgr_insert_event, chrgr change, chrgr_type=0x1
+<6>[    0.774536] C0 [    kworker/0:1] Event send 10
+<6>[    0.774536] C0 [    kworker/0:1] [FG]:charger connected!!
+<6>[    0.774566] C0 [    kworker/0:1] [FG]:Reset Fuel Gauge HW
+<6>[    0.775726] C0 [        swapper] input: accelerometer_sensor as /devices/virtual/input/input0
+<6>[    0.775909] C0 [        swapper] [BMA2XX] bma2x2 place of bma in bma2x2: 4
+<3>[    0.775939] C0 [        swapper] [BMA2XX] Request GPIO_92 Sucess!
+<6>[    0.776062] C0 [        swapper] bma2x2_setup_irq: irq = 392
+<6>[    0.776092] C0 [        swapper] [BMA2XX] request_irq success IRQ_NO:392
+<6>[    0.776672] C0 [        swapper] bcmpmu_audio_probe: called.
+<6>[    0.777526] C0 [    kworker/0:1] bcmpmu_post_spa_event_to_queue: event = 24
+<6>[    0.777557] C0 [    kworker/0:1] bcmpmu_spa_pb_event_hndlr, event=16
+<6>[    0.777587] C0 [    kworker/0:1] bcmpmu_spa_pb_event_hndlr, chrgr type=1
+<6>[    0.777587] C0 [    kworker/0:1] tsu6111_usb_cb attached 1
+<6>[    0.777618] C0 [    kworker/0:1] bcmpmu_spa_pb_work: event = 24
+<6>[    0.777648] C0 [    kworker/0:1] bcmpmu_spa_pb_work: capacity = 0
+<6>[    0.777923] C0 [        swapper] bcmpmu59xxx_set_irq_mask: irq 69 mask 1
+<6>[    0.777954] C0 [        swapper] bcmpmu59xxx_set_irq_mask: addr 16777272 bit 32
+<6>[    0.778228] C0 [        swapper] bcmpmu59xxx_set_irq_mask: irq 70 mask 1
+<6>[    0.778228] C0 [        swapper] bcmpmu59xxx_set_irq_mask: addr 16777272 bit 64
+<3>[    0.778839] C0 [        swapper] bcmbt_rfkill_probe:  Set vreg_gpio: 28, level: Low
+<3>[    0.779083] C0 [        swapper] bcmblt_probe: n_reset: Low [put into reset]
+<6>[    0.779541] C0 [        swapper] st: Version 20101219, fixed bufsize 32768, s/g segs 256
+<4>[    0.781250] C0 [        swapper] +chal_sspi_init
+<4>[    0.781280] C0 [        swapper] -chal_sspi_init(pDevice = 0xc0f0b7d4
+<4>[    0.781280] C0 [        swapper] )
+<6>[    0.781585] C0 [        swapper] kona_sspi_spi kona_sspi_spi.0: master is unqueued, this is deprecated
+<6>[    0.782073] C0 [        swapper] spi_kona_probe: SSP 0 setup done
+<6>[    0.782287] C0 [        swapper] tun: Universal TUN/TAP device driver, 1.6
+<6>[    0.782318] C0 [        swapper] tun: (C) 1999-2004 Max Krasnyansky <maxk@qualcomm.com>
+<6>[    0.782562] C0 [        swapper] PPP generic driver version 2.4.2
+<6>[    0.782958] C0 [        swapper] PPP BSD Compression module registered
+<6>[    0.782989] C0 [        swapper] PPP Deflate Compression module registered
+<6>[    0.783569] C0 [        swapper] PPP MPPE Compression module registered
+<6>[    0.783599] C0 [        swapper] NET: Registered protocol family 24
+<6>[    0.783843] C0 [        swapper] usbcore: registered new interface driver asix
+<6>[    0.784088] C0 [        swapper] usbcore: registered new interface driver smsc95xx
+<6>[    0.784332] C0 [        swapper] usbcore: registered new interface driver cdc_ncm
+<6>[    0.784423] C0 [        swapper] brcm_netconsole: network logging started
+<6>[    0.784454] C0 [        swapper] dwc_otg: version 2.91a 18-FEB-2009
+<3>[    0.846038] C0 [        swapper] hsotgctrl_clk=on, clk_usage=1
+<3>[    0.868377] C0 [        swapper] hsotgctrl_clk=off, clk_usage=1 usb_active:0
+<4>[    0.868408] C0 [        swapper] regulator_set_always_on - before:1
+<4>[    0.868438] C0 [        swapper] regulator_set_always_on - after:0
+<7>[    0.868652] C0 [        swapper] Module dwc_common_port init
+<6>[    0.869781] C0 [        swapper] use workqueue push
+<6>[    0.869812] C0 [        swapper] use workqueue push
+<6>[    0.869812] C0 [        swapper] use workqueue push
+<6>[    0.869842] C0 [        swapper] use workqueue push
+<7>[    0.871032] C0 [        swapper] [mtp_setup] 	line = [1655]
+<6>[    0.872344] C0 [        swapper] android_usb gadget: Mass Storage Function, version: 2009/09/11
+<6>[    0.872375] C0 [        swapper] android_usb gadget: Number of LUNs=1
+<6>[    0.872436] C0 [        swapper]  lun0: LUN: removable file: (no medium)
+<6>[    0.873321] C0 [        swapper] android_usb gadget: android_usb ready
+<4>[    0.873352] C0 [        swapper] DEBUG:DWC_WORKQ_SCHEDULE:: Queueing work: init core, contianer=dd102940
+<3>[    0.873382] C0 [        swapper] bcmpmu_otg_xceiv_set_peripheral xceiv_data = ddb7d400
+<6>[    0.873413] C0 [        swapper] bcmpmu_usb_get, ctrl=22, val=0x0
+<4>[    0.873443] C0 [        swapper] DEBUG:DWC_WORKQ_SCHEDULE:: Queueing work: shutdown core, contianer=dd1028c0
+<6>[    0.873474] C0 [        swapper] bcmpmu_usb_set, ctrl=25, val=0x1
+<6>[    0.873504] C0 [        swapper] == usb_allow_bc_detect
+<4>[    0.873565] C0 [    kworker/u:2] USBD] init=0xc031fad4 state=0x0 
+<4>[    0.873596] C0 [    kworker/u:2] USBD] otg_enable=0, regulator eanble =0 ,xceiv_data->bcm_hsotg_regulator = ddc5fc80
+<4>[    0.873626] C0 [    kworker/u:2] bcmpmu_otg_xceiv_start-59xxx-regulator_enable(xceiv_data->bcm_hsotg_regulator)
+<4>[    0.873657] C0 [    kworker/u:2] _regulator_enable-rdev->use_count:2-skip calling enable()
+<4>[    0.875671] C0 [    kworker/u:2] bcmpmu_otg_xceiv_start-USBLDO ON:1
+<3>[    0.875701] C0 [    kworker/u:2] hsotgctrl_clk=on, clk_usage=0
+<6>[    0.880493] C0 [        swapper] mousedev: PS/2 mouse device common for all mice
+<6>[    0.880737] C0 [        swapper] bcm_keypad_device_driver
+<6>[    0.880828] C0 [        swapper] /home/runner/work/kyleve-kernel-build/kyleve-kernel-build/kernel/drivers/input/keyboard/bcm_keypad.c:<5>bcm_keypad_probe
+<7>[    0.880859] C0 [        swapper] bcm_keypad_probe::bcm_keypad_probe
+<6>[    0.881195] C0 [        swapper] input: bcm_keypad_v2 as /devices/virtual/input/input1
+<6>[    0.881835] C0 [        swapper] /home/runner/work/kyleve-kernel-build/kyleve-kernel-build/kernel/drivers/input/keyboard/bcm_keypad.c:<7>BCM keypad initialization completed...
+<4>[    0.882354] C0 [        swapper] [ TSP ] 
+<4>[    0.882354] C0 [        swapper] ist30xx_probe(), the i2c addr=0x50[TSP] ist30xx_probe
+<6>[    0.882812] C0 [        swapper] input: ist30xx_ts_input as /devices/platform/bsc-i2c.3/i2c-3/3-0050/input/input2
+<3>[    0.883056] C0 [        swapper] ts_power_enable on
+<4>[    0.883148] C0 [        swapper] touch_regulator= -586619584
+<4>[    0.883728] C0 [        swapper] _regulator_enable-rdev->use_count:1-skip calling enable()
+<6>[    0.911376] C0 [    kworker/u:0] [FG]:vbat: 3656, curr: 0 ocv: 3656 ocv_cap: 11
+<4>[    0.920318] C0 [        swapper] [ TSP ] ist30xx_power_on
+<4>[    0.923522] C0 [irq/373-ist30xx] [ TSP ] Invalid touch data - 0: 11(1023, 1023)
+<4>[    0.924346] C0 [        swapper] [ TSP ] tsptype: 1f
+<4>[    0.924377] C0 [        swapper] [ TSP ] TSP IC: 300b300b, tsp_type: f
+<4>[    0.924407] C0 [        swapper] [ TSP ] IC: 300b300b, Bin fw: 30200, param: 33
+<4>[    0.924804] C0 [        swapper] [ TSP ] tsp type: f
+<4>[    0.941162] C0 [        swapper] [ TSP ] Chip ID : 300b300b F/W: 30200 Param: 41
+<4>[    0.941192] C0 [        swapper] [ TSP ] FW: 30200(30200), Param: 41(33)
+<4>[    0.943908] C0 [        swapper] [ TSP ] tkey enable: 1, key num: 2
+<4>[    0.943939] C0 [        swapper] [ TSP ] tkey axis_ch: 12, tx: 0
+<4>[    0.943969] C0 [        swapper] [ TSP ] tkey ch_num[0]: 14, [1]: 13, [2]: 255, [3]: 255, [4]: 255
+<4>[    0.944000] C0 [        swapper] [ TSP ] tscn internal x,y num: 13, 18
+<4>[    0.944000] C0 [        swapper] [ TSP ] tscn module x,y num: 13, 18
+<4>[    0.944030] C0 [        swapper] [ TSP ] tscn dir.txch_y: 1, swap: 0
+<4>[    0.944030] C0 [        swapper] [ TSP ] tscn dir.flip_x, y: 0, 0
+<4>[    0.944458] C0 [        swapper] [ TSP ] calib status: 0x80410cab
+<4>[    1.070587] C0 [        swapper] [ TSP ] Get info: success
+<6>[    1.071777] C0 [    kworker/u:0] [FG]:vbat: 3698, curr: 0 ocv: 3698 ocv_cap: 15
+<6>[    1.071868] C0 [        swapper] bcmpmu59xxx_set_irq_mask: irq 40 mask 1
+<6>[    1.071868] C0 [        swapper] bcmpmu59xxx_set_irq_mask: addr 16777269 bit 1
+<6>[    1.072265] C0 [        swapper] bcmpmu59xxx_set_irq_mask: irq 41 mask 1
+<6>[    1.072296] C0 [        swapper] bcmpmu59xxx_set_irq_mask: addr 16777269 bit 2
+<6>[    1.072937] C0 [        swapper] input: bcmpmu_on as /devices/platform/bsc-i2c.4/i2c-4/4-0008/bcmpmu59xxx-ponkey.-2/input/input3
+<6>[    1.074066] C0 [        swapper] input: bcm_headset as /devices/virtual/input/input4
+<6>[    1.074676] C0 [        swapper] HS GPIO irq 421
+<6>[    1.074707] C0 [        swapper] hs_probe() GPIO used for accessory insertion 1 (1 - yes, 0 - no)
+<6>[    1.074707] C0 [        swapper] HSB press COMP2 irq 164
+<6>[    1.074737] C0 [        swapper] HSB release COMP2 irq inv 155
+<6>[    1.074768] C0 [        swapper] COMP1 irq 163
+<6>[    1.074768] C0 [        swapper] auxmic base is 0xfd10e000
+<6>[    1.074798] C0 [        swapper] aci base is 0xfd10e000
+<6>[    1.075805] C0 [        swapper] headset_hw_init
+<6>[    1.075836] C0 [        swapper] headset_hw_init() - Platform configures gpio 421 for accessory insertion detection 
+<6>[    1.075866] C0 [        swapper] headset_hw_init: gpio config done 
+<6>[    1.075897] C0 [        swapper] Headset HW init done 
+<6>[    1.076599] C0 [        swapper] bcmpmu_rtc_probe: called.
+<6>[    1.077392] C0 [        swapper] bcmpmu_read_time: err=0 time=113.0.1.2.40.41
+<6>[    1.078002] C0 [        swapper] bcmpmu_read_alarm: err=0 enable=0 time=108.0.1.0.0.0
+<6>[    1.078643] C0 [        swapper] bcmpmu_read_time: err=0 time=113.0.1.2.40.42
+<6>[    1.078918] C0 [        swapper] bcmpmu59xxx_rtc bcmpmu59xxx_rtc.-2: rtc core: registered bcmpmu59xxx_rtc as rtc0
+<6>[    1.079650] C0 [        swapper] bcmpmu_read_alarm: err=0 enable=0 time=108.0.1.0.0.0
+<4>[    1.079681] C0 [        swapper] bcmpmu_rtc_probe: enable =1 alarm time=108.0.1.0.0.0
+<4>[    1.079711] C0 [        swapper] bcmpmu_rtc_probe : boot mode is 0 
+<6>[    1.079895] C0 [        swapper] i2c /dev entries driver
+<4>[    1.081604] C0 [        swapper] camdrv_ss camdrv_ss_mod_init :
+<6>[    1.082611] C0 [        swapper] camera 0-0: Probing 0-0
+<4>[    1.082641] C0 [        swapper] soc_camera_probe 
+<6>[    1.082641] C0 [        swapper] hawaii_camera_power:camera power on, 0
+<4>[    1.082672] C0 [        swapper] camdrv_ss_power : cam_id = 0 powering ON ..
+<4>[    1.082702] C0 [        swapper] camdrv_ss_power sr352 : There is no FLASH support
+<4>[    1.082733] C0 [        swapper] camdrv_ss_power : cam_id = 0 power ON. DONE.  [Actually sensor is not powered] !
+<6>[    1.082763] C0 [        swapper] hawaii_camera_reset:camera reset
+<6>[    1.082794] C0 [        swapper] unicam-camera unicam-camera.0: Unicam Camera driver attached to camera 0
+<4>[    1.083221] C0 [        swapper] camdrv_ss_probe sr352 :
+<4>[    1.083251] C0 [        swapper] camdrv_ss_probe camdrv_ss :
+<4>[    1.083282] C0 [        swapper] Start create class for factory test mode !
+<4>[    1.083465] C0 [        swapper] Creat Main cam device !
+<4>[    1.083709] C0 [        swapper] sr352 camdrv_ss_probe : success
+<4>[    1.083740] C0 [        swapper] sr352 camdrv_ss_enum_fmt : index =1, num_entries =1 failed
+<3>[    1.084014] C0 [        swapper] unicam_camera: unicam_camera_remove_device
+<6>[    1.084045] C0 [        swapper] unicam-camera unicam-camera.0: Unicam Camera driver detached from camera 0
+<6>[    1.084075] C0 [        swapper] hawaii_camera_power:camera power off, 1
+<4>[    1.084075] C0 [        swapper] camdrv_ss_power : cam_id = 0 powering OFF ..
+<4>[    1.084106] C0 [        swapper] sr352 camdrv_ss_power : Camera already in Power off state! no need to do anything !
+<6>[    1.084381] C0 [        swapper] bcmpmu_chrgr_probe called
+<4>[    1.084625] C0 [        swapper] spa_ps_init : spa_ps start
+<4>[    1.085754] C0 [        swapper] spa_ps_init : spa_ps end
+<6>[    1.085998] C0 [        swapper] spa_init_config : lpcharging=0, lp_boot_mode=0
+<6>[    1.087432] C0 [        swapper] device-mapper: uevent: version 1.0.3
+<6>[    1.087738] C0 [        swapper] device-mapper: ioctl: 4.22.0-ioctl (2011-10-19) initialised: dm-devel@redhat.com
+<6>[    1.087799] C0 [        swapper] Bluetooth: HCI UART driver ver 2.2
+<6>[    1.087829] C0 [        swapper] Bluetooth: HCIBRCM protocol initialized
+<6>[    1.087890] C0 [        swapper] bcm_bzhw_probe: gpio_bt_wake=32, gpio_host_wake=72
+<6>[    1.088104] C0 [        swapper] bcm_bzhw_init bcm_bzhw_init success
+<6>[    1.088378] C0 [        swapper] cpuidle: using governor ladder
+<6>[    1.088531] C0 [        swapper] cpuidle: using governor menu
+<6>[    1.088714] C0 [        swapper] sdhci: Secure Digital Host Controller Interface driver
+<6>[    1.088745] C0 [        swapper] <6>sdhci: Copyright(c) Pierre Ossman
+<6>[    1.088775] C0 [        swapper] <6>sdhci: modified by Broadcom for SDIO Wireless purposes
+<6>[    1.099792] C0 [        swapper] usbcore: registered new interface driver usbhid
+<6>[    1.099822] C0 [        swapper] usbhid: USB HID core driver
+<6>[    1.099822] C0 [        swapper] zram: num_devices not specified. Using default: 1
+<6>[    1.099853] C0 [        swapper] zram: Creating 1 devices ...
+<6>[    1.101806] C0 [        swapper] ashmem: initialized
+<6>[    1.102050] C0 [        swapper] logger: created 2048K log 'log_main'
+<6>[    1.102264] C0 [        swapper] logger: created 256K log 'log_events'
+<6>[    1.102508] C0 [        swapper] logger: created 256K log 'log_radio'
+<6>[    1.102752] C0 [        swapper] logger: created 256K log 'log_system'
+<6>[    1.102783] C0 [        swapper] sec_getlog_supply_loggerinfo: 0xc0b0b1b8 0xc0d0b1b8 0xc0d4b1b8 0xc0d8b1b8
+<4>[    1.103179] C0 [    kcompcached] RTCC, reclaim 1 pages
+<6>[    1.103515] C0 [        swapper] exFAT: Core Version 1.2.4
+<6>[    1.103515] C0 [        swapper] exFAT: FS Version 1.2.4
+<6>[    1.103576] C0 [        swapper] ALSA Module init called:
+<6>[    1.103668] C0 [        swapper] ALSA-CAPH Driver Probe:
+<6>[    1.103668] C0 [        swapper] 
+<6>[    1.103698] C0 [        swapper]  ffff8b3e:DriverProbe
+<6>[    1.104278] C0 [        swapper] ALSA-CAPH PcmDeviceNew:call AUDIO_Init
+<6>[    1.104309] C0 [        swapper] AUDDRV_RegisterRateChangeCallback, 0xc042c2d8
+<6>[    1.104339] C0 [        swapper] AUDDRV_RegisterHandleCPResetCB
+<6>[    1.104644] C0 [        swapper] AUDDRV_Init
+<6>[    1.104766] C0 [        swapper] ipc:IPCAP_RegisterCPResetHandler(): cp reset handler registered
+<4>[    1.104797] C0 [        swapper] SYS_GenClientID current=64SYS_GenClientID Add new slot=64
+<6>[    1.104888] C0 [        swapper] Audio_InitRpc 64+chal_sspi_init
+<4>[    1.105407] C0 [        swapper] -chal_sspi_init(pDevice = 0xc0f0b7f8
+<4>[    1.105438] C0 [        swapper] )+chal_sspi_init
+<4>[    1.105438] C0 [        swapper] -chal_sspi_init(pDevice = 0xc0f0b81c
+<4>[    1.105468] C0 [        swapper] )
+<6>[    1.105560] C0 [        swapper] 
+<6>[    1.105590] C0 [        swapper]  PcmDeviceNew : PcmDeviceNew err=0
+<6>[    1.108398] C0 [        swapper] 
+<6>[    1.108398] C0 [        swapper]  ffff8b3e:driver register done 0
+<6>[    1.109649] C0 [        swapper] usbcore: registered new interface driver snd-usb-audio
+<6>[    1.111297] C0 [        swapper] oprofile: using arm/armv7-ca9
+<6>[    1.111450] C0 [        swapper] GACT probability NOT on
+<6>[    1.111480] C0 [        swapper] Mirror/redirect action on
+<6>[    1.111480] C0 [        swapper] u32 classifier
+<6>[    1.111511] C0 [        swapper]     Actions configured
+<6>[    1.111541] C0 [        swapper] Netfilter messages via NETLINK v0.30.
+<6>[    1.111602] C0 [        swapper] nf_conntrack version 0.5.0 (7371 buckets, 29484 max)
+<6>[    1.112335] C0 [        swapper] ctnetlink v0.93: registering with nfnetlink.
+<6>[    1.114410] C0 [        swapper] NF_TPROXY: Transparent proxy support initialized, version 4.1.0
+<6>[    1.114440] C0 [        swapper] NF_TPROXY: Copyright (c) 2006-2007 BalaBit IT Ltd.
+<6>[    1.114929] C0 [        swapper] xt_time: kernel timezone is -0000
+<6>[    1.114959] C0 [        swapper] IPVS: Registered protocols ()
+<6>[    1.115051] C0 [        swapper] IPVS: Connection hash table configured (size=4096, memory=32Kbytes)
+<6>[    1.115264] C0 [        swapper] IPVS: Creating netns size=760 id=0
+<6>[    1.115356] C0 [        swapper] IPVS: ipvs loaded.
+<6>[    1.115631] C0 [        swapper] IPv4 over IPv4 tunneling driver
+<6>[    1.117034] C0 [        swapper] ip_tables: (C) 2000-2006 Netfilter Core Team
+<6>[    1.117279] C0 [        swapper] arp_tables: (C) 2002 David S. Miller
+<6>[    1.117370] C0 [        swapper] TCP: cubic registered
+<6>[    1.117401] C0 [        swapper] Initializing XFRM netlink socket
+<6>[    1.117553] C0 [        swapper] NET: Registered protocol family 10
+<4>[    1.120544] C0 [    kworker/u:2] USBD] phy init done
+<6>[    1.130432] C0 [    kworker/0:0] spa_delayed_init_work : SPA_INIT_PROGRESS_START
+<6>[    1.130462] C0 [    kworker/0:0] bcmpmu_spa_pb_chrgr_get_property: prop = 40, ret = 0 intval = 4
+<6>[    1.130493] C0 [    kworker/0:0] spa_event_handler : SPV_EVT_CHARGER - 4 
+<6>[    1.130523] C0 [    kworker/0:0] spa_update_power_supply_charger : Charger Online : USB TYPE
+<6>[    1.130554] C0 [    kworker/0:0] bcmpmu_spa_pb_chrgr_set_property: set current 100
+<6>[    1.130737] C0 [    kworker/0:0] bcmpmu_set_icc_fc: curr = 100 set to val 0
+<6>[    1.130767] C0 [    kworker/0:0] bcmpmu_usb_get, ctrl=21, val=0x1
+<6>[    1.130798] C0 [    kworker/0:0] bcmpmu_spa_pb_chrgr_set_property: POWER_SUPPLY_PROP_CHARGE_FULL_DESIGN
+<6>[    1.130798] C0 [    kworker/0:0] [FG]:set sw eoc current level to: 140
+<6>[    1.130859] C0 [    kworker/0:0] spa_do_status : Do charging 
+<6>[    1.131378] C0 [    kworker/0:5] bcmpmu_spa_pb_chrgr_get_property: prop = 33, ret = 0 intval = 290
+<6>[    1.131622] C0 [    kworker/0:5] bcmpmu_spa_pb_chrgr_get_property: prop = 33, ret = 0 intval = 290
+<6>[    1.131866] C0 [    kworker/0:5] bcmpmu_spa_pb_chrgr_get_property: prop = 33, ret = 0 intval = 290
+<6>[    1.132110] C0 [    kworker/0:5] bcmpmu_spa_pb_chrgr_get_property: prop = 33, ret = 0 intval = 290
+<6>[    1.132354] C0 [    kworker/0:5] bcmpmu_spa_pb_chrgr_get_property: prop = 33, ret = 0 intval = 290
+<6>[    1.132568] C0 [    kworker/0:5] bcmpmu_spa_pb_chrgr_get_property: prop = 33, ret = 0 intval = 290
+<6>[    1.132812] C0 [    kworker/0:5] bcmpmu_spa_pb_chrgr_get_property: prop = 33, ret = 0 intval = 294
+<6>[    1.132995] C0 [        swapper] Mobile IPv6
+<6>[    1.133056] C0 [    kworker/0:5] bcmpmu_spa_pb_chrgr_get_property: prop = 33, ret = 0 intval = 294
+<6>[    1.133148] C0 [        swapper] ip6_tables: (C) 2000-2006 Netfilter Core Team
+<6>[    1.133300] C0 [    kworker/0:5] bcmpmu_spa_pb_chrgr_get_property: prop = 33, ret = 0 intval = 294
+<6>[    1.133514] C0 [    kworker/0:5] bcmpmu_spa_pb_chrgr_get_property: prop = 33, ret = 0 intval = 294
+<6>[    1.133666] C0 [        swapper] IPv6 over IPv4 tunneling driver
+<6>[    1.133758] C0 [    kworker/0:5] bcmpmu_spa_pb_chrgr_get_property: prop = 33, ret = 0 intval = 294
+<6>[    1.134002] C0 [    kworker/0:5] bcmpmu_spa_pb_chrgr_get_property: prop = 33, ret = 0 intval = 294
+<6>[    1.134277] C0 [    kworker/0:5] bcmpmu_spa_pb_chrgr_get_property: prop = 33, ret = 0 intval = 294
+<6>[    1.134552] C0 [    kworker/0:5] bcmpmu_spa_pb_chrgr_get_property: prop = 33, ret = 0 intval = 294
+<6>[    1.135650] C0 [    kworker/0:5] bcmpmu_spa_pb_chrgr_get_property: prop = 33, ret = 0 intval = 294
+<6>[    1.135894] C0 [    kworker/0:5] bcmpmu_spa_pb_chrgr_get_property: prop = 33, ret = 0 intval = 294
+<6>[    1.136138] C0 [    kworker/0:5] bcmpmu_spa_pb_chrgr_get_property: prop = 35, ret = 0 intval = 199
+<6>[    1.136169] C0 [    kworker/0:5] [FG]:bcmpmu_fg_get_current_capacity : capacity 0
+<6>[    1.136169] C0 [    kworker/0:5] bcmpmu_spa_pb_chrgr_get_property: prop = 31, ret = 0 intval = 0
+<6>[    1.136413] C0 [    kworker/0:5] bcmpmu_spa_pb_chrgr_get_property: prop = 11, ret = 0 intval = 3632
+<6>[    1.136657] C0 [    kworker/0:5] bcmpmu_spa_pb_chrgr_get_property: prop = 11, ret = 0 intval = 3632
+<6>[    1.136871] C0 [    kworker/0:5] bcmpmu_spa_pb_chrgr_get_property: prop = 11, ret = 0 intval = 3632
+<6>[    1.137084] C0 [    kworker/0:5] bcmpmu_spa_pb_chrgr_get_property: prop = 11, ret = 0 intval = 3632
+<6>[    1.137695] C0 [        swapper] NET: Registered protocol family 17
+<6>[    1.137756] C0 [        swapper] NET: Registered protocol family 15
+<5>[    1.137878] C0 [        swapper] Bridge firewalling registered
+<6>[    1.137969] C0 [    kworker/0:5] bcmpmu_spa_pb_chrgr_get_property: prop = 11, ret = 0 intval = 3656
+<6>[    1.138214] C0 [    kworker/0:5] bcmpmu_spa_pb_chrgr_get_property: prop = 11, ret = 0 intval = 3656
+<6>[    1.138427] C0 [    kworker/0:5] bcmpmu_spa_pb_chrgr_get_property: prop = 11, ret = 0 intval = 3656
+<6>[    1.138671] C0 [    kworker/0:5] bcmpmu_spa_pb_chrgr_get_property: prop = 11, ret = 0 intval = 3656
+<6>[    1.138885] C0 [    kworker/0:5] bcmpmu_spa_pb_chrgr_get_property: prop = 11, ret = 0 intval = 3656
+<6>[    1.139129] C0 [    kworker/0:5] bcmpmu_spa_pb_chrgr_get_property: prop = 11, ret = 0 intval = 3651
+<6>[    1.139343] C0 [    kworker/0:5] bcmpmu_spa_pb_chrgr_get_property: prop = 11, ret = 0 intval = 3651
+<6>[    1.139587] C0 [    kworker/0:5] bcmpmu_spa_pb_chrgr_get_property: prop = 11, ret = 0 intval = 3651
+<6>[    1.139801] C0 [    kworker/0:5] bcmpmu_spa_pb_chrgr_get_property: prop = 11, ret = 0 intval = 3651
+<6>[    1.139923] C0 [        swapper] Bluetooth: RFCOMM TTY layer initialized
+<6>[    1.139953] C0 [        swapper] Bluetooth: RFCOMM socket layer initialized
+<6>[    1.139984] C0 [        swapper] Bluetooth: RFCOMM ver 1.11
+<6>[    1.139984] C0 [        swapper] Bluetooth: BNEP (Ethernet Emulation) ver 1.3
+<6>[    1.140014] C0 [        swapper] Bluetooth: BNEP filters: protocol multicast
+<6>[    1.140045] C0 [        swapper] Bluetooth: HIDP (Human Interface Emulation) ver 1.2
+<6>[    1.140472] C0 [    kworker/0:5] bcmpmu_spa_pb_chrgr_get_property: prop = 11, ret = 0 intval = 3651
+<6>[    1.140686] C0 [    kworker/0:5] bcmpmu_spa_pb_chrgr_get_property: prop = 11, ret = 0 intval = 3651
+<6>[    1.140930] C0 [    kworker/0:5] bcmpmu_spa_pb_chrgr_get_property: prop = 11, ret = 0 intval = 3637
+<6>[    1.141143] C0 [    kworker/0:5] bcmpmu_spa_pb_chrgr_get_property: prop = 11, ret = 0 intval = 3637
+<6>[    1.141387] C0 [    kworker/0:5] bcmpmu_spa_pb_chrgr_get_property: prop = 3, ret = 0 intval = 1
+<6>[    1.141387] C0 [    kworker/0:5] spa_batt_work : temp=292, temp_adc=199, capacity=0, voltage=3647, vf_status=1
+<6>[    1.141448] C0 [    kworker/0:5] spa_batt_work : charger type = 4, charging status =  1, 0
+<6>[    1.141479] C0 [    kworker/0:5] spa_update_batt_info : capacity = 0
+<6>[    1.141479] C0 [    kworker/0:5]  notified capacity=0
+<6>[    1.141510] C0 [    kworker/0:5] spa_update_batt_info : voltage = 3647
+<6>[    1.150573] C0 [        swapper] L2TP core driver, V2.0
+<6>[    1.150604] C0 [        swapper] PPPoL2TP kernel driver, V2.0
+<6>[    1.150695] C0 [        swapper] NET: Registered protocol family 35
+<6>[    1.150817] C0 [        swapper] lib80211: common routines for IEEE802.11 drivers
+<7>[    1.150848] C0 [        swapper] lib80211_crypt: registered algorithm 'NULL'
+<5>[    1.150848] C0 [        swapper] Registering the dns_resolver key type
+<6>[    1.151611] C0 [        swapper] VFP support v0.3: implementor 41 architecture 3 part 30 variant 9 rev 4
+<6>[    1.151672] C0 [        swapper] clk_trace_init: virtual: de80e000 physical: 9f90a000 size=206
+<6>[    1.183105] C0 [        swapper] mmc0: no vmmc regulator found
+<7>[    1.183380] C0 [        swapper] Registered led device: mmc0::
+<6>[    1.194793] C0 [        swapper] mmc0: SDHCI controller on bcm_kona_sd [sdhci.1] using ADMA
+<6>[    1.194915] C0 [        swapper] sdio1: card insert emulated!
+<6>[    1.194976] C0 [        swapper] sdio1: initialized properly
+<6>[    1.195037] C0 [        swapper] SD Card Inserted
+<6>[    1.197814] C0 [        swapper] mmc1: no vmmc regulator found
+<7>[    1.198059] C0 [        swapper] Registered led device: mmc1::
+<6>[    1.199340] C0 [        swapper] mmc1: SDHCI controller on bcm_kona_sd [sdhci.2] using ADMA
+<3>[    1.199432] C0 [        swapper]  hawaii_wifi_status_register ENTRY
+<6>[    1.199493] C0 [        swapper] sdio2: initialized properly
+<4>[    1.211608] C0 [        swapper] _regulator_enable-rdev->use_count:1-skip calling enable()
+<4>[    1.211944] C0 [        swapper] _regulator_enable-rdev->use_count:1-skip calling enable()
+<6>[    1.213958] C0 [        swapper] configure_sdio_pullup, Pull-up enable for SD card pins!
+<6>[    1.218109] C0 [        swapper] mmc2: no vmmc regulator found
+<7>[    1.230438] C0 [        swapper] Registered led device: mmc2::
+<6>[    1.231628] C0 [    kworker/u:0] [FG]:vbat: 3637, curr: -78 ocv: 3677 ocv_cap: 13
+<6>[    1.232055] C0 [        swapper] mmc2: SDHCI controller on bcm_kona_sd [sdhci.0] using ADMA
+<4>[    1.234954] C0 [    kworker/u:2] DEBUG:do_work:: Work done: init core, container=dd102940
+<3>[    1.235015] C0 [    kworker/u:2] hsotgctrl_clk=on, clk_usage=1
+<3>[    1.269470] C0 [    kworker/u:2] hsotgctrl_clk=off, clk_usage=1 usb_active:0
+<4>[    1.269500] C0 [    kworker/u:2] DEBUG:do_work:: Work done: shutdown core, container=dd1028c0
+<4>[    1.371337] C0 [        swapper] sdhci_pltfm_probe - external SD Card is detected by GPIO
+<4>[    1.371368] C0 [        swapper] PNN: [mmc2]sd_card_emulate : insert
+<6>[    1.371459] C0 [        swapper] sdio0: initialized properly
+<3>[    1.371459] C0 [        swapper]  hawaii_wlan_init Calling GPIO INIT!
+<3>[    1.371490] C0 [        swapper]  hawaii_wlan_init Calling GPIO INIT DONE !
+<6>[    1.371551] C0 [        swapper] SD Card Inserted
+<4>[    1.377105] C0 [        swapper] hawaii_init_wifi_mem: WIFI MEM Allocated
+<3>[    1.377136] C0 [        swapper]  hawaii_wlan_init Calling MEM INIT DONE !
+<6>[    1.391601] C0 [    kworker/u:0] [FG]:vbat: 3614, curr: -116 ocv: 3675 ocv_cap: 12
+<6>[    1.423767] C0 [        swapper] hawaii_profiler_register
+<6>[    1.424255] C0 [        swapper] Voltage Table Debug Init Successs
+<4>[    1.425567] C0 [        swapper] kona_fb_init-cpufreq_add_lmt_req(PI_OPP_SUPER_TURBO)
+<6>[    1.425659] C0 [        swapper] kona_fb_probe:1358 start
+<4>[    1.425689] C0 [        swapper] kona_fb_probe 1374: initialized g_kona_fb
+<4>[    1.425689] C0 [        swapper] kona_fb_probe 1399: use pdev->dev.platform_data;
+<3>[    1.425720] C0 [        swapper] Found a match for HX8369
+<3>[    1.425781] C0 [        swapper] Initialising in VIDEO mode
+<3>[    1.425811] C0 [        swapper] DSI_Init:423 Skipping hardware initialisation
+<4>[    1.425811] C0 [        swapper] [LCD] brcm_enable_dsi_lcd_clocks : g_display_enabled ==> 1
+<3>[    1.425872] C0 [        swapper] Skipping dsi_axi_clk
+<4>[    1.426025] C0 [        swapper] _regulator_enable-rdev->use_count:1-skip calling enable()
+<3>[    1.426055] C0 [        swapper] skipping brcm_enable_dsi_pll_clocks
+<3>[    1.426086] C0 [        swapper] Requesting desense offset = 0
+<6>[    1.426239] C0 [        swapper] Initialising PV
+<6>[    1.426300] C0 [        swapper] Initialising AXIPV
+<3>[    1.426361] C0 [        swapper] DSI_PowerControl:912 POWER ON req While Not In POWER DOWN State
+<6>[    1.441314] C0 [        swapper] kona_fb: screen_base=e0101000, phys_fbbase=9e000000 size=0x2ef000
+<6>[    1.441345] C0 [        swapper] framebuffer iommu-device(c09c07c0)
+<6>[    1.441375] C0 [        swapper] iovmm-: Attach dev(dda61008) to mapping(ddc69440)
+<6>[    1.441375] C0 [        swapper] iommu-m4u: Attach IO device(dda61008) to iommu dev(c09c07c0) domain(ddc693c0) mdata(ddc022c0)
+<6>[    1.441406] C0 [        swapper] framebuffer iommu-mapping(ddc69440)
+<6>[    1.441833] C0 [        swapper]      framebuffer: iommu map da(0xf0000000) pa(0x9e000000) size(0x2ef000)
+<6>[    1.441864] C0 [        swapper] sec_getlog_supply_fbinfo: 0xdc200000 480 800 32 2
+<6>[    1.495117] C0 [    kworker/u:1] <6>mmc_read_ext_csd: card->ext_csd.rpmb_size: 131072
+<6>[    1.556060] C0 [    kworker/u:0] [FG]:vbat: 3693, curr: -125 ocv: 3739 ocv_cap: 20
+<6>[    1.556457] C0 [    kworker/u:1] mmc0: new high speed DDR MMC card at address 0001
+<6>[    1.557006] C0 [    kworker/u:1] mmcblk0: mmc0:0001 N5U00M 3.64 GiB 
+<6>[    1.561523] C0 [    kworker/u:1]  mmcblk0: p1 p2 p3 p4 p5 p6 p7 p8 p9 p10 p11 p12 p13 p14 p15 p16 p17 p18 p19
+<6>[    1.576782] C0 [    kworker/0:5] SWITCH WORK GPIO STATE: 0x1 default state 0x1 
+<6>[    1.576812] C0 [    kworker/0:5] [accessory_detect_work_func] detect GPIO : 0
+<6>[    1.576812] C0 [    kworker/0:5]  ACCESSORY REMOVED 
+<6>[    1.590576] C0 [        swapper] iommu-m4u: Configure M4U in (1)mode via secure service
+<6>[    1.590698] C0 [        swapper] iommu-m4u: [0000]xfifo read error(0x9ea2b1f5) pt_base(de8da000) pt(de9548ac) pte(0x0)
+<6>[    1.629791] C0 [        swapper] panel_read_id
+<6>[    1.657287] C0 [        swapper] took 0us
+<4>[    1.657318] C0 [        swapper] [LCD] gPanelID1 = 0x55
+<6>[    1.702362] C0 [        swapper] took 0us
+<4>[    1.702392] C0 [        swapper] [LCD] gPanelID2 = 0xAF
+<6>[    1.711883] C0 [    kworker/u:0] [FG]:vbat: 3726, curr: -77 ocv: 3752 ocv_cap: 22
+<6>[    1.736602] C0 [        swapper] took 0us
+<4>[    1.736633] C0 [        swapper] [LCD] gPanelID3 = 0x90
+<6>[    1.871917] C0 [    kworker/u:0] [FG]:vbat: 3735, curr: -56 ocv: 3754 ocv_cap: 23
+<6>[    1.872558] C0 [    kworker/u:0] [FG]:set CIC sample rate to 0
+<6>[    1.875610] C0 [    kworker/u:0] [FG]:Reset Fuel Gauge HW
+<6>[    1.877471] C0 [    kworker/u:0] [FG]:saved capacity: 9 open circuit cap: 15
+<6>[    1.877471] C0 [    kworker/u:0] [FG]:saved full_charge: 0 full_charge_cap: 5400000
+<6>[    1.877502] C0 [    kworker/u:0] [FG]:Initial battery capacity 9
+<6>[    1.877502] C0 [    kworker/u:0] bcmpmu_post_spa_event_to_queue: event = 24
+<6>[    1.877532] C0 [    kworker/0:0] bcmpmu_spa_pb_work: event = 24
+<6>[    1.877563] C0 [    kworker/0:0] bcmpmu_spa_pb_work: capacity = 9
+<6>[    1.877593] C0 [    kworker/u:0] bcmpmu_post_spa_event_to_queue: event = 24
+<6>[    1.877624] C0 [    kworker/u:0] [FG]:bcmpmu_fg_charging_algo
+<6>[    1.877655] C0 [    kworker/0:1] bcmpmu_spa_pb_work: event = 24
+<6>[    1.877655] C0 [    kworker/0:1] bcmpmu_spa_pb_work: capacity = 9
+<6>[    1.878051] C0 [    kworker/0:0] bcmpmu_spa_pb_chrgr_get_property: prop = 33, ret = 0 intval = 290
+<6>[    1.878295] C0 [    kworker/0:0] bcmpmu_spa_pb_chrgr_get_property: prop = 35, ret = 0 intval = 201
+<6>[    1.878295] C0 [    kworker/0:0] [FG]:bcmpmu_fg_get_current_capacity : capacity 9
+<6>[    1.878326] C0 [    kworker/0:0] bcmpmu_spa_pb_chrgr_get_property: prop = 31, ret = 0 intval = 9
+<6>[    1.878540] C0 [    kworker/0:0] bcmpmu_spa_pb_chrgr_get_property: prop = 11, ret = 0 intval = 3721
+<6>[    1.878753] C0 [    kworker/0:0] bcmpmu_spa_pb_chrgr_get_property: prop = 3, ret = 0 intval = 1
+<6>[    1.878784] C0 [    kworker/0:0] spa_batt_work : temp=292, temp_adc=201, capacity=9, voltage=3652, vf_status=1
+<6>[    1.878814] C0 [    kworker/0:0] spa_batt_work : charger type = 4, charging status =  1, 0
+<6>[    1.878845] C0 [    kworker/0:0] spa_update_batt_info : capacity = 9
+<6>[    1.878845] C0 [    kworker/0:0]  notified capacity=9
+<6>[    1.878875] C0 [    kworker/0:0] spa_update_batt_info : voltage = 3652
+<6>[    1.884521] C0 [    kworker/0:0] bcmpmu_spa_pb_chrgr_get_property: prop = 33, ret = 0 intval = 292
+<6>[    1.884735] C0 [    kworker/0:0] bcmpmu_spa_pb_chrgr_get_property: prop = 35, ret = 0 intval = 200
+<6>[    1.884765] C0 [    kworker/0:0] [FG]:bcmpmu_fg_get_current_capacity : capacity 9
+<6>[    1.884796] C0 [    kworker/0:0] bcmpmu_spa_pb_chrgr_get_property: prop = 31, ret = 0 intval = 9
+<6>[    1.885009] C0 [    kworker/0:0] bcmpmu_spa_pb_chrgr_get_property: prop = 11, ret = 0 intval = 3712
+<6>[    1.885223] C0 [    kworker/0:0] bcmpmu_spa_pb_chrgr_get_property: prop = 3, ret = 0 intval = 1
+<6>[    1.885253] C0 [    kworker/0:0] spa_batt_work : temp=292, temp_adc=200, capacity=9, voltage=3657, vf_status=1
+<6>[    1.885253] C0 [    kworker/0:0] spa_batt_work : charger type = 4, charging status =  1, 0
+<6>[    1.885284] C0 [    kworker/0:0] spa_update_batt_info : capacity = 9
+<6>[    1.885314] C0 [    kworker/0:0]  notified capacity=9
+<6>[    1.885314] C0 [    kworker/0:0] spa_update_batt_info : voltage = 3657
+<6>[    1.885681] C0 [    kworker/u:0] [FG]:vbat: 3726, curr: 0 ocv: 3726 ocv_cap: 18
+<3>[    1.897521] C0 [          Dsi0T] [CSL DSI] cslDsi0UpdateTask: Callback EQ NULL, Skipping
+<4>[    1.980682] C0 [    kworker/0:5] 
+<4>[    1.980682] C0 [    kworker/0:5]  HS_DEBUG: MICBIAS LDO OPMODE to OFF 
+<6>[    2.193725] C0 [    kworker/u:1] configure_sdio_pullup, Pull-down enable for SD card pins!
+<4>[    2.196655] C0 [    kworker/u:1] _regulator_enable-rdev->use_count:1-skip calling enable()
+<4>[    2.197631] C0 [    kworker/u:1] _regulator_enable-rdev->use_count:1-skip calling enable()
+<6>[    2.199645] C0 [    kworker/u:1] configure_sdio_pullup, Pull-up enable for SD card pins!
+<6>[    2.332000] C0 [    kworker/u:0] bcmpmu_spa_pb_chrgr_set_property: set current 511
+<6>[    2.334472] C0 [    kworker/u:0] bcmpmu_set_icc_fc: curr = 511 set to val 3
+<6>[    2.334503] C0 [    kworker/u:0] bcmpmu_usb_get, ctrl=21, val=0x1
+<6>[    2.334503] C0 [    kworker/u:0] bcmpmu_spa_pb_chrgr_set_property: enable charging
+<6>[    2.350616] C0 [        swapper] Console: switching to colour frame buffer device 60x50
+<6>[    2.355072] C0 [    kworker/u:1] configure_sdio_pullup, Pull-down enable for SD card pins!
+<3>[    2.358001] C0 [        swapper] post_async:600 Likely tearing on screen posted:0xf0000000 curr= 0xf0000000 nxt=0xf0000000
+<3>[    2.358001] C0 [        swapper] axipv_dump_buff_status:140 0xf0177000 state=1
+<3>[    2.358032] C0 [        swapper] axipv_dump_buff_status:140 0xf0000000 state=2
+<3>[    2.358062] C0 [          Dsi0T] [CSL DSI] cslDsi0UpdateTask: Callback EQ NULL, Skipping
+<4>[    2.358093] C0 [    kworker/u:1] _regulator_enable-rdev->use_count:1-skip calling enable()
+<4>[    2.359039] C0 [    kworker/u:1] _regulator_enable-rdev->use_count:1-skip calling enable()
+<6>[    2.361145] C0 [    kworker/u:1] configure_sdio_pullup, Pull-up enable for SD card pins!
+<6>[    2.441223] C0 [    kworker/0:0] bcmpmu_chrgr_work
+<6>[    2.441253] C0 [    kworker/0:0] [FG]:Reset Fuel Gauge HW
+<6>[    2.443206] C0 [    kworker/0:0] [FG]:charging enabled
+<6>[    2.443237] C0 [    kworker/u:0] [FG]:bcmpmu_fg_charging_algo
+<6>[    2.463287] C0 [    kworker/u:0] [FG]:vbat: 3885, curr: 0 ocv: 3885 ocv_cap: 57
+<6>[    2.517791] C0 [    kworker/u:1] configure_sdio_pullup, Pull-down enable for SD card pins!
+<4>[    2.520690] C0 [    kworker/u:1] _regulator_enable-rdev->use_count:1-skip calling enable()
+<4>[    2.521667] C0 [    kworker/u:1] _regulator_enable-rdev->use_count:1-skip calling enable()
+<6>[    2.523681] C0 [    kworker/u:1] configure_sdio_pullup, Pull-up enable for SD card pins!
+<4>[    2.543365] C0 [irq/373-ist30xx] [ TSP ] key(040019ca) id: 1, press: 1, sensitivity: 458
+<6>[    2.684204] C0 [    kworker/u:1] configure_sdio_pullup, Pull-down enable for SD card pins!
+<6>[    3.130828] C0 [    kworker/0:1] bcmpmu_spa_pb_chrgr_get_property: prop = 40, ret = 0 intval = 4
+<6>[    3.264099] C0 [        swapper] kona_fb_probe:1677 kona Framebuffer probe successfull
+<6>[    3.264099] C0 [        swapper] [free_bootloader_fb]freeing bootloader frame buffer(0x9e980000 -- 0x9eb80000)
+<6>[    3.264709] C0 [        swapper] BRCM Framebuffer Init OK !
+<3>[    3.267303] C0 [        swapper] v3d_bin_render: v3d_init job va = deb08000 job pa = 9e3e4000
+<6>[    3.267791] C0 [        swapper] ipc:vm area:start:0xdeb10000, size:9000
+<7>[    3.267822] C0 [        swapper] ipc:ipcs_module_init(): start ...
+<7>[    3.268249] C0 [        swapper] ipc:ipcs_module_init(): Allocate CP crash dump workqueue
+<7>[    3.268371] C0 [        swapper] ipc:ipcs_module_init(): ioremap_nocache IPC_BASE
+<7>[    3.268463] C0 [        swapper] ipc:ipcs_module_init(): ipcs_init
+<7>[    3.268463] C0 [        swapper] ipc:ipcs_init(): WaitForCpIpc
+<4>[    3.268493] C0 [        swapper] ipc:WaitForCpIpc(): Waiting for CP IPC to init 0xe0400000
+<4>[    3.268493] C0 [        swapper] ipc:WaitForCpIpc(): NORMAL BOOT
+<4>[    3.268524] C0 [        swapper] AP/CP IPC Version match, AP=0xabcd0002 CP=0xabcd0002
+<4>[    3.268524] C0 [        swapper] ipc:WaitForCpIpc(): back from IPC_IsCpIpcInit
+<4>[    3.268554] C0 [        swapper] ipc:WaitForCpIpc(): CP IPC initialized
+<7>[    3.268554] C0 [        swapper] ipc:ipcs_init(): WaitForCpIpc done
+<7>[    3.268554] C0 [        swapper] ipc:ipcs_init(): Calling ipc_set_interrupt_mask()
+<3>[    3.268585] C0 [        swapper] ipc_set_interrupt_mask birq=b base=fd250000 chip_base=fd104000
+<3>[    3.268585] C0 [        swapper] ipc_set_interrupt_mask DOD birq=b base=fd250000 chip_base=fd104000
+<3>[    3.268615] C0 [        swapper] ipc_set_interrupt_mask AFT  birq=b base=fd250000 chip_base=fd104000
+<7>[    3.268615] C0 [        swapper] ipc:ipcs_init(): Done ipc_set_interrupt_mask()
+<7>[    3.268646] C0 [        swapper] ipc:ipcs_init(): ipc_ipc_init done
+<7>[    3.268646] C0 [        swapper] ipc:ipcs_init(): ipcs_ccb_init done
+<7>[    3.268676] C0 [        swapper] ipc:ipcs_ipc_initialised(): IPC Initialization completed
+<7>[    3.268676] C0 [        swapper] ipc:ipcs_init(): IPC_Configured() invoked
+<7>[    3.268707] C0 [        swapper] ipc:ipcs_module_init(): ok
+<7>[    3.268707] C0 [        swapper] ipc:ipcs_module_init(): request_irq
+<7>[    3.268737] C0 [        swapper] ipc:ipcs_module_init(): IRQ Clear and Enable
+<6>[    3.268737] C0 [        swapper] RPC Support 1.00 (BUILD TIME Dec  6 2026 10:38:50)
+<6>[    3.268890] C0 [        swapper] CP crash driver initialized!
+<6>[    3.269348] C0 [        swapper] input: gpio-keys as /devices/platform/gpio-keys/input/input5
+<4>[    3.269653] C0 [        swapper] gpio_keys_gpio_report_event, code=102, state =0
+<6>[    3.270599] C0 [        swapper] bcmpmu_read_time: err=0 time=113.0.1.2.40.44
+<6>[    3.270690] C0 [        swapper] bcmpmu59xxx_rtc bcmpmu59xxx_rtc.-2: setting system clock to 2013-01-01 02:40:44 UTC (1357008044)
+<7>[    3.271606] C0 [        swapper] ipc:bcm_create_lock(): IPC: spinlock initialized
+<6>[    3.272644] C0 [        swapper] HX8369 HX8369: hx8369_panel_probe function entered
+<6>[    3.272674] C0 [        swapper] HX8369 HX8369: panelID : [0x55], [0xAF], [0x90]
+<6>[    3.272888] C0 [        swapper] ALSA device list:
+<6>[    3.272888] C0 [        swapper]   #0: Broadcom ALSA PCM 0
+<6>[    3.281890] C0 [        swapper] Freeing init memory: 744K
+<6>[    6.892425] C0 [    kworker/0:5] bcmpmu_spa_pb_chrgr_get_property: prop = 33, ret = 0 intval = 292
+<6>[    6.893371] C0 [    kworker/0:5] bcmpmu_spa_pb_chrgr_get_property: prop = 35, ret = 0 intval = 200
+<6>[    6.893402] C0 [    kworker/0:5] [FG]:bcmpmu_fg_get_current_capacity : capacity 9
+<6>[    6.893402] C0 [    kworker/0:5] bcmpmu_spa_pb_chrgr_get_property: prop = 31, ret = 0 intval = 9
+<6>[    6.894378] C0 [    kworker/0:5] bcmpmu_spa_pb_chrgr_get_property: prop = 11, ret = 0 intval = 3970
+<6>[    6.895355] C0 [    kworker/0:5] bcmpmu_spa_pb_chrgr_get_property: prop = 3, ret = 0 intval = 1
+<6>[    6.895385] C0 [    kworker/0:5] spa_batt_work : temp=292, temp_adc=200, capacity=9, voltage=3678, vf_status=1
+<6>[    6.895416] C0 [    kworker/0:5] spa_batt_work : charger type = 4, charging status =  1, 0
+<6>[    6.895446] C0 [    kworker/0:5] spa_update_batt_info : capacity = 9
+<6>[    6.895446] C0 [    kworker/0:5]  notified capacity=9
+<6>[    6.895446] C0 [    kworker/0:5] spa_update_batt_info : voltage = 3678
+<6>[    7.471679] C0 [    kworker/u:1] [FG]:bcmpmu_fg_charging_algo
+<6>[    7.476104] C0 [    kworker/u:1] [FG]:vbat: 3975, curr: 277 ocv: 3898 ocv_cap: 58
+<6>[    7.481445] C0 [    kworker/u:1] [FG]:AVG Current 273
+<6>[    7.481475] C0 [    kworker/u:1] [FG]:cap_mAs: 487052 percentage: 9
+<6>[    7.892639] C0 [    kworker/0:5] bcmpmu_spa_pb_chrgr_get_property: prop = 33, ret = 0 intval = 292
+<6>[    7.893615] C0 [    kworker/0:5] bcmpmu_spa_pb_chrgr_get_property: prop = 35, ret = 0 intval = 200
+<6>[    7.893646] C0 [    kworker/0:5] [FG]:bcmpmu_fg_get_current_capacity : capacity 9
+<6>[    7.893676] C0 [    kworker/0:5] bcmpmu_spa_pb_chrgr_get_property: prop = 31, ret = 0 intval = 9
+<6>[    7.894622] C0 [    kworker/0:5] bcmpmu_spa_pb_chrgr_get_property: prop = 11, ret = 0 intval = 3984
+<6>[    7.895599] C0 [    kworker/0:5] bcmpmu_spa_pb_chrgr_get_property: prop = 3, ret = 0 intval = 1
+<6>[    7.895629] C0 [    kworker/0:5] spa_batt_work : temp=292, temp_adc=200, capacity=9, voltage=3699, vf_status=1
+<6>[    7.895660] C0 [    kworker/0:5] spa_batt_work : charger type = 4, charging status =  1, 0
+<6>[    7.895721] C0 [    kworker/0:5] spa_update_batt_info : capacity = 9
+<6>[    7.895721] C0 [    kworker/0:5]  notified capacity=9
+<6>[    7.895751] C0 [    kworker/0:5] spa_update_batt_info : voltage = 3699
+<6>[    8.892395] C0 [    kworker/0:0] bcmpmu_spa_pb_chrgr_get_property: prop = 33, ret = 0 intval = 292
+<6>[    8.893371] C0 [    kworker/0:0] bcmpmu_spa_pb_chrgr_get_property: prop = 35, ret = 0 intval = 200
+<6>[    8.893402] C0 [    kworker/0:0] [FG]:bcmpmu_fg_get_current_capacity : capacity 9
+<6>[    8.893402] C0 [    kworker/0:0] bcmpmu_spa_pb_chrgr_get_property: prop = 31, ret = 0 intval = 9
+<6>[    8.894378] C0 [    kworker/0:0] bcmpmu_spa_pb_chrgr_get_property: prop = 11, ret = 0 intval = 3975
+<6>[    8.895355] C0 [    kworker/0:0] bcmpmu_spa_pb_chrgr_get_property: prop = 3, ret = 0 intval = 1
+<6>[    8.895385] C0 [    kworker/0:0] spa_batt_work : temp=293, temp_adc=200, capacity=9, voltage=3719, vf_status=1
+<6>[    8.895416] C0 [    kworker/0:0] spa_batt_work : charger type = 4, charging status =  1, 0
+<6>[    8.895416] C0 [    kworker/0:0] spa_update_batt_info : capacity = 9
+<6>[    8.895446] C0 [    kworker/0:0]  notified capacity=9
+<6>[    8.895446] C0 [    kworker/0:0] spa_update_batt_info : voltage = 3719
+<6>[    9.892395] C0 [    kworker/0:0] bcmpmu_spa_pb_chrgr_get_property: prop = 33, ret = 0 intval = 292
+<6>[    9.893371] C0 [    kworker/0:0] bcmpmu_spa_pb_chrgr_get_property: prop = 35, ret = 0 intval = 200
+<6>[    9.894348] C0 [    kworker/0:0] bcmpmu_spa_pb_chrgr_get_property: prop = 11, ret = 0 intval = 3970
+<6>[    9.895324] C0 [    kworker/0:0] bcmpmu_spa_pb_chrgr_get_property: prop = 3, ret = 0 intval = 1
+<6>[    9.895355] C0 [    kworker/0:0] spa_batt_work : temp=293, temp_adc=200, capacity=9, voltage=3739, vf_status=1
+<6>[    9.895385] C0 [    kworker/0:0] spa_batt_work : charger type = 4, charging status =  1, 0
+<6>[    9.895416] C0 [    kworker/0:0] spa_update_batt_info : capacity = 9
+<6>[    9.895416] C0 [    kworker/0:0]  notified capacity=9
+<6>[    9.895416] C0 [    kworker/0:0] spa_update_batt_info : voltage = 3739
+<6>[   10.892639] C0 [    kworker/0:0] bcmpmu_spa_pb_chrgr_get_property: prop = 33, ret = 0 intval = 292
+<6>[   10.893615] C0 [    kworker/0:0] bcmpmu_spa_pb_chrgr_get_property: prop = 35, ret = 0 intval = 200
+<6>[   10.894592] C0 [    kworker/0:0] bcmpmu_spa_pb_chrgr_get_property: prop = 11, ret = 0 intval = 3975
+<6>[   10.895568] C0 [    kworker/0:0] bcmpmu_spa_pb_chrgr_get_property: prop = 3, ret = 0 intval = 1
+<6>[   10.895599] C0 [    kworker/0:0] spa_batt_work : temp=293, temp_adc=200, capacity=9, voltage=3758, vf_status=1
+<6>[   10.895629] C0 [    kworker/0:0] spa_batt_work : charger type = 4, charging status =  1, 0
+<6>[   10.895690] C0 [    kworker/0:0] spa_update_batt_info : capacity = 9
+<6>[   10.895690] C0 [    kworker/0:0]  notified capacity=9
+<6>[   10.895721] C0 [    kworker/0:0] spa_update_batt_info : voltage = 3758
+<6>[   11.131439] C0 [    kworker/0:0] spa_delayed_init_work : SPA_INIT_PROGRESS_DONE
+<6>[   11.892395] C0 [    kworker/0:5] bcmpmu_spa_pb_chrgr_get_property: prop = 33, ret = 0 intval = 292
+<6>[   11.893371] C0 [    kworker/0:5] bcmpmu_spa_pb_chrgr_get_property: prop = 35, ret = 0 intval = 200
+<6>[   11.894348] C0 [    kworker/0:5] bcmpmu_spa_pb_chrgr_get_property: prop = 11, ret = 0 intval = 3975
+<6>[   11.895324] C0 [    kworker/0:5] bcmpmu_spa_pb_chrgr_get_property: prop = 3, ret = 0 intval = 1
+<6>[   11.895355] C0 [    kworker/0:5] spa_batt_work : temp=292, temp_adc=200, capacity=9, voltage=3778, vf_status=1
+<6>[   11.895385] C0 [    kworker/0:5] spa_batt_work : charger type = 4, charging status =  1, 0
+<6>[   11.895385] C0 [    kworker/0:5] spa_update_batt_info : capacity = 9
+<6>[   11.895416] C0 [    kworker/0:5]  notified capacity=9
+<6>[   11.895416] C0 [    kworker/0:5] spa_update_batt_info : voltage = 3778
+<6>[   12.491424] C0 [    kworker/u:1] [FG]:bcmpmu_fg_charging_algo
+<6>[   12.495849] C0 [    kworker/u:1] [FG]:vbat: 3993, curr: 277 ocv: 3917 ocv_cap: 60
+<6>[   12.501190] C0 [    kworker/u:1] [FG]:AVG Current 277
+<6>[   12.501220] C0 [    kworker/u:1] [FG]:cap_mAs: 488515 percentage: 9
+<6>[   15.361907] C0 [    kworker/0:0] ENV4 7 val, id mak 3
+<6>[   15.361938] C0 [    kworker/0:0] bcmpmu_usb_get, ctrl=20, val=0x7
+<6>[   15.361968] C0 [    kworker/0:0] usb_handle_state,== id =7
+<6>[   15.362426] C0 [    kworker/0:0] ENV2 val  af , usb valid mask 2
+<6>[   15.362457] C0 [    kworker/0:0] bcmpmu_usb_get, ctrl=16, val=0x1
+<6>[   15.362915] C0 [    kworker/0:0] ENV4 7 val, id mak 3
+<6>[   15.362945] C0 [    kworker/0:0] bcmpmu_usb_get, ctrl=20, val=0x7
+<6>[   15.362945] C0 [    kworker/0:0] usb_detect_state, vbus 1, id 7
+<6>[   15.362976] C0 [    kworker/0:0] niconico in : bcm_ext_bc_status
+<4>[   15.363739] C0 [    kworker/0:0] rt8973_get_chrgr_type chrgr type 0x4 0x0
+<6>[   15.363769] C0 [    kworker/0:0] usb_detect_state, bc_status=0x4, retry=0
+<6>[   15.363800] C0 [    kworker/0:0] Charger type = PMU_CHRGR_TYPE_SDP
+<6>[   15.363800] C0 [    kworker/0:0] <usb_detect_state>det_state 1 chrgr_type 1
+<6>[   15.363830] C0 [    kworker/0:0] *** Charger Connected event
+<6>[   15.363861] C0 [    kworker/0:0] ===chrgr_type 1, usb_type 1
+<6>[   15.363861] C0 [    kworker/0:0] Event Latch 0 para ddb7db58
+<6>[   15.363891] C0 [    kworker/0:0] Event Latch 11 para c09f8bd0
+<6>[   15.861541] C0 [    kworker/0:0] ENV4 7 val, id mak 3
+<6>[   15.861541] C0 [    kworker/0:0] bcmpmu_usb_get, ctrl=20, val=0x7
+<6>[   15.861663] C0 [    kworker/0:0] ENV2 val  af , usb valid mask 2
+<6>[   15.861694] C0 [    kworker/0:0] bcmpmu_usb_get, ctrl=16, val=0x1
+<6>[   15.861724] C0 [    kworker/0:0] usb_deferred_work, enter state=1, id 7
+<6>[   15.861724] C0 [    kworker/0:0] ###<usb_deferred_work> , DEV_STATE 1
+<6>[   15.861755] C0 [    kworker/0:0] ###<usb_deferred_work> , Event 0
+<6>[   15.861785] C0 [    kworker/0:0] bcmpmu_otg_xceiv bcmpmu_otg_xceiv.-2: data 1
+<6>[   15.861816] C0 [    kworker/0:0] ###<usb_deferred_work> , Event 11
+<6>[   15.861816] C0 [    kworker/0:0] [FG]:charging current enabled
+<6>[   15.861846] C0 [    kworker/0:0] bcmpmu_otg_xceiv bcmpmu_otg_xceiv.-2: Charger detect event
+<4>[   15.861877] C0 [    kworker/0:0] DEBUG:DWC_WORKQ_SCHEDULE:: Queueing work: init core, contianer=dc5e0540
+<4>[   15.861907] C0 [    kworker/u:1] USBD] init=0xc031fad4 state=0x0 
+<4>[   15.861938] C0 [    kworker/u:1] USBD] otg_enable=0, regulator eanble =0 ,xceiv_data->bcm_hsotg_regulator = ddc5fc80
+<4>[   15.861968] C0 [    kworker/u:1] bcmpmu_otg_xceiv_start-59xxx-regulator_enable(xceiv_data->bcm_hsotg_regulator)
+<4>[   15.861999] C0 [    kworker/u:1] _regulator_enable-rdev->use_count:2-skip calling enable()
+<4>[   15.864013] C0 [    kworker/u:1] bcmpmu_otg_xceiv_start-USBLDO ON:1
+<3>[   15.864044] C0 [    kworker/u:1] hsotgctrl_clk=on, clk_usage=0
+<4>[   16.111389] C0 [    kworker/u:1] USBD] phy init done
+<4>[   16.172088] C0 [    kworker/u:1] DEBUG:do_work:: Work done: init core, container=dc5e0540
+<4>[   16.178100] C0 [        swapper] DEBUG:DWC_WORKQ_SCHEDULE:: Queueing work: set max vbus current draw, contianer=dc5e0540
+<6>[   16.178192] C0 [    kworker/u:1] bcmpmu_usb_set, ctrl=0, val=0x2
+<6>[   16.178222] C0 [    kworker/u:1] [FG]:charging current enabled
+<4>[   16.178283] C0 [    kworker/u:1] DEBUG:do_work:: Work done: set max vbus current draw, container=dc5e0540
+<4>[   16.295959] C0 [        swapper] USB RESET
+<4>[   16.295989] C0 [        swapper] DEBUG:DWC_WORKQ_SCHEDULE:: Queueing work: set max vbus current draw, contianer=dc5e0540
+<6>[   16.296203] C0 [    kworker/u:1] bcmpmu_usb_set, ctrl=0, val=0x64
+<6>[   16.296234] C0 [    kworker/u:1] [FG]:charging current enabled
+<4>[   16.296295] C0 [    kworker/u:1] DEBUG:do_work:: Work done: set max vbus current draw, container=dc5e0540
+<6>[   16.341369] C0 [    kworker/0:0] android_work: sent uevent USB_STATE=CONNECTED
+<4>[   16.344635] C0 [        swapper] USB RESET
+<4>[   16.344696] C0 [        swapper] DEBUG:DWC_WORKQ_SCHEDULE:: Queueing work: set max vbus current draw, contianer=dc5e0540
+<6>[   16.344726] C0 [    kworker/u:1] bcmpmu_usb_set, ctrl=0, val=0x64
+<6>[   16.344757] C0 [    kworker/u:1] [FG]:charging current enabled
+<4>[   16.344787] C0 [    kworker/u:1] DEBUG:do_work:: Work done: set max vbus current draw, container=dc5e0540
+<4>[   16.386016] C0 [        swapper] USB addr = 3
+<7>[   16.416625] C0 [        swapper] usb: set_config_number single config
+<4>[   16.422943] C0 [        swapper] DEBUG:DWC_WORKQ_SCHEDULE:: Queueing work: set max vbus current draw, contianer=dc5e0540
+<4>[   16.422973] C0 [        swapper] DEBUG:DWC_TIMER_SCHEDULE:: Scheduling timer power saving workaround timer to expire in +1000 msec
+<6>[   16.423187] C0 [    kworker/u:1] bcmpmu_usb_set, ctrl=0, val=0x2
+<6>[   16.423217] C0 [    kworker/u:1] [FG]:charging current enabled
+<4>[   16.423248] C0 [    kworker/u:1] DEBUG:do_work:: Work done: set max vbus current draw, container=dc5e0540
+<4>[   16.436035] C0 [        swapper] USB RESET
+<4>[   16.436065] C0 [        swapper] DEBUG:DWC_WORKQ_SCHEDULE:: Queueing work: set max vbus current draw, contianer=dc5e0540
+<6>[   16.436279] C0 [    kworker/u:1] bcmpmu_usb_set, ctrl=0, val=0x64
+<6>[   16.436309] C0 [    kworker/u:1] [FG]:charging current enabled
+<4>[   16.436340] C0 [    kworker/u:1] DEBUG:do_work:: Work done: set max vbus current draw, container=dc5e0540
+<4>[   16.484771] C0 [        swapper] USB RESET
+<4>[   16.484802] C0 [        swapper] DEBUG:DWC_WORKQ_SCHEDULE:: Queueing work: set max vbus current draw, contianer=dc5e0540
+<6>[   16.484985] C0 [    kworker/u:1] bcmpmu_usb_set, ctrl=0, val=0x64
+<6>[   16.485015] C0 [    kworker/u:1] [FG]:charging current enabled
+<4>[   16.485015] C0 [    kworker/u:1] DEBUG:do_work:: Work done: set max vbus current draw, container=dc5e0540
+<4>[   16.615966] C0 [        swapper] USB addr = 3
+<7>[   16.666259] C0 [        swapper] usb: set_config_number single config
+<4>[   16.672546] C0 [        swapper] DEBUG:DWC_WORKQ_SCHEDULE:: Queueing work: set max vbus current draw, contianer=dc5e0540
+<4>[   16.672576] C0 [        swapper] DEBUG:DWC_TIMER_SCHEDULE:: Scheduling timer power saving workaround timer to expire in +1000 msec
+<6>[   16.672790] C0 [    kworker/u:1] bcmpmu_usb_set, ctrl=0, val=0x2
+<6>[   16.672821] C0 [    kworker/u:1] [FG]:charging current enabled
+<4>[   16.672821] C0 [    kworker/u:1] DEBUG:do_work:: Work done: set max vbus current draw, container=dc5e0540
+<4>[   16.705871] C0 [        swapper] USB RESET
+<4>[   16.705902] C0 [        swapper] DEBUG:DWC_WORKQ_SCHEDULE:: Queueing work: set max vbus current draw, contianer=dc5e0540
+<6>[   16.706146] C0 [    kworker/u:1] bcmpmu_usb_set, ctrl=0, val=0x64
+<6>[   16.706176] C0 [    kworker/u:1] [FG]:charging current enabled
+<4>[   16.706207] C0 [    kworker/u:1] DEBUG:do_work:: Work done: set max vbus current draw, container=dc5e0540
+<4>[   16.749542] C0 [        swapper] USB RESET
+<4>[   16.749603] C0 [        swapper] DEBUG:DWC_WORKQ_SCHEDULE:: Queueing work: set max vbus current draw, contianer=dc5e0540
+<6>[   16.749816] C0 [    kworker/u:1] bcmpmu_usb_set, ctrl=0, val=0x64
+<6>[   16.749847] C0 [    kworker/u:1] [FG]:charging current enabled
+<4>[   16.749877] C0 [    kworker/u:1] DEBUG:do_work:: Work done: set max vbus current draw, container=dc5e0540
+<4>[   16.875854] C0 [        swapper] USB addr = 3
+<7>[   16.926361] C0 [        swapper] usb: set_config_number single config
+<4>[   16.932617] C0 [        swapper] DEBUG:DWC_WORKQ_SCHEDULE:: Queueing work: set max vbus current draw, contianer=dc5e0540
+<4>[   16.932678] C0 [        swapper] DEBUG:DWC_TIMER_SCHEDULE:: Scheduling timer power saving workaround timer to expire in +1000 msec
+<6>[   16.932769] C0 [    kworker/u:1] bcmpmu_usb_set, ctrl=0, val=0x2
+<6>[   16.932800] C0 [    kworker/u:1] [FG]:charging current enabled
+<4>[   16.932830] C0 [    kworker/u:1] DEBUG:do_work:: Work done: set max vbus current draw, container=dc5e0540
+<4>[   16.965881] C0 [        swapper] USB RESET
+<4>[   16.965911] C0 [        swapper] DEBUG:DWC_WORKQ_SCHEDULE:: Queueing work: set max vbus current draw, contianer=dc5e0540
+<6>[   16.966003] C0 [    kworker/u:1] bcmpmu_usb_set, ctrl=0, val=0x64
+<6>[   16.966033] C0 [    kworker/u:1] [FG]:charging current enabled
+<4>[   16.966064] C0 [    kworker/u:1] DEBUG:do_work:: Work done: set max vbus current draw, container=dc5e0540
+<4>[   17.005279] C0 [        swapper] USB RESET
+<4>[   17.005310] C0 [        swapper] DEBUG:DWC_WORKQ_SCHEDULE:: Queueing work: set max vbus current draw, contianer=dc5e0540
+<6>[   17.005401] C0 [    kworker/u:1] bcmpmu_usb_set, ctrl=0, val=0x64
+<6>[   17.005432] C0 [    kworker/u:1] [FG]:charging current enabled
+<4>[   17.005462] C0 [    kworker/u:1] DEBUG:do_work:: Work done: set max vbus current draw, container=dc5e0540
+<4>[   17.136016] C0 [        swapper] USB addr = 3
+<7>[   17.186492] C0 [        swapper] usb: set_config_number single config
+<4>[   17.192779] C0 [        swapper] DEBUG:DWC_WORKQ_SCHEDULE:: Queueing work: set max vbus current draw, contianer=dc5e0540
+<4>[   17.192810] C0 [        swapper] DEBUG:DWC_TIMER_SCHEDULE:: Scheduling timer power saving workaround timer to expire in +1000 msec
+<6>[   17.193023] C0 [    kworker/u:1] bcmpmu_usb_set, ctrl=0, val=0x2
+<6>[   17.193054] C0 [    kworker/u:1] [FG]:charging current enabled
+<4>[   17.193084] C0 [    kworker/u:1] DEBUG:do_work:: Work done: set max vbus current draw, container=dc5e0540
+<6>[   17.501434] C0 [    kworker/u:1] [FG]:bcmpmu_fg_charging_algo
+<6>[   17.505859] C0 [    kworker/u:1] [FG]:vbat: 3979, curr: 262 ocv: 3906 ocv_cap: 59
+<6>[   17.511199] C0 [    kworker/u:1] [FG]:AVG Current 275
+<6>[   17.511230] C0 [    kworker/u:1] [FG]:cap_mAs: 489837 percentage: 9
+<4>[   18.191436] C0 [        swapper] DEBUG:timer_callback:: Timer power saving workaround timer callback
+<4>[   18.191497] C0 [        swapper] DEBUG:DWC_WORKQ_SCHEDULE:: Queueing work: suspend core, contianer=dc5e0540
+<3>[   18.192504] C0 [        swapper] hsotgctrl_clk=off, clk_usage=1 usb_active:0
+<4>[   18.192565] C0 [    kworker/u:1] DEBUG:do_work:: Work done: suspend core, container=dc5e0540
+<6>[   18.361236] C0 [           init] EXT4-fs (mmcblk0p19): mounted filesystem with ordered data mode. Opts: (null)
+<6>[   22.511688] C0 [    kworker/u:1] [FG]:bcmpmu_fg_charging_algo
+<6>[   22.516082] C0 [    kworker/u:1] [FG]:vbat: 3993, curr: 277 ocv: 3917 ocv_cap: 60
+<6>[   22.521423] C0 [    kworker/u:1] [FG]:AVG Current 273
+<6>[   22.521453] C0 [    kworker/u:1] [FG]:cap_mAs: 491283 percentage: 9
+<6>[   27.531463] C0 [    kworker/u:1] [FG]:bcmpmu_fg_charging_algo
+<6>[   27.535858] C0 [    kworker/u:1] [FG]:vbat: 3979, curr: 277 ocv: 3902 ocv_cap: 58
+<6>[   27.541198] C0 [    kworker/u:1] [FG]:AVG Current 277
+<6>[   27.541229] C0 [    kworker/u:1] [FG]:cap_mAs: 492614 percentage: 9
+<6>[   32.541656] C0 [    kworker/u:1] [FG]:bcmpmu_fg_charging_algo
+<6>[   32.546081] C0 [    kworker/u:1] [FG]:vbat: 3998, curr: 277 ocv: 3922 ocv_cap: 61
+<6>[   32.551422] C0 [    kworker/u:1] [FG]:AVG Current 277
+<6>[   32.551452] C0 [    kworker/u:1] [FG]:cap_mAs: 493946 percentage: 9
+<6>[   37.561462] C0 [    kworker/u:1] [FG]:bcmpmu_fg_charging_algo
+<6>[   37.562561] C0 [    kworker/u:1] [FG]:vbat: 4003, curr: 278 ocv: 3927 ocv_cap: 61
+<6>[   37.563751] C0 [    kworker/u:1] [FG]:AVG Current 276
+<6>[   37.563781] C0 [    kworker/u:1] [FG]:cap_mAs: 495405 percentage: 9
+<6>[   41.921936] C0 [    kworker/0:0] bcmpmu_spa_pb_chrgr_get_property: prop = 33, ret = 0 intval = 292
+<6>[   41.922393] C0 [    kworker/0:0] bcmpmu_spa_pb_chrgr_get_property: prop = 35, ret = 0 intval = 200
+<6>[   41.922882] C0 [    kworker/0:0] bcmpmu_spa_pb_chrgr_get_property: prop = 11, ret = 0 intval = 3984
+<6>[   41.923370] C0 [    kworker/0:0] bcmpmu_spa_pb_chrgr_get_property: prop = 3, ret = 0 intval = 1
+<6>[   41.923400] C0 [    kworker/0:0] spa_batt_work : temp=292, temp_adc=200, capacity=9, voltage=3799, vf_status=1
+<6>[   41.923431] C0 [    kworker/0:0] spa_batt_work : charger type = 4, charging status =  1, 0
+<6>[   41.923492] C0 [    kworker/0:0] spa_update_batt_info : capacity = 9
+<6>[   41.923492] C0 [    kworker/0:0]  notified capacity=9
+<6>[   41.923522] C0 [    kworker/0:0] spa_update_batt_info : voltage = 3799
+<6>[   42.571502] C0 [    kworker/u:1] [FG]:bcmpmu_fg_charging_algo
+<6>[   42.575866] C0 [    kworker/u:1] [FG]:vbat: 4007, curr: 277 ocv: 3932 ocv_cap: 62
+<6>[   42.581237] C0 [    kworker/u:1] [FG]:AVG Current 276
+<6>[   42.581268] C0 [    kworker/u:1] [FG]:cap_mAs: 496731 percentage: 9
+<6>[   47.581359] C0 [    kworker/u:1] [FG]:bcmpmu_fg_charging_algo
+<6>[   47.583587] C0 [    kworker/u:1] [FG]:vbat: 4003, curr: 278 ocv: 3927 ocv_cap: 61
+<6>[   47.586242] C0 [    kworker/u:1] [FG]:AVG Current 278
+<6>[   47.586273] C0 [    kworker/u:1] [FG]:cap_mAs: 498202 percentage: 9
+<6>[   52.591461] C0 [    kworker/u:1] [FG]:bcmpmu_fg_charging_algo
+<6>[   52.595855] C0 [    kworker/u:1] [FG]:vbat: 4012, curr: 278 ocv: 3937 ocv_cap: 63
+<6>[   52.601196] C0 [    kworker/u:1] [FG]:AVG Current 277
+<6>[   52.601226] C0 [    kworker/u:1] [FG]:cap_mAs: 499532 percentage: 9
+<6>[   57.601409] C0 [    kworker/u:1] [FG]:bcmpmu_fg_charging_algo
+<6>[   57.605834] C0 [    kworker/u:1] [FG]:vbat: 3998, curr: 277 ocv: 3922 ocv_cap: 61
+<6>[   57.611175] C0 [    kworker/u:1] [FG]:AVG Current 277
+<6>[   57.611206] C0 [    kworker/u:1] [FG]:cap_mAs: 500998 percentage: 9
+<6>[   62.611450] C0 [    kworker/u:1] [FG]:bcmpmu_fg_charging_algo
+<6>[   62.613616] C0 [    kworker/u:1] [FG]:vbat: 4017, curr: 277 ocv: 3942 ocv_cap: 63
+<6>[   62.616302] C0 [    kworker/u:1] [FG]:AVG Current 277
+<6>[   62.616333] C0 [    kworker/u:1] [FG]:cap_mAs: 502332 percentage: 9
+<6>[   67.621673] C0 [    kworker/u:1] [FG]:bcmpmu_fg_charging_algo
+<6>[   67.626098] C0 [    kworker/u:1] [FG]:vbat: 3998, curr: 278 ocv: 3922 ocv_cap: 61
+<6>[   67.631439] C0 [    kworker/u:1] [FG]:AVG Current 277
+<6>[   67.631469] C0 [    kworker/u:1] [FG]:cap_mAs: 503666 percentage: 9
+<6>[   72.002044] C0 [    kworker/0:2] bcmpmu_spa_pb_chrgr_get_property: prop = 33, ret = 0 intval = 292
+<6>[   72.002532] C0 [    kworker/0:2] bcmpmu_spa_pb_chrgr_get_property: prop = 35, ret = 0 intval = 200
+<6>[   72.003021] C0 [    kworker/0:2] bcmpmu_spa_pb_chrgr_get_property: prop = 11, ret = 0 intval = 3989
+<6>[   72.003509] C0 [    kworker/0:2] bcmpmu_spa_pb_chrgr_get_property: prop = 3, ret = 0 intval = 1
+<6>[   72.003540] C0 [    kworker/0:2] spa_batt_work : temp=292, temp_adc=200, capacity=9, voltage=3820, vf_status=1
+<6>[   72.003570] C0 [    kworker/0:2] spa_batt_work : charger type = 4, charging status =  1, 0
+<6>[   72.003631] C0 [    kworker/0:2] spa_update_batt_info : capacity = 9
+<6>[   72.003631] C0 [    kworker/0:2]  notified capacity=9
+<6>[   72.003662] C0 [    kworker/0:2] spa_update_batt_info : voltage = 3820
+<6>[   72.641418] C0 [    kworker/u:1] [FG]:bcmpmu_fg_charging_algo
+<6>[   72.645843] C0 [    kworker/u:1] [FG]:vbat: 4012, curr: 278 ocv: 3937 ocv_cap: 63
+<6>[   72.651184] C0 [    kworker/u:1] [FG]:AVG Current 278
+<6>[   72.651214] C0 [    kworker/u:1] [FG]:cap_mAs: 505136 percentage: 9
+<6>[   77.651458] C0 [    kworker/u:1] [FG]:bcmpmu_fg_charging_algo
+<6>[   77.655853] C0 [    kworker/u:1] [FG]:vbat: 3989, curr: 278 ocv: 3912 ocv_cap: 59
+<6>[   77.661193] C0 [    kworker/u:1] [FG]:AVG Current 278
+<6>[   77.661224] C0 [    kworker/u:1] [FG]:cap_mAs: 506474 percentage: 9
+<6>[   82.661682] C0 [    kworker/u:1] [FG]:bcmpmu_fg_charging_algo
+<6>[   82.662689] C0 [    kworker/u:1] [FG]:vbat: 4017, curr: 279 ocv: 3942 ocv_cap: 63
+<6>[   82.663879] C0 [    kworker/u:1] [FG]:AVG Current 278
+<6>[   82.663879] C0 [    kworker/u:1] [FG]:cap_mAs: 507943 percentage: 9
+<6>[   87.671447] C0 [    kworker/u:1] [FG]:bcmpmu_fg_charging_algo
+<6>[   87.675811] C0 [    kworker/u:1] [FG]:vbat: 4021, curr: 277 ocv: 3946 ocv_cap: 64
+<6>[   87.681182] C0 [    kworker/u:1] [FG]:AVG Current 278
+<6>[   87.681213] C0 [    kworker/u:1] [FG]:cap_mAs: 509279 percentage: 9
+<6>[   92.681396] C0 [    kworker/u:1] [FG]:bcmpmu_fg_charging_algo
+<6>[   92.685760] C0 [    kworker/u:1] [FG]:vbat: 3998, curr: 274 ocv: 3923 ocv_cap: 61
+<6>[   92.691131] C0 [    kworker/u:1] [FG]:AVG Current 277
+<6>[   92.691162] C0 [    kworker/u:1] [FG]:cap_mAs: 510746 percentage: 9
+<6>[   97.691680] C0 [    kworker/u:1] [FG]:bcmpmu_fg_charging_algo
+<6>[   97.696105] C0 [    kworker/u:1] [FG]:vbat: 4021, curr: 278 ocv: 3946 ocv_cap: 64
+<6>[   97.701446] C0 [    kworker/u:1] [FG]:AVG Current 278
+<6>[   97.701477] C0 [    kworker/u:1] [FG]:cap_mAs: 512081 percentage: 9
+<6>[  102.082336] C0 [    kworker/0:0] bcmpmu_spa_pb_chrgr_get_property: prop = 33, ret = 0 intval = 294
+<6>[  102.083312] C0 [    kworker/0:0] bcmpmu_spa_pb_chrgr_get_property: prop = 35, ret = 0 intval = 200
+<6>[  102.084289] C0 [    kworker/0:0] bcmpmu_spa_pb_chrgr_get_property: prop = 11, ret = 0 intval = 3993
+<6>[  102.085266] C0 [    kworker/0:0] bcmpmu_spa_pb_chrgr_get_property: prop = 3, ret = 0 intval = 1
+<6>[  102.085296] C0 [    kworker/0:0] spa_batt_work : temp=292, temp_adc=200, capacity=9, voltage=3842, vf_status=1
+<6>[  102.085327] C0 [    kworker/0:0] spa_batt_work : charger type = 4, charging status =  1, 0
+<6>[  102.085357] C0 [    kworker/0:0] spa_update_batt_info : capacity = 9
+<6>[  102.085357] C0 [    kworker/0:0]  notified capacity=9
+<6>[  102.085357] C0 [    kworker/0:0] spa_update_batt_info : voltage = 3842
+<6>[  102.711456] C0 [    kworker/u:1] [FG]:bcmpmu_fg_charging_algo
+<6>[  102.715850] C0 [    kworker/u:1] [FG]:vbat: 3998, curr: 277 ocv: 3922 ocv_cap: 61
+<6>[  102.721191] C0 [    kworker/u:1] [FG]:AVG Current 278
+<6>[  102.721221] C0 [    kworker/u:1] [FG]:cap_mAs: 513551 percentage: 10
+<6>[  102.721679] C0 [    kworker/u:1] bcmpmu_post_spa_event_to_queue: event = 24
+<6>[  102.721710] C0 [    kworker/0:2] bcmpmu_spa_pb_work: event = 24
+<6>[  102.721740] C0 [    kworker/0:2] bcmpmu_spa_pb_work: capacity = 10
+<6>[  102.723175] C0 [    kworker/0:2] bcmpmu_spa_pb_chrgr_get_property: prop = 33, ret = 0 intval = 294
+<6>[  102.724151] C0 [    kworker/0:2] bcmpmu_spa_pb_chrgr_get_property: prop = 35, ret = 0 intval = 199
+<6>[  102.725158] C0 [    kworker/0:2] bcmpmu_spa_pb_chrgr_get_property: prop = 11, ret = 0 intval = 3998
+<6>[  102.726135] C0 [    kworker/0:2] bcmpmu_spa_pb_chrgr_get_property: prop = 3, ret = 0 intval = 1
+<6>[  102.726165] C0 [    kworker/0:2] spa_batt_work : temp=292, temp_adc=199, capacity=10, voltage=3863, vf_status=1
+<6>[  102.726196] C0 [    kworker/0:2] spa_batt_work : charger type = 4, charging status =  1, 0
+<6>[  102.726257] C0 [    kworker/0:2] spa_update_batt_info : capacity = 10
+<6>[  102.726257] C0 [    kworker/0:2]  notified capacity=10
+<6>[  102.726287] C0 [    kworker/0:2] spa_update_batt_info : voltage = 3863
+<6>[  107.731658] C0 [    kworker/u:1] [FG]:bcmpmu_fg_charging_algo
+<6>[  107.736083] C0 [    kworker/u:1] [FG]:vbat: 4012, curr: 277 ocv: 3937 ocv_cap: 63
+<6>[  107.741424] C0 [    kworker/u:1] [FG]:AVG Current 278
+<6>[  107.741455] C0 [    kworker/u:1] [FG]:cap_mAs: 514886 percentage: 10
+<6>[  112.751678] C0 [    kworker/u:1] [FG]:bcmpmu_fg_charging_algo
+<6>[  112.756103] C0 [    kworker/u:1] [FG]:vbat: 4003, curr: 277 ocv: 3927 ocv_cap: 61
+<6>[  112.761444] C0 [    kworker/u:1] [FG]:AVG Current 278
+<6>[  112.761474] C0 [    kworker/u:1] [FG]:cap_mAs: 516356 percentage: 10
+<6>[  117.771453] C0 [    kworker/u:1] [FG]:bcmpmu_fg_charging_algo
+<6>[  117.775817] C0 [    kworker/u:1] [FG]:vbat: 4003, curr: 278 ocv: 3927 ocv_cap: 61
+<6>[  117.781188] C0 [    kworker/u:1] [FG]:AVG Current 278
+<6>[  117.781219] C0 [    kworker/u:1] [FG]:cap_mAs: 517691 percentage: 10
+<6>[  122.781463] C0 [    kworker/u:1] [FG]:bcmpmu_fg_charging_algo
+<6>[  122.785858] C0 [    kworker/u:1] [FG]:vbat: 4021, curr: 278 ocv: 3946 ocv_cap: 64
+<6>[  122.791198] C0 [    kworker/u:1] [FG]:AVG Current 277
+<6>[  122.791229] C0 [    kworker/u:1] [FG]:cap_mAs: 519025 percentage: 10
+<6>[  127.791656] C0 [    kworker/u:1] [FG]:bcmpmu_fg_charging_algo
+<6>[  127.796081] C0 [    kworker/u:1] [FG]:vbat: 4021, curr: 277 ocv: 3946 ocv_cap: 64
+<6>[  127.801422] C0 [    kworker/u:1] [FG]:AVG Current 278
+<6>[  127.801452] C0 [    kworker/u:1] [FG]:cap_mAs: 520497 percentage: 10
+<6>[  132.801635] C0 [    kworker/0:2] bcmpmu_spa_pb_chrgr_get_property: prop = 33, ret = 0 intval = 295
+<6>[  132.801879] C0 [    kworker/0:2] bcmpmu_spa_pb_chrgr_get_property: prop = 35, ret = 0 intval = 198
+<6>[  132.802124] C0 [    kworker/0:2] bcmpmu_spa_pb_chrgr_get_property: prop = 11, ret = 0 intval = 4026
+<6>[  132.802368] C0 [    kworker/0:2] bcmpmu_spa_pb_chrgr_get_property: prop = 3, ret = 0 intval = 1
+<6>[  132.802398] C0 [    kworker/0:2] spa_batt_work : temp=292, temp_adc=198, capacity=10, voltage=3887, vf_status=1
+<6>[  132.802429] C0 [    kworker/0:2] spa_batt_work : charger type = 4, charging status =  1, 0
+<6>[  132.802459] C0 [    kworker/0:2] spa_update_batt_info : capacity = 10
+<6>[  132.802459] C0 [    kworker/0:2]  notified capacity=10
+<6>[  132.802490] C0 [    kworker/0:2] spa_update_batt_info : voltage = 3887
+<6>[  132.811401] C0 [    kworker/u:1] [FG]:bcmpmu_fg_charging_algo
+<6>[  132.812408] C0 [    kworker/u:1] [FG]:vbat: 4012, curr: 279 ocv: 3936 ocv_cap: 62
+<6>[  132.813690] C0 [    kworker/u:1] [FG]:AVG Current 278
+<6>[  132.813690] C0 [    kworker/u:1] [FG]:cap_mAs: 521835 percentage: 10
+<6>[  137.821655] C0 [    kworker/u:1] [FG]:bcmpmu_fg_charging_algo
+<6>[  137.826080] C0 [    kworker/u:1] [FG]:vbat: 4017, curr: 278 ocv: 3942 ocv_cap: 63
+<6>[  137.831420] C0 [    kworker/u:1] [FG]:AVG Current 278
+<6>[  137.831451] C0 [    kworker/u:1] [FG]:cap_mAs: 523307 percentage: 10
+<6>[  140.972656] C0 [    kworker/0:2] read_sar_adc SAR ADC read fail, try again
+<6>[  140.972686] C0 [    kworker/0:2] bcmpmu_rpc_work: PMU_ADC_CHANN_PATEMP read error
+<6>[  142.841461] C0 [    kworker/u:1] [FG]:bcmpmu_fg_charging_algo
+<6>[  142.845825] C0 [    kworker/u:1] [FG]:vbat: 4021, curr: 279 ocv: 3946 ocv_cap: 64
+<6>[  142.851196] C0 [    kworker/u:1] [FG]:AVG Current 278
+<6>[  142.851226] C0 [    kworker/u:1] [FG]:cap_mAs: 524646 percentage: 10
+<6>[  147.851409] C0 [    kworker/u:1] [FG]:bcmpmu_fg_charging_algo
+<6>[  147.855804] C0 [    kworker/u:1] [FG]:vbat: 4007, curr: 278 ocv: 3931 ocv_cap: 62
+<6>[  147.861175] C0 [    kworker/u:1] [FG]:AVG Current 278
+<6>[  147.861206] C0 [    kworker/u:1] [FG]:cap_mAs: 526118 percentage: 10
+<6>[  152.861663] C0 [    kworker/u:1] [FG]:bcmpmu_fg_charging_algo
+<6>[  152.862792] C0 [    kworker/u:1] [FG]:vbat: 4026, curr: 278 ocv: 3951 ocv_cap: 64
+<6>[  152.864074] C0 [    kworker/u:1] [FG]:AVG Current 277
+<6>[  152.864105] C0 [    kworker/u:1] [FG]:cap_mAs: 527452 percentage: 10
+<6>[  157.871459] C0 [    kworker/u:1] [FG]:bcmpmu_fg_charging_algo
+<6>[  157.875854] C0 [    kworker/u:1] [FG]:vbat: 4026, curr: 278 ocv: 3951 ocv_cap: 64
+<6>[  157.881195] C0 [    kworker/u:1] [FG]:AVG Current 279
+<6>[  157.881225] C0 [    kworker/u:1] [FG]:cap_mAs: 528926 percentage: 10
+<6>[  162.881469] C0 [    kworker/u:1] [FG]:bcmpmu_fg_charging_algo
+<6>[  162.882415] C0 [    kworker/0:0] bcmpmu_spa_pb_chrgr_get_property: prop = 33, ret = 0 intval = 295
+<6>[  162.883422] C0 [    kworker/0:0] bcmpmu_spa_pb_chrgr_get_property: prop = 35, ret = 0 intval = 198
+<6>[  162.885375] C0 [    kworker/0:0] bcmpmu_spa_pb_chrgr_get_property: prop = 11, ret = 0 intval = 4003
+<6>[  162.888763] C0 [    kworker/u:1] [FG]:vbat: 4003, curr: 279 ocv: 3927 ocv_cap: 61
+<6>[  162.891204] C0 [    kworker/0:0] bcmpmu_spa_pb_chrgr_get_property: prop = 3, ret = 0 intval = 1
+<6>[  162.891235] C0 [    kworker/0:0] spa_batt_work : temp=292, temp_adc=198, capacity=10, voltage=3909, vf_status=1
+<6>[  162.891265] C0 [    kworker/0:0] spa_batt_work : charger type = 4, charging status =  1, 0
+<6>[  162.891296] C0 [    kworker/0:0] spa_update_batt_info : capacity = 10
+<6>[  162.891296] C0 [    kworker/0:0]  notified capacity=10
+<6>[  162.891296] C0 [    kworker/0:0] spa_update_batt_info : voltage = 3909
+<6>[  162.892395] C0 [    kworker/u:1] [FG]:AVG Current 279
+<6>[  162.892395] C0 [    kworker/u:1] [FG]:cap_mAs: 530266 percentage: 10
+<6>[  167.901672] C0 [    kworker/u:1] [FG]:bcmpmu_fg_charging_algo
+<6>[  167.903900] C0 [    kworker/u:1] [FG]:vbat: 4021, curr: 279 ocv: 3946 ocv_cap: 64
+<6>[  167.906555] C0 [    kworker/u:1] [FG]:AVG Current 278
+<6>[  167.906585] C0 [    kworker/u:1] [FG]:cap_mAs: 531604 percentage: 10
+<6>[  172.911437] C0 [    kworker/u:1] [FG]:bcmpmu_fg_charging_algo
+<6>[  172.913665] C0 [    kworker/u:1] [FG]:vbat: 4031, curr: 279 ocv: 3956 ocv_cap: 65
+<6>[  172.916320] C0 [    kworker/u:1] [FG]:AVG Current 279
+<6>[  172.916351] C0 [    kworker/u:1] [FG]:cap_mAs: 533079 percentage: 10
+<6>[  177.921417] C0 [    kworker/u:1] [FG]:bcmpmu_fg_charging_algo
+<6>[  177.923614] C0 [    kworker/u:1] [FG]:vbat: 4031, curr: 278 ocv: 3957 ocv_cap: 65
+<6>[  177.926300] C0 [    kworker/u:1] [FG]:AVG Current 278
+<6>[  177.926330] C0 [    kworker/u:1] [FG]:cap_mAs: 534418 percentage: 10
+<6>[  182.931671] C0 [    kworker/u:1] [FG]:bcmpmu_fg_charging_algo
+<6>[  182.933898] C0 [    kworker/u:1] [FG]:vbat: 3993, curr: 279 ocv: 3916 ocv_cap: 60
+<6>[  182.936553] C0 [    kworker/u:1] [FG]:AVG Current 278
+<6>[  182.936584] C0 [    kworker/u:1] [FG]:cap_mAs: 535888 percentage: 10
+<6>[  187.941680] C0 [    kworker/u:1] [FG]:bcmpmu_fg_charging_algo
+<6>[  187.943908] C0 [    kworker/u:1] [FG]:vbat: 4026, curr: 279 ocv: 3951 ocv_cap: 64
+<6>[  187.946563] C0 [    kworker/u:1] [FG]:AVG Current 279
+<6>[  187.946594] C0 [    kworker/u:1] [FG]:cap_mAs: 537229 percentage: 10
+<6>[  192.951416] C0 [    kworker/u:1] [FG]:bcmpmu_fg_charging_algo
+<6>[  192.952545] C0 [    kworker/u:1] [FG]:vbat: 4026, curr: 280 ocv: 3951 ocv_cap: 64
+<6>[  192.953826] C0 [    kworker/u:1] [FG]:AVG Current 279
+<6>[  192.953857] C0 [    kworker/u:1] [FG]:cap_mAs: 538705 percentage: 10
+<6>[  192.961853] C0 [    kworker/0:2] bcmpmu_spa_pb_chrgr_get_property: prop = 33, ret = 0 intval = 297
+<6>[  192.962341] C0 [    kworker/0:2] bcmpmu_spa_pb_chrgr_get_property: prop = 35, ret = 0 intval = 197
+<6>[  192.962829] C0 [    kworker/0:2] bcmpmu_spa_pb_chrgr_get_property: prop = 11, ret = 0 intval = 4012
+<6>[  192.963317] C0 [    kworker/0:2] bcmpmu_spa_pb_chrgr_get_property: prop = 3, ret = 0 intval = 1
+<6>[  192.963348] C0 [    kworker/0:2] spa_batt_work : temp=292, temp_adc=197, capacity=10, voltage=3932, vf_status=1
+<6>[  192.963378] C0 [    kworker/0:2] spa_batt_work : charger type = 4, charging status =  1, 0
+<6>[  192.963439] C0 [    kworker/0:2] spa_update_batt_info : capacity = 10
+<6>[  192.963439] C0 [    kworker/0:2]  notified capacity=10
+<6>[  192.963470] C0 [    kworker/0:2] spa_update_batt_info : voltage = 3932
+<6>[  197.961456] C0 [    kworker/u:1] [FG]:bcmpmu_fg_charging_algo
+<6>[  197.963653] C0 [    kworker/u:1] [FG]:vbat: 4026, curr: 279 ocv: 3951 ocv_cap: 64
+<6>[  197.966308] C0 [    kworker/u:1] [FG]:AVG Current 279
+<6>[  197.966339] C0 [    kworker/u:1] [FG]:cap_mAs: 540045 percentage: 10
+<6>[  202.971679] C0 [    kworker/u:1] [FG]:bcmpmu_fg_charging_algo
+<6>[  202.973907] C0 [    kworker/u:1] [FG]:vbat: 4021, curr: 279 ocv: 3946 ocv_cap: 64
+<6>[  202.976562] C0 [    kworker/u:1] [FG]:AVG Current 279
+<6>[  202.976593] C0 [    kworker/u:1] [FG]:cap_mAs: 541385 percentage: 10
+<6>[  207.981658] C0 [    kworker/u:1] [FG]:bcmpmu_fg_charging_algo
+<6>[  207.983856] C0 [    kworker/u:1] [FG]:vbat: 4026, curr: 278 ocv: 3951 ocv_cap: 64
+<6>[  207.986541] C0 [    kworker/u:1] [FG]:AVG Current 278
+<6>[  207.986572] C0 [    kworker/u:1] [FG]:cap_mAs: 542857 percentage: 10
+<6>[  212.991455] C0 [    kworker/u:1] [FG]:bcmpmu_fg_charging_algo
+<6>[  212.992462] C0 [    kworker/u:1] [FG]:vbat: 4026, curr: 278 ocv: 3951 ocv_cap: 64
+<6>[  212.993682] C0 [    kworker/u:1] [FG]:AVG Current 278
+<6>[  212.993682] C0 [    kworker/u:1] [FG]:cap_mAs: 544192 percentage: 10
+<6>[  218.001403] C0 [    kworker/u:1] [FG]:bcmpmu_fg_charging_algo
+<6>[  218.003631] C0 [    kworker/u:1] [FG]:vbat: 4031, curr: 279 ocv: 3956 ocv_cap: 65
+<6>[  218.006286] C0 [    kworker/u:1] [FG]:AVG Current 279
+<6>[  218.006317] C0 [    kworker/u:1] [FG]:cap_mAs: 545667 percentage: 10
+<6>[  223.011596] C0 [    kworker/u:1] [FG]:bcmpmu_fg_charging_algo
+<6>[  223.015991] C0 [    kworker/u:1] [FG]:vbat: 4021, curr: 279 ocv: 3946 ocv_cap: 64
+<6>[  223.021362] C0 [    kworker/u:1] [FG]:AVG Current 279
+<6>[  223.021392] C0 [    kworker/u:1] [FG]:cap_mAs: 547009 percentage: 10
+<6>[  223.042633] C0 [    kworker/0:2] bcmpmu_spa_pb_chrgr_get_property: prop = 33, ret = 0 intval = 297
+<6>[  223.043609] C0 [    kworker/0:2] bcmpmu_spa_pb_chrgr_get_property: prop = 35, ret = 0 intval = 197
+<6>[  223.044586] C0 [    kworker/0:2] bcmpmu_spa_pb_chrgr_get_property: prop = 11, ret = 0 intval = 4007
+<6>[  223.045562] C0 [    kworker/0:2] bcmpmu_spa_pb_chrgr_get_property: prop = 3, ret = 0 intval = 1
+<6>[  223.045593] C0 [    kworker/0:2] spa_batt_work : temp=293, temp_adc=197, capacity=10, voltage=3955, vf_status=1
+<6>[  223.045623] C0 [    kworker/0:2] spa_batt_work : charger type = 4, charging status =  1, 0
+<6>[  223.045684] C0 [    kworker/0:2] spa_update_batt_info : capacity = 10
+<6>[  223.045684] C0 [    kworker/0:2]  notified capacity=10
+<6>[  223.045715] C0 [    kworker/0:2] spa_update_batt_info : voltage = 3955
+<6>[  228.031402] C0 [    kworker/u:1] [FG]:bcmpmu_fg_charging_algo
+<6>[  228.033599] C0 [    kworker/u:1] [FG]:vbat: 4021, curr: 278 ocv: 3946 ocv_cap: 64
+<6>[  228.036254] C0 [    kworker/u:1] [FG]:AVG Current 278
+<6>[  228.036285] C0 [    kworker/u:1] [FG]:cap_mAs: 548480 percentage: 10
+<6>[  233.041381] C0 [    kworker/u:1] [FG]:bcmpmu_fg_charging_algo
+<6>[  233.043579] C0 [    kworker/u:1] [FG]:vbat: 4031, curr: 279 ocv: 3956 ocv_cap: 65
+<6>[  233.046234] C0 [    kworker/u:1] [FG]:AVG Current 279
+<6>[  233.046264] C0 [    kworker/u:1] [FG]:cap_mAs: 549821 percentage: 10
+<6>[  238.051666] C0 [    kworker/u:1] [FG]:bcmpmu_fg_charging_algo
+<6>[  238.056121] C0 [    kworker/u:1] [FG]:vbat: 4017, curr: 278 ocv: 3942 ocv_cap: 63
+<6>[  238.061462] C0 [    kworker/u:1] [FG]:AVG Current 278
+<6>[  238.061492] C0 [    kworker/u:1] [FG]:cap_mAs: 551293 percentage: 10
+<3>[  240.671447] C0 [     khungtaskd] INFO: task Dsi0T:1083 blocked for more than 120 seconds.
+<3>[  240.671478] C0 [     khungtaskd] "echo 0 > /proc/sys/kernel/hung_task_timeout_secs" disables this message.
+<6>[  240.671508] C0 [     khungtaskd] Dsi0T           D c065933c     0  1083      2 0x00000000
+<4>[  240.671569] C0 [     khungtaskd] [<c065933c>] (__schedule+0x3c4/0x434) from [<c065824c>] (schedule_timeout+0x2bc/0x2f4)
+<4>[  240.671600] C0 [     khungtaskd] [<c065824c>] (schedule_timeout+0x2bc/0x2f4) from [<c0658f3c>] (__down_timeout+0x70/0xac)
+<4>[  240.671630] C0 [     khungtaskd] [<c0658f3c>] (__down_timeout+0x70/0xac) from [<c007737c>] (down_timeout+0x40/0x74)
+<4>[  240.671691] C0 [     khungtaskd] [<c007737c>] (down_timeout+0x40/0x74) from [<c003a834>] (cslDsi0UpdateTask+0x120/0x298)
+<4>[  240.671722] C0 [     khungtaskd] [<c003a834>] (cslDsi0UpdateTask+0x120/0x298) from [<c00721fc>] (kthread+0x80/0x8c)
+<4>[  240.671752] C0 [     khungtaskd] [<c00721fc>] (kthread+0x80/0x8c) from [<c000e9c4>] (kernel_thread_exit+0x0/0x8)
+<6>[  243.071441] C0 [    kworker/u:1] [FG]:bcmpmu_fg_charging_algo
+<6>[  243.075866] C0 [    kworker/u:1] [FG]:vbat: 4026, curr: 279 ocv: 3951 ocv_cap: 64
+<6>[  243.081207] C0 [    kworker/u:1] [FG]:AVG Current 278
+<6>[  243.081237] C0 [    kworker/u:1] [FG]:cap_mAs: 552629 percentage: 10
+<6>[  246.182006] C0 [    kworker/0:2] read_sar_adc SAR ADC read fail, try again
+<6>[  246.182037] C0 [    kworker/0:2] bcmpmu_rpc_work: PMU_ADC_CHANN_VMBATT read error
+<4>[  246.491577] C0 [irq/373-ist30xx] [ TSP ] down - 1 (12, 749)
+<4>[  246.604705] C0 [irq/373-ist30xx] [ TSP ] up   - 1 (12, 749)
+<6>[  248.081359] C0 [    kworker/u:1] [FG]:bcmpmu_fg_charging_algo
+<6>[  248.085784] C0 [    kworker/u:1] [FG]:vbat: 4007, curr: 283 ocv: 3930 ocv_cap: 62
+<6>[  248.091125] C0 [    kworker/u:1] [FG]:AVG Current 279
+<6>[  248.091156] C0 [    kworker/u:1] [FG]:cap_mAs: 553971 percentage: 10
+<6>[  251.163818] C0 [    kworker/0:2] bcmpmu_ponkey_isr: ponkey_state - 1
+<7>[  252.308685] C0 [        swapper] [KEYPAD] bcm_handle_key, keyreadstatus1=0x00000008, keyreadstatus2=0x00000000
+<7>[  252.308715] C0 [        swapper] Vol Up Key press
+<7>[  252.768249] C0 [        swapper] [KEYPAD] bcm_handle_key, keyreadstatus1=0x00000000, keyreadstatus2=0x00000000
+<7>[  252.768280] C0 [        swapper] key release vk=115
+<7>[  252.768798] C0 [        swapper] [KEYPAD] bcm_handle_key, keyreadstatus1=0x00000000, keyreadstatus2=0x00000000
+<7>[  252.768829] C0 [        swapper] key release vk=115
+<7>[  252.769042] C0 [        swapper] [KEYPAD] bcm_handle_key, keyreadstatus1=0x00000008, keyreadstatus2=0x00000000
+<7>[  252.769073] C0 [        swapper] Vol Up Key press
+<7>[  252.769317] C0 [        swapper] [KEYPAD] bcm_handle_key, keyreadstatus1=0x00000000, keyreadstatus2=0x00000000
+<7>[  252.769348] C0 [        swapper] key release vk=115
+<7>[  252.770050] C0 [        swapper] [KEYPAD] bcm_handle_key, keyreadstatus1=0x00000000, keyreadstatus2=0x00000000
+<7>[  252.770080] C0 [        swapper] key release vk=115
+<7>[  252.770111] C0 [        swapper] [KEYPAD] bcm_handle_key, keyreadstatus1=0x00000000, keyreadstatus2=0x00000000
+<7>[  252.770141] C0 [        swapper] key release vk=115
+<7>[  252.770355] C0 [        swapper] [KEYPAD] bcm_handle_key, keyreadstatus1=0x00000000, keyreadstatus2=0x00000000
+<7>[  252.770385] C0 [        swapper] key release vk=115
+<7>[  252.771453] C0 [        swapper] [KEYPAD] bcm_handle_key, keyreadstatus1=0x00000008, keyreadstatus2=0x00000000
+<7>[  252.771484] C0 [        swapper] Vol Up Key press
+<7>[  252.771697] C0 [        swapper] [KEYPAD] bcm_handle_key, keyreadstatus1=0x00000008, keyreadstatus2=0x00000000
+<7>[  252.771728] C0 [        swapper] Vol Up Key press
+<7>[  252.771759] C0 [    kworker/0:2] [KEYPAD] bcm_handle_key, keyreadstatus1=0x00000008, keyreadstatus2=0x00000000
+<7>[  252.771789] C0 [    kworker/0:2] Vol Up Key press
+<7>[  252.772003] C0 [        swapper] [KEYPAD] bcm_handle_key, keyreadstatus1=0x00000008, keyreadstatus2=0x00000000
+<7>[  252.772033] C0 [        swapper] Vol Up Key press
+<7>[  252.772247] C0 [        swapper] [KEYPAD] bcm_handle_key, keyreadstatus1=0x00000000, keyreadstatus2=0x00000000
+<7>[  252.772277] C0 [        swapper] key release vk=115
