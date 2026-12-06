@@ -1,6 +1,6 @@
 name: build-t46fb
 
-# diag build v3: fbcon console + init tracer + ticker + initcall_debug forced on
+# diag build v4: fbcon + init tracer + ticker + initcall_debug + loglevel 8
 on:
   workflow_dispatch:
   push:
@@ -19,7 +19,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: build with arm-eabi-4.6 + fbcon + init tracer + ticker + initcall_debug
+      - name: build with arm-eabi-4.6 + fbcon + initcall_debug
         run: |
           set -x
           exec > >(tee build.log) 2>&1
@@ -39,9 +39,6 @@ jobs:
           fi
 
           python3 tools/patch_diag.py
-
-          sed -i 's/bool initcall_debug;/bool initcall_debug = true;/' kernel/init/main.c || true
-          grep -n 'initcall_debug' kernel/init/main.c | head -5 || true
 
           mkdir -p $WS/out
           cd kernel
