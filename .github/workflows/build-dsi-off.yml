@@ -1,6 +1,6 @@
 name: build-dsi-off
 
-# rev2: tools/patch_fb_off.py 已入库
+# rev3: + tools/patch_dsi_bl.py（PWR_ON/init_seq/SCREEN_ON 打印 + 背光 255）
 # g_display_enabled = 0 (kona_fb_init) + tty0 console + loglevel 8
 # 目的：让内核真正做 DSI/AXIPV 硬件初始化（hw_reset / PLL / panel init / EOF DMA 中断使能）
 on:
@@ -37,6 +37,8 @@ jobs:
 
           # 关键补丁：kona_fb_init() 里 g_display_enabled 1 -> 0
           python3 tools/patch_fb_off.py || exit 1
+          python3 tools/patch_dsi_bl.py || exit 1
+          grep -n 'DBG. SCREEN_ON' kernel/drivers/video/broadcom/dsi/dsi.c || exit 1
           grep -n 'DBG. kona_fb_init\|g_display_enabled = 0;' kernel/drivers/video/broadcom/kona_fb.c || exit 1
 
           # 屏幕 console
@@ -73,7 +75,7 @@ jobs:
         if: success()
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: chncu-dsioff-${{ github.run_number }}
+          tag_name: chncu-dsiob-${{ github.run_number }}
           files: |
             zImage
             System.map
