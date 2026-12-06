@@ -1,6 +1,5 @@
-/* freestanding ARM init: color bars + kernel log tail drawn straight into
- * /dev/fb0, bypassing fbcon/console. Strips the "[time] <n>comm:" prefix.
- * No flash writes. */
+/* freestanding ARM init: dump kernel log to userdata file + show it on screen.
+ * no libc, raw syscalls. */
 
 typedef unsigned long u32;
 
@@ -10,12 +9,21 @@ typedef unsigned long u32;
 #define SYS_close     6
 #define SYS_mknod     14
 #define SYS_lseek     19
+#define SYS_mount     21
+#define SYS_mkdir     39
+#define SYS_umount2   52
 #define SYS_syslog    103
 #define SYS_nanosleep 162
 
 #define O_RDONLY 0
+#define O_WRONLY 1
 #define O_RDWR   2
+#define O_CREAT  0100
+#define O_TRUNC  01000
 #define S_IFCHR  0020000
+#define S_IFBLK  0060000
+#define S_IFDIR  0040000
+#define MS_RDONLY 1
 
 #define SCR_W 480
 #define SCR_H 800
@@ -30,11 +38,24 @@ static inline long sc(long n, long a, long b, long c)
 	return r0;
 }
 
+static inline long sc5(long n, long a, long b, long c, long d, long e)
+{
+	register long r0 asm("r0") = a;
+	register long r1 asm("r1") = b;
+	register long r2 asm("r2") = c;
+	register long r3 asm("r3") = d;
+	register long r4 asm("r4") = e;
+	register long r7 asm("r7") = n;
+	asm volatile("svc #0" : "+r"(r0) : "r"(r1), "r"(r2), "r"(r3), "r"(r4), "r"(r7) : "memory");
+	return r0;
+}
+
 static unsigned char logbuf[300 * 1024];
 static unsigned char linebuf[SCR_W * 4];
 static int fbfd = -1;
 static int bpp = 2;
 static int stride = SCR_W * 2;
+static int mounted;
 
 static void nap(long ms)
 {
@@ -198,10 +219,10 @@ static const unsigned char F[123][7] = {
 };
 
 #define TXT_Y 250
-#define LINE_H 9
-#define CHAR_W 6
-#define MAX_LINES 58
-#define MAX_COLS 76
+#define LINE_H 20
+#define CHAR_W 12
+#define MAX_LINES 26
+#define MAX_COLS 38
 
 static void clear_text_area(void)
 {
@@ -212,7 +233,6 @@ static void clear_text_area(void)
 	}
 }
 
-/* skip "[ 12.345678] <6>" and any task prefix, return index of message start */
 static int skip_prefix(const unsigned char *p, int n)
 {
 	int i = 0;
@@ -237,15 +257,14 @@ static int skip_prefix(const unsigned char *p, int n)
 	return i;
 }
 
-/* one text line, 5x7 at 1:1 */
 static void draw_line(int line, const unsigned char *p, int n, unsigned int rgb)
 {
-	int ry, i, gx;
+	int ry, i, gx, sx;
 	int y0 = TXT_Y + line * LINE_H;
 	int st = skip_prefix(p, n);
 
 	for (ry = 0; ry < LINE_H; ry++) {
-		int gy = ry - 1;
+		int gy = (ry - 3) >> 1;
 		clear_linebuf();
 		if (gy >= 0 && gy < 7) {
 			for (i = st; i < n; i++) {
@@ -257,9 +276,14 @@ static void draw_line(int line, const unsigned char *p, int n, unsigned int rgb)
 				if (ch < 32 || ch > 122)
 					ch = '.';
 				g = F[ch];
-				for (gx = 0; gx < 5; gx++)
-					if ((g[gy] >> (4 - gx)) & 1)
-						pix(x + gx, rgb);
+				for (gx = 0; gx < 5; gx++) {
+					if (!((g[gy] >> (4 - gx)) & 1))
+						continue;
+					for (sx = 0; sx < 2; sx++) {
+						pix(x + gx * 2 + sx, rgb);
+						pix(x + gx * 2 + sx, rgb);
+					}
+				}
 			}
 		}
 		if (y0 + ry < SCR_H)
@@ -267,18 +291,43 @@ static void draw_line(int line, const unsigned char *p, int n, unsigned int rgb)
 	}
 }
 
-static void paint_bars(void)
+static void paint_bars(unsigned int b1, unsigned int b2)
 {
 	fill_rect(0, 0, SCR_W, 55, 0xff0000);
 	fill_rect(0, 55, SCR_W, 110, 0x00ff00);
 	fill_rect(0, 110, SCR_W, 165, 0x0000ff);
-	fill_rect(0, 165, SCR_W, 220, 0xffffff);
+	fill_rect(0, 165, SCR_W, 220, b1);
+	fill_rect(0, 220, 120, 250, b2);
+	fill_rect(120, 220, 240, 250, b2);
+	fill_rect(240, 220, 360, 250, b2);
+	fill_rect(360, 220, SCR_W, 250, b2);
+}
+
+static int try_save(int n)
+{
+	int fd, r;
+
+	sc(SYS_mknod, (long)"/dev/kb19", S_IFBLK | 0600, (179 << 8) | 19);
+	sc(SYS_mkdir, (long)"/mnt", S_IFDIR | 0755);
+	if (!mounted) {
+		r = sc(SYS_mount, (long)"/dev/kb19", (long)"/mnt", (long)"ext4", 0, (long)0);
+		if (r == 0)
+			mounted = 1;
+		else
+			return -1;
+	}
+	fd = (int)sc(SYS_open, (long)"/mnt/klog.txt", O_WRONLY | O_CREAT | O_TRUNC, 0600);
+	if (fd < 0)
+		return -2;
+	sc(SYS_write, fd, (long)logbuf, n);
+	sc(SYS_close, fd, 0, 0);
+	return 0;
 }
 
 void _start(void)
 {
 	char tmp[64];
-	int n, i, start, lines, round;
+	int n, i, start, lines, round, sv = -99;
 	unsigned char lb[MAX_COLS];
 
 	sc(SYS_mknod, (long)"/dev/fb0", S_IFCHR | 0600, (29 << 8) | 0);
@@ -289,17 +338,19 @@ void _start(void)
 			bpp = 2;
 		stride = SCR_W * bpp;
 	}
-
 	fbfd = (int)sc(SYS_open, (long)"/dev/fb0", O_RDWR, 0);
 
 	nap(300);
-	paint_bars();
+	paint_bars(0xffffff, 0x808080);
 
 	for (round = 0; round < 60; round++) {
 		nap(700);
 		n = (int)sc(SYS_syslog, 3, (long)logbuf, (long)sizeof(logbuf));
 		if (n <= 0)
 			continue;
+
+		if (round == 5 || round == 20 || round == 59)
+			sv = try_save(n);
 
 		start = n;
 		lines = 0;
@@ -311,7 +362,6 @@ void _start(void)
 		start++;
 
 		clear_text_area();
-
 		{
 			int ln = 0, col = 0;
 			for (i = start; i < n && ln < MAX_LINES; i++) {
@@ -327,6 +377,12 @@ void _start(void)
 				draw_line(ln, lb, col, 0x00ff00);
 		}
 	}
+
+	/* status line at the very bottom */
+	if (sv == 0)
+		paint_bars(0x00ff00, 0x00c000);
+	else
+		paint_bars(0xff0000, 0xc00000);
 
 	for (;;)
 		nap(60000);
