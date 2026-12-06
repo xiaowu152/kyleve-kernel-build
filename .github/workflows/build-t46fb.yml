@@ -1,6 +1,7 @@
 name: build-t46fb
 
-# diag build v4: fbcon + init tracer + ticker + initcall_debug + loglevel 8
+# diag build v5: fbcon + initcall_debug + loglevel8, TOUCHSCREEN_IST30XX disabled
+# (irq 373 storm test)
 on:
   workflow_dispatch:
   push:
@@ -19,7 +20,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: build with arm-eabi-4.6 + fbcon + initcall_debug
+      - name: build with arm-eabi-4.6, no ist30xx touch driver
         run: |
           set -x
           exec > >(tee build.log) 2>&1
@@ -44,9 +45,20 @@ jobs:
           cd kernel
           make ARCH=arm CROSS_COMPILE=$WS/tc/bin/arm-eabi- KBUILD_OUTPUT=$WS/out bcm21664_hawaii_ss_kyleve_chn_cu_rev00_defconfig || { echo "defconfig failed"; exit 1; }
 
-          ./scripts/config --file $WS/out/.config -e SECURITY -e SECURITY_NETWORK -e SECURITY_SELINUX -e SECURITY_SELINUX_DEVELOP -e AUDIT -e AUDITSYSCALL -e DEFAULT_SECURITY_SELINUX -d DEFAULT_SECURITY_DAC --set-str DEFAULT_SECURITY selinux
           ./scripts/config --file $WS/out/.config -e VT -e VT_CONSOLE -e FRAMEBUFFER_CONSOLE -e DUMMY_CONSOLE -e FONT_8x16 -e FONT_SUPPORT -e HW_CONSOLE
+          ./scripts/config --file $WS/out/.config -d TOUCHSCREEN_IST30XX -d TOUCHSCREEN_IST30XX_FACTORY
           ( yes '' | make ARCH=arm CROSS_COMPILE=$WS/tc/bin/arm-eabi- KBUILD_OUTPUT=$WS/out oldconfig ) || echo "oldconfig non-zero"
+
+          ./scripts/config --file $WS/out/.config -d TOUCHSCREEN_IST30XX
+          ./scripts/config --file $WS/out/.config -d TOUCHSCREEN_IST30XX_FACTORY
+          ( yes '' | make ARCH=arm CROSS_COMPILE=$WS/tc/bin/arm-eabi- KBUILD_OUTPUT=$WS/out oldconfig ) || true
+          grep -n "IST30XX" $WS/out/.config || true
+          if grep -q '^CONFIG_TOUCHSCREEN_IST30XX=y' $WS/out/.config; then
+            echo "### IST30XX still enabled ###"
+            grep -rn "IST30XX" kernel/drivers/input/touchscreen/Kconfig || true
+            exit 1
+          fi
+          echo "### ist30xx disabled OK ###"
 
           if ! make -j4 ARCH=arm CROSS_COMPILE=$WS/tc/bin/arm-eabi- KBUILD_OUTPUT=$WS/out zImage; then
             echo "### zImage build failed ###"
