@@ -1,0 +1,90 @@
+name: build-dsi-log2
+
+# clean + DSI self-init + tty0 console (add_preferred_console) + loglevel 8
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main ]
+    paths:
+      - '.github/workflows/build-dsi-log2.yml'
+
+permissions:
+  contents: write
+  issues: write
+
+jobs:
+  b:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+      - name: build
+        run: |
+          set -x
+          exec > >(tee build.log) 2>&1
+          WS=$GITHUB_WORKSPACE
+          sudo apt-get update
+          sudo apt-get install -y bc bison flex libssl-dev python3
+          git clone --depth 1 https://github.com/Chenx221/Samsung-S7562C-Kernel.git kernel
+          git clone --depth 1 -b jb-mr1-release https://android.googlesource.com/platform/prebuilts/gcc/linux-x86/arm/arm-eabi-4.6 tc
+          sed -i 's/^HOSTCFLAGS   = -Wall.*/& -fcommon/' kernel/Makefile
+          if [ -f kernel/kernel/timeconst.pl ]; then
+            sed -i 's/if (!defined(@val))/if (!@val)/' kernel/kernel/timeconst.pl
+          fi
+
+          sed -i '/^#define CONFIG_BL_SPLASH_SCREEN$/d' kernel/drivers/video/broadcom/dsi/dsi_video.c
+
+          python3 - <<'PY'
+import sys
+p='kernel/init/main.c'
+s=open(p).read()
+d='extern int add_preferred_console(char *name, int idx, char *options);\n\n'
+s=s.replace('asmlinkage void __init start_kernel(void)', d+'asmlinkage void __init start_kernel(void)',1)
+s=s.replace('\tparse_early_param();','\tparse_early_param();\n\tadd_preferred_console("tty", 0, NULL);',1)
+if 'add_preferred_console("tty"' not in s:
+    sys.exit('console patch failed')
+open(p,'w').write(s)
+q='kernel/kernel/printk.c'
+t=open(q).read()
+import re
+m=re.search(r'#define DEFAULT_CONSOLE_LOGLEVEL \d+', t)
+t=t[:m.start()]+'#define DEFAULT_CONSOLE_LOGLEVEL 8'+t[m.end():]
+open(q,'w').write(t)
+print('patched ok')
+PY
+
+          mkdir -p $WS/out
+          cd kernel
+          make ARCH=arm CROSS_COMPILE=$WS/tc/bin/arm-eabi- KBUILD_OUTPUT=$WS/out bcm21664_hawaii_ss_kyleve_chn_cu_rev00_defconfig || exit 1
+          ./scripts/config --file $WS/out/.config -e VT -e VT_CONSOLE -e FRAMEBUFFER_CONSOLE -e DUMMY_CONSOLE -e FONT_8x16 -e FONT_SUPPORT -e HW_CONSOLE
+          ( yes '' | make ARCH=arm CROSS_COMPILE=$WS/tc/bin/arm-eabi- KBUILD_OUTPUT=$WS/out oldconfig ) || true
+          grep -n "FRAMEBUFFER_CONSOLE\|IST30XX" $WS/out/.config || true
+
+          if ! make -j4 ARCH=arm CROSS_COMPILE=$WS/tc/bin/arm-eabi- KBUILD_OUTPUT=$WS/out zImage; then
+            grep -n -E "error:|Error [0-9]+|undefined reference|fatal error" $WS/build.log | tail -60 || true
+            exit 1
+          fi
+          cp $WS/out/arch/arm/boot/zImage $WS/zImage
+          cp $WS/out/System.map $WS/System.map || true
+          cp $WS/out/.config $WS/config_final.txt
+          md5sum $WS/zImage
+
+      - name: issue on failure
+        if: failure()
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs=require('fs'); let log=''; try{log=fs.readFileSync('build.log','utf8')}catch(e){log='no log'}
+            const lines=log.split('\n');
+            const errs=lines.filter(l=>/error:|Error \d+|undefined reference|fatal error/.test(l)).slice(-60).join('\n');
+            await github.rest.issues.create({owner:context.repo.owner,repo:context.repo.repo,title:'dsi-log2 build failed run '+context.runNumber,body:'```\n'+errs+'\n```'});
+
+      - name: release
+        if: success()
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: chncu-dsilog2-${{ github.run_number }}
+          files: |
+            zImage
+            System.map
+            config_final.txt
